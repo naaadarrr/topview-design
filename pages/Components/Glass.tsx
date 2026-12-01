@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Language, translations } from '../../translations';
-import GuideBubbleSpecimen from './GuideBubbleSpecimen';
 import './glass-specimens.css';
 
 interface GlassProps {
@@ -151,49 +150,6 @@ const Glass: React.FC<GlassProps> = ({ language }) => {
             <button type="button" className="module-icon" aria-label={t.muted} style={{ position: 'relative' }}>
               <VolumeXIcon />
             </button>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <SectionHeading title={t.pendingTitle} />
-
-        <div className="space-y-10 mt-8">
-          <div>
-            <SectionHeading title={t.iconBtnTitle} />
-            <div className="stage">
-              <div className="row">
-                <button className="g ibtn" type="button" aria-label="icon">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M9 14 4 9l5-5" />
-                    <path d="M4 9h10a6 6 0 0 1 0 12h-3" />
-                  </svg>
-                </button>
-                <button className="g ibtn" type="button" aria-label="icon">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.7 12 20 12 20Z" />
-                  </svg>
-                </button>
-                <button className="g ibtn" type="button" aria-label="icon">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13" />
-                  </svg>
-                </button>
-                <button className="g ibtn sq" type="button" aria-label="icon">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <SectionHeading title={t.botBubbleTitle} />
-            <div className="stage">
-              <GuideBubbleSpecimen language={language} />
-              <p className="material-use">{t.tourStepSpec}</p>
-            </div>
           </div>
         </div>
       </section>

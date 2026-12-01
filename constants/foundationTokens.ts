@@ -25,6 +25,7 @@ export const EASE_SCALE = [
 ] as const;
 
 export const RADIUS_SCALE = [
+  { token: '--radius-00', px: 4 },
   { token: '--radius-01', px: 6 },
   { token: '--radius-02', px: 8 },
   { token: '--radius-03', px: 10 },

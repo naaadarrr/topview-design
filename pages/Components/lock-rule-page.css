@@ -5,7 +5,7 @@
 .lock-rule-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 32px;
+  gap: var(--spacing-07);
 }
 
 @media (min-width: 1100px) {
@@ -51,5 +51,5 @@
   font-size: 12px;
   line-height: 16px;
   color: rgba(255, 255, 255, 0.45);
-  margin-bottom: 8px;
+  margin-bottom: var(--spacing-03);
 }

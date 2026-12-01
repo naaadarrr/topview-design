@@ -492,7 +492,7 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
       <div>
         <GroupLabel title={t.fieldsTitle} />
         <div className="mt-6 space-y-24">
-      <section>
+      <section id="controls-field" className="scroll-mt-8">
         <SectionHeading title={t.fieldTitle} />
         <div className="stage">
           <div className="field-stack">
@@ -515,14 +515,14 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
         </div>
       </section>
 
-      <section>
+      <section id="controls-input" className="scroll-mt-8">
         <SectionHeading title={t.inputTitle} />
         <div className="stage">
           <PromptSurface placeholder={t.inputPlaceholder} />
         </div>
       </section>
 
-      <section>
+      <section id="controls-search" className="scroll-mt-8">
         <SectionHeading title={t.searchTitle} />
         <div className="stage">
           <div className="row">
@@ -546,7 +546,7 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
         </div>
       </section>
 
-      <section>
+      <section id="controls-select" className="scroll-mt-8">
         <SectionHeading title={t.selectTitle} />
         <div className="stage stage-open">
           <div className="row" style={{ alignItems: 'flex-start', gap: 28 }}>
@@ -579,7 +579,7 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
         </div>
       </section>
 
-      <section>
+      <section id="controls-segment" className="scroll-mt-8">
         <SectionHeading title={t.segmentTitle} />
         <div className="stage">
           <SegmentedTabs
@@ -593,7 +593,7 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
         </div>
       </section>
 
-      <section>
+      <section id="controls-search-select" className="scroll-mt-8">
         <SectionHeading title={t.searchSelectTitle} />
         <div className="stage stage-open">
           <div className="row" style={{ alignItems: 'flex-start' }}>
@@ -629,14 +629,14 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
         </div>
       </div>
 
-      <section>
+      <section id="controls-checkbox" className="scroll-mt-8">
         <SectionHeading title={t.checkboxTitle} />
         <div className="stage">
           <FormCheckbox checked={keepCopy} label={t.choiceCopy} onCheckedChange={setKeepCopy} />
         </div>
       </section>
 
-      <section>
+      <section id="controls-switch" className="scroll-mt-8">
         <SectionHeading title={t.switchTitle} />
         <div className="stage">
           <div className="choice-row" onClick={() => setNotify((on) => !on)}>
@@ -646,7 +646,7 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
         </div>
       </section>
 
-      <section>
+      <section id="controls-radio" className="scroll-mt-8">
         <SectionHeading title={t.radioTitle} />
         <div className="stage">
           <div className="radio-field">
@@ -667,7 +667,7 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
         </div>
       </section>
 
-      <section>
+      <section id="controls-slider" className="scroll-mt-8">
         <SectionHeading title={t.sliderTitle} />
         <div className="stage">
           <div className="flex w-full max-w-[320px] flex-col gap-8">
@@ -678,7 +678,7 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
         </div>
       </section>
 
-      <section>
+      <section id="controls-toolbar" className="scroll-mt-8">
         <SectionHeading title={t.toolbarTitle} />
         <div className="stage">
           <div className="board-toolbar-right">
@@ -688,7 +688,6 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
             <ToolbarIconButton label={t.toolbarFilter}>
               <LucideFilterIcon />
             </ToolbarIconButton>
-            <div className="toolbar-divider" aria-hidden />
             <ToolbarIconButton
               label={t.toolbarBatch}
               active={batchMode}

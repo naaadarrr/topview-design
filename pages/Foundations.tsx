@@ -45,6 +45,7 @@ const Foundations: React.FC<FoundationsProps> = ({ language, section }) => {
   ];
 
   const radiusNames: Record<(typeof RADIUS_SCALE)[number]['token'], string> = {
+    '--radius-00': r.scaleTight,
     '--radius-01': r.scaleTab,
     '--radius-02': r.scaleButton,
     '--radius-03': r.scaleSegmentItem,
@@ -60,6 +61,7 @@ const Foundations: React.FC<FoundationsProps> = ({ language, section }) => {
   }));
 
   const radiusDuties: Duty[] = [
+    { name: r.dutyTight, value: `--radius-00 · ${radiusPx('--radius-00')}px`, used: r.dutyTightUsed },
     { name: r.dutyTooltip, value: `--radius-01 · ${radiusPx('--radius-01')}px`, used: r.dutyTooltipUsed },
     { name: r.dutyTab, value: `--radius-01 · ${radiusPx('--radius-01')}px`, used: r.dutyTabUsed },
     { name: r.dutyButton, value: `--radius-02 · ${radiusPx('--radius-02')}px`, used: r.dutyButtonUsed },

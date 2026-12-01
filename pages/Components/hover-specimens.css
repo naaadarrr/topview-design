@@ -5,7 +5,7 @@
 .hoverSpecimens .stage {
   position: relative;
   isolation: isolate;
-  border-radius: 16px;
+  border-radius: var(--radius-05);
   padding: 64px 48px;
   overflow: hidden;
   background: var(--background);
@@ -52,16 +52,16 @@
   background: #ffffff12;
   color: #ffffffb0;
   border: 1px solid #ffffff22;
-  margin-left: 8px;
+  margin-left: var(--spacing-03);
   vertical-align: middle;
 }
 
 .hoverSpecimens .caption + .row {
-  margin-top: 16px;
+  margin-top: var(--spacing-05);
 }
 
 .hoverSpecimens .caption {
-  margin-top: 16px;
+  margin-top: var(--spacing-05);
   max-width: 40rem;
   font-size: 12px;
   line-height: 18px;
@@ -78,5 +78,5 @@
 }
 
 .hoverSpecimens .prompt-row {
-  margin-bottom: 24px;
+  margin-bottom: var(--spacing-06);
 }

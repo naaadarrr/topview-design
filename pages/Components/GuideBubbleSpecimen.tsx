@@ -69,7 +69,7 @@ function highlights(text: string, tokens: string[]) {
 }
 
 const GuideBubbleSpecimen: React.FC<{ language: Language }> = ({ language }) => {
-  const t = translations[language].glass;
+  const t = translations[language].overlays;
   const [open, setOpen] = useState(true);
   const bubbleRef = useRef<HTMLDivElement>(null);
   const edgeId = useId().replace(/:/g, '');

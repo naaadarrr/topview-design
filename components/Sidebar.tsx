@@ -27,6 +27,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const getLabel = (id: string, fallback: string) => {
     switch (id) {
+      case 'start': return t.start;
       case 'logo': return t.logo;
       case 'foundations': return t.foundations;
       case 'colors': return t.colors;

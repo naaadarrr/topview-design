@@ -6,7 +6,7 @@
 .overlaySpecimens .stage {
   position: relative;
   isolation: isolate;
-  border-radius: 16px;
+  border-radius: var(--radius-05);
   padding: 64px 48px;
   min-height: 320px;
   overflow: hidden;
@@ -41,7 +41,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   font-weight: 600;
   padding: 1px 7px;
   border-radius: 999px;
-  margin-left: 8px;
+  margin-left: var(--spacing-03);
   vertical-align: middle;
   background: #ffffff12;
   color: #ffffffb0;
@@ -49,7 +49,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 }
 
 .overlaySpecimens .caption {
-  margin-top: 16px;
+  margin-top: var(--spacing-05);
   font-family: Inter, "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: 12px;
   line-height: 18px;
@@ -148,7 +148,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 .overlaySpecimens .share-head {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--spacing-02);
 }
 
 .overlaySpecimens .share-title {
@@ -176,7 +176,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   border-radius: var(--radius-02);
   background: #242424;
   box-shadow: inset 0 -1px 0 #343434;
-  padding-left: 12px;
+  padding-left: var(--spacing-04);
 }
 
 .overlaySpecimens .share-link input {
@@ -198,7 +198,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 .overlaySpecimens .share-copy {
   flex-shrink: 0;
   height: 28px;
-  margin-right: 4px;
+  margin-right: var(--spacing-02);
   padding: 0 10px;
   border: 0;
   border-radius: 999px;
@@ -306,11 +306,11 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   z-index: 2;
   max-height: 480px;
   overflow-y: auto;
-  padding: 8px;
+  padding: var(--spacing-03);
 }
 
 .overlaySpecimens .popover-source {
-  margin-top: 4px;
+  margin-top: var(--spacing-02);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
   word-break: break-all;
@@ -487,7 +487,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
    Chip colors are that file's Tailwind defaults: sky, amber-400, indigo, emerald. */
 .overlaySpecimens .date-filter-rule {
   height: 1px;
-  margin: 8px 0;
+  margin: var(--spacing-03) 0;
   background: rgba(255, 255, 255, 0.05);
 }
 .overlaySpecimens .date-filter-heading {
@@ -512,7 +512,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 .overlaySpecimens .date-filter-rating {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--spacing-04);
 }
 .overlaySpecimens .date-filter-op { position: relative; }
 .overlaySpecimens .date-filter-op-trigger,
@@ -526,9 +526,9 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 .overlaySpecimens .date-filter-op-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  border-radius: calc(0.5rem - 2px);
+  gap: var(--spacing-02);
+  padding: var(--spacing-01) var(--spacing-03);
+  border-radius: var(--radius-01);
   background: rgb(255 255 255 / 0.05);
   color: rgb(255 255 255 / 0.5);
   font-size: 11px;
@@ -547,20 +547,20 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   left: 0;
   z-index: 2;
   min-width: 176px;
-  padding: 4px;
-  border-radius: 12px;
+  padding: var(--spacing-02);
+  border-radius: var(--radius-04);
   background: #1e1e1e;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 .overlaySpecimens .date-filter-op-menu button {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-03);
   width: 100%;
   margin: 0;
-  padding: 6px 8px;
+  padding: 6px var(--spacing-03);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-02);
   background: transparent;
   color: #fff;
   font: inherit;
@@ -578,7 +578,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 .overlaySpecimens .date-filter-stars { display: flex; align-items: center; }
 .overlaySpecimens .date-filter-star {
   margin: 0;
-  padding: 2px;
+  padding: var(--spacing-01);
   border: 0;
   background: transparent;
   color: rgb(255 255 255 / 0.2);
@@ -591,7 +591,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 .overlaySpecimens .date-filter-custom {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--spacing-02);
   padding: 0;
   background: transparent;
   color: rgb(255 255 255 / 0.4);
@@ -601,7 +601,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 .overlaySpecimens .date-filter-preset.is-source {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--spacing-02);
 }
 .overlaySpecimens .date-filter-preset.is-source[aria-pressed="true"],
 .overlaySpecimens .date-filter-preset.is-source[aria-pressed="true"]:hover {
@@ -613,10 +613,10 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 .overlaySpecimens .date-filter-creator {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-03);
   width: 100%;
-  padding: 6px 8px;
-  border-radius: calc(0.5rem - 2px);
+  padding: 6px var(--spacing-03);
+  border-radius: var(--radius-01);
   background: rgb(255 255 255 / 0.05);
   color: rgb(255 255 255 / 0.6);
   font-size: 11px;
@@ -675,8 +675,8 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   margin-bottom: var(--spacing-03);
 }
 .overlaySpecimens .date-filter-preset {
-  padding: 4px 8px;
-  border-radius: calc(0.5rem - 2px);
+  padding: var(--spacing-02) var(--spacing-03);
+  border-radius: var(--radius-01);
   background: rgb(255 255 255 / 0.05);
   color: rgb(255 255 255 / 0.6);
   font-size: 11px;
@@ -695,4 +695,155 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   .overlaySpecimens .date-filter-preset,
   .overlaySpecimens .date-filter-op-trigger,
   .overlaySpecimens .date-filter-creator { transition: none; }
+}
+
+/* Bot memory tour. Values from aigc-web-turbo GuideBubble/index.module.css.
+   The box and arrow are one outline. An overlay, not a glass material. Not locked. */
+.overlaySpecimens .stage.is-tour {
+  min-height: 0;
+}
+.overlaySpecimens .tour-specimen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-04);
+  width: 100%;
+}
+.overlaySpecimens .guide-bubble {
+  --guide-bubble-bg: rgb(18 18 20 / 0.92);
+  --guide-bubble-bg-solid: rgb(20 20 24 / 0.92);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-04);
+  width: max-content;
+  min-width: 240px;
+  max-width: min(320px, 100%);
+  padding: var(--spacing-05);
+  border-radius: 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #b3b3b3;
+}
+.overlaySpecimens .guide-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-03);
+}
+.overlaySpecimens .guide-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-04);
+}
+.overlaySpecimens .guide-title {
+  flex: 1;
+  margin: 0;
+  color: #cba6ff;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.overlaySpecimens .guide-body {
+  margin: 0;
+  color: #b3b3b3;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+.overlaySpecimens .guide-highlight {
+  color: #fff;
+  font-weight: 500;
+}
+.overlaySpecimens .guide-close {
+  margin: calc(var(--spacing-01) * -1) calc(var(--spacing-01) * -1) 0 0;
+  padding: var(--spacing-01);
+  border: 0;
+  border-radius: var(--radius-02);
+  background: transparent;
+  color: rgb(255 255 255 / 0.6);
+  cursor: pointer;
+}
+.overlaySpecimens .guide-close:hover {
+  color: rgb(255 255 255 / 0.9);
+  background: rgb(255 255 255 / 0.1);
+}
+.overlaySpecimens .guide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-03);
+}
+.overlaySpecimens .guide-step {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding-right: var(--spacing-03);
+  color: rgb(255 255 255 / 0.35);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 500;
+}
+.overlaySpecimens .guide-action {
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid rgb(255 255 255 / 0.03);
+  border-radius: var(--radius-02);
+  background: #3a3a3a;
+  color: #fff;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.overlaySpecimens .guide-action:hover {
+  opacity: 0.9;
+}
+.overlaySpecimens .guide-surface {
+  position: absolute;
+  z-index: -1;
+  left: -80px;
+  top: -80px;
+  pointer-events: none;
+  isolation: isolate;
+  background: var(--guide-bubble-bg);
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
+  backdrop-filter: blur(30px) saturate(140%);
+}
+.overlaySpecimens .guide-stroke-layer {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.overlaySpecimens .tour-replay {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.overlaySpecimens .tour-note {
+  margin: var(--spacing-05) 0 0;
+  min-height: 18px;
+  font-size: 13px;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.62);
+  text-align: center;
+  width: 100%;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .overlaySpecimens .guide-surface {
+    background: var(--guide-bubble-bg-solid);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .overlaySpecimens .guide-surface {
+    background: var(--guide-bubble-bg-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }

@@ -14,7 +14,7 @@
   padding: 0;
   overflow: hidden;
   border: 0;
-  border-radius: 16px;
+  border-radius: var(--radius-05);
   color: #fff;
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.018) 48%, rgba(255, 255, 255, 0.035) 100%),
@@ -80,7 +80,7 @@
   height: 136px;
   aspect-ratio: auto;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--radius-05);
   background: var(--background, #101010);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
@@ -109,7 +109,7 @@
   position: absolute;
   inset: 0;
   z-index: 3;
-  border-radius: 16px;
+  border-radius: var(--radius-05);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.08),
     inset 0 -1px 0 rgba(217, 237, 254, 0.12),
@@ -129,13 +129,13 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--spacing-02);
   width: 240px;
   height: 136px;
   overflow: hidden;
   border: 0;
   padding: 0;
-  border-radius: 16px;
+  border-radius: var(--radius-05);
   background: #090a0a;
   text-align: left;
   cursor: pointer;
@@ -157,7 +157,7 @@
   inset: 0;
   z-index: 3;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--radius-05);
   box-shadow:
     inset 0 0 0 1px transparent,
     inset 0 -1px 0 0 rgba(217, 237, 254, 0.12),
@@ -180,7 +180,7 @@
   z-index: 4;
   height: 52px;
   overflow: hidden;
-  border-radius: 0 0 16px 16px;
+  border-radius: 0 0 var(--radius-05) var(--radius-05);
   opacity: 0;
   transform: scale(0.5);
   transform-origin: 50% 100%;
@@ -219,7 +219,7 @@
 }
 
 .hf-tile {
-  border-radius: 16px;
+  border-radius: var(--radius-05);
   background-color: rgba(31, 31, 38, 0.6);
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 50%);
   -webkit-backdrop-filter: blur(6px) saturate(1.2);

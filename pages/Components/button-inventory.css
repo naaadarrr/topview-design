@@ -7,7 +7,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 24px;
+  gap: var(--spacing-06);
 }
 
 .prompt-copy {
@@ -15,9 +15,9 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  padding: 6px 12px;
+  padding: 6px var(--spacing-04);
   border: 0;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   background: #242424;
   color: rgba(255, 255, 255, 0.92);
   font: inherit;
@@ -48,7 +48,7 @@ html.light .site-docs .prompt-copy:hover {
 .buttonInventory .stage {
   position: relative;
   isolation: isolate;
-  border-radius: 16px;
+  border-radius: var(--radius-05);
   padding: 64px 48px;
   overflow: hidden;
   background: var(--background);
@@ -65,7 +65,7 @@ html.light .site-docs .prompt-copy:hover {
   font-weight: 600;
   padding: 1px 7px;
   border-radius: 999px;
-  margin-left: 8px;
+  margin-left: var(--spacing-03);
   vertical-align: middle;
   background: #ffffff12;
   color: #ffffffb0;
@@ -78,11 +78,11 @@ html.light .site-docs .prompt-copy:hover {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 24px;
+  gap: var(--spacing-06);
 }
 
 .buttonInventory .caption {
-  margin-top: 16px;
+  margin-top: var(--spacing-05);
   font-size: 12px;
   line-height: 18px;
   color: rgba(255, 255, 255, 0.45);
@@ -182,25 +182,10 @@ html.light .site-docs .prompt-copy:hover {
   box-shadow: 0 0 0 1px #2c2c2c, 0 0 0 3px #0d99ff;
 }
 
-.buttonInventory .product-button.legacy-indigo {
-  width: 112px;
-  height: 40px;
-  border-radius: var(--radius-02);
-  padding: 6px var(--spacing-04);
-  background: #4e40f3;
-  font-size: 14px;
-  line-height: 16px;
-  font-weight: 600;
-  user-select: none;
-  transition: all 150ms ease-out;
-}
-.buttonInventory .product-button.legacy-indigo:hover { background: #6255FF; }
-.buttonInventory .product-button.legacy-indigo:active { background: #0a78c9; }
-
 .buttonInventory .product-button.pricing-ledge {
   width: 100%;
-  margin-bottom: 3px;
-  border-radius: 13px;
+  margin-bottom: var(--spacing-02);
+  border-radius: var(--radius-04);
   padding: var(--spacing-04) var(--spacing-05);
   font-size: 14px;
   line-height: 20px;
@@ -283,23 +268,6 @@ html.light .site-docs .prompt-copy:hover {
 .buttonInventory .product-button.pricing-enterprise:active {
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 0 rgba(0, 0, 0, 0.1), 0 1px 0 0 #d4d4d8;
 }
-.buttonInventory .product-button.header-gradient {
-  height: 32px;
-  border-radius: 9999px;
-  padding: 6px 16px;
-  background-color: #0d99ff;
-  background-image: linear-gradient(to right, #3b82f6, #a855f7);
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-  user-select: none;
-  transition: all 150ms ease-out;
-}
-.buttonInventory .product-button.header-gradient:hover {
-  background-color: #0b87e0;
-  background-image: linear-gradient(to right, #2563eb, #9333ea);
-}
-.buttonInventory .product-button.header-gradient:active { background-color: #0a78c9; }
 
 @media (prefers-reduced-motion: reduce) {
   .buttonInventory .product-button.pricing-ledge { transition: none; }
@@ -311,7 +279,7 @@ html.light .site-docs .prompt-copy:hover {
   gap: var(--spacing-03);
   height: auto;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-01);
   padding: 0;
   background-color: transparent;
   color: #fff;
@@ -341,8 +309,8 @@ html.light .site-docs .prompt-copy:hover {
   grid-template-columns: subgrid;
   grid-column: 1 / -1;
   align-items: center;
-  column-gap: 16px;
-  padding: 40px 48px;
+  column-gap: var(--spacing-05);
+  padding: var(--spacing-08) 48px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .buttonInventory .size-row:last-child {
@@ -353,7 +321,7 @@ html.light .site-docs .prompt-copy:hover {
   width: auto;
   justify-self: stretch;
   box-sizing: border-box;
-  padding: 0 20px;
+  padding: 0 var(--spacing-05);
 }
 .buttonInventory .size-dim {
   grid-column: 3;
@@ -365,7 +333,7 @@ html.light .site-docs .prompt-copy:hover {
 .buttonInventory .size-dim {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-03);
   flex-shrink: 0;
   box-sizing: border-box;
 }
@@ -406,15 +374,15 @@ html.light .site-docs .prompt-copy:hover {
 
 /* Size | Height table under the specimen. Header rule matches Shawn's 14:49 2px / 72% divider. */
 .buttonInventory .size-table {
-  margin-top: 32px;
+  margin-top: var(--spacing-07);
   background: transparent;
 }
 .buttonInventory .size-table-head,
 .buttonInventory .size-table-row {
   display: grid;
   grid-template-columns: minmax(200px, 1fr) minmax(180px, 1fr);
-  gap: 16px 24px;
-  padding: 12px 0;
+  gap: var(--spacing-05) var(--spacing-06);
+  padding: var(--spacing-04) 0;
   align-items: center;
 }
 .buttonInventory .size-table-head {
@@ -451,7 +419,7 @@ html.light .buttonInventory .size-table-row code {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: var(--spacing-05);
 }
 .buttonInventory .product-cta {
   position: relative;
@@ -538,6 +506,7 @@ html.light .buttonInventory .size-table-row code {
    inset 1px bottom the brand-flat hover #6317E3.
    Hover fill is linear-gradient(180deg, #731DFB 0%, #9452FF 100%). */
 .buttonInventory .product-cta.cta-primary {
+  padding: 0 var(--spacing-05);
   background-color: var(--topview-purple);
   background-image: none;
   color: #fff;
@@ -546,6 +515,9 @@ html.light .buttonInventory .size-table-row code {
     inset 0 -1px 0 0 #6317e3;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+}
+.buttonInventory .product-cta.cta-primary:not(.size-h32):not(.size-h36):not(.size-h40):not(.size-h48) {
+  height: 39px;
 }
 .buttonInventory .product-cta.cta-primary::before,
 .buttonInventory .product-cta.cta-primary:hover::before {

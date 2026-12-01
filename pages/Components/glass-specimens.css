@@ -41,7 +41,7 @@
   background: #731DFB33;
   color: #d7c2ff;
   border: 1px solid #731DFB55;
-  margin-left: 8px;
+  margin-left: var(--spacing-03);
   vertical-align: middle;
 }
 
@@ -54,7 +54,7 @@
 .glassSpecimens .row {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: var(--spacing-05);
   align-items: flex-start;
 }
 
@@ -70,15 +70,15 @@
   line-height: 16px;
   color: #fffc;
   background: #00000099;
-  padding: 2px 7px;
-  border-radius: 6px;
+  padding: var(--spacing-01) 7px;
+  border-radius: var(--radius-01);
   text-align: center;
 }
 
 .glassSpecimens .stage {
   position: relative;
   isolation: isolate;
-  border-radius: 16px;
+  border-radius: var(--radius-05);
   padding: 64px 48px;
   overflow: hidden;
   background: var(--background);
@@ -126,7 +126,7 @@
   overflow: hidden;
   border: 0;
   padding: 0;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   color: #fff;
   background-color: rgba(31, 31, 38, 0.6);
@@ -210,7 +210,7 @@
   pointer-events: none;
   height: 30px;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-02);
   white-space: nowrap;
   font-size: 12px;
   line-height: 16px;
@@ -483,7 +483,7 @@
   position: relative;
   z-index: 2;
   display: flex;
-  padding: 2px;
+  padding: var(--spacing-01);
 }
 .glassSpecimens .bf-seg .tabs button {
   width: 52px;
@@ -505,28 +505,7 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 16px;
-}
-
-/* ===== 6 Icon buttons (unlocked / pending) ===== */
-.glassSpecimens .ibtn {
-  width: 32px;
-  height: 32px;
-  border-radius: 9999px;
-  display: grid;
-  place-items: center;
-}
-.glassSpecimens .ibtn.sq {
-  border-radius: var(--radius-02);
-}
-.glassSpecimens .ibtn svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  gap: var(--spacing-05);
 }
 
 /* ===== 7 Card · micro glass ===== */
@@ -610,7 +589,7 @@
   font-size: 13px;
   line-height: 18px;
   font-weight: 650;
-  margin: 0 0 4px;
+  margin: 0 0 var(--spacing-02);
   font-family: inherit;
 }
 .glassSpecimens .card-micro p {
@@ -624,10 +603,10 @@
 .glassSpecimens .material-field {
   width: 100%;
   padding: 28px;
-  border-radius: 12px;
+  border-radius: var(--radius-04);
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: var(--spacing-05);
   justify-content: center;
   align-items: stretch;
   background: linear-gradient(180deg, #D893FF 0%, #B919FF 100%);
@@ -636,12 +615,12 @@
 .glassSpecimens .material-plate {
   width: 200px;
   min-height: 112px;
-  padding: 16px;
+  padding: var(--spacing-05);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-  gap: 2px;
+  gap: var(--spacing-01);
   text-align: left;
   color: #fff;
   font: inherit;
@@ -670,7 +649,7 @@
 }
 
 .glassSpecimens button.material-plate.g {
-  padding: 16px;
+  padding: var(--spacing-05);
   font: inherit;
   font-size: 14px;
   line-height: 20px;
@@ -696,147 +675,8 @@
   font-weight: 400;
   color: rgba(255, 255, 255, 0.72);
 }
-/* Bot memory tour. Values from aigc-web-turbo GuideBubble/index.module.css.
-   The box and arrow are one outline. Not locked. */
-.glassSpecimens .tour-specimen {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-}
-.glassSpecimens .guide-bubble {
-  --guide-bubble-bg: rgb(18 18 20 / 0.92);
-  --guide-bubble-bg-solid: rgb(20 20 24 / 0.92);
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: max-content;
-  min-width: 240px;
-  max-width: min(320px, 100%);
-  padding: 16px;
-  border-radius: 18px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #b3b3b3;
-}
-.glassSpecimens .guide-text {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.glassSpecimens .guide-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-.glassSpecimens .guide-title {
-  flex: 1;
-  margin: 0;
-  color: #cba6ff;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.glassSpecimens .guide-body {
-  margin: 0;
-  color: #b3b3b3;
-  font-size: 12px;
-  line-height: 18px;
-  font-weight: 400;
-  text-wrap: pretty;
-}
-.glassSpecimens .guide-highlight {
-  color: #fff;
-  font-weight: 500;
-}
-.glassSpecimens .guide-close {
-  margin: -2px -2px 0 0;
-  padding: 2px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: rgb(255 255 255 / 0.6);
-  cursor: pointer;
-}
-.glassSpecimens .guide-close:hover {
-  color: rgb(255 255 255 / 0.9);
-  background: rgb(255 255 255 / 0.1);
-}
-.glassSpecimens .guide-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.glassSpecimens .guide-step {
-  display: inline-flex;
-  align-items: center;
-  height: 24px;
-  padding-right: 8px;
-  color: rgb(255 255 255 / 0.35);
-  font-size: 11px;
-  line-height: 1;
-  font-weight: 500;
-}
-.glassSpecimens .guide-action {
-  height: 24px;
-  padding: 0 10px;
-  border: 1px solid rgb(255 255 255 / 0.03);
-  border-radius: 8px;
-  background: #3a3a3a;
-  color: #fff;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.glassSpecimens .guide-action:hover {
-  opacity: 0.9;
-}
-.glassSpecimens .guide-surface {
-  position: absolute;
-  z-index: -1;
-  left: -80px;
-  top: -80px;
-  pointer-events: none;
-  isolation: isolate;
-  background: var(--guide-bubble-bg);
-  -webkit-backdrop-filter: blur(30px) saturate(140%);
-  backdrop-filter: blur(30px) saturate(140%);
-}
-.glassSpecimens .guide-stroke-layer {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-}
-.glassSpecimens .tour-replay {
-  border: 0;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.72);
-  font: inherit;
-  font-size: 13px;
-  line-height: 18px;
-  text-decoration: underline;
-  cursor: pointer;
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glassSpecimens .guide-surface {
-    background: var(--guide-bubble-bg-solid);
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .glassSpecimens .guide-surface {
-    background: var(--guide-bubble-bg-solid);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
 .glassSpecimens .material-use {
-  margin: 16px 0 0;
+  margin: var(--spacing-05) 0 0;
   min-height: 18px;
   font-size: 13px;
   line-height: 18px;
@@ -851,7 +691,7 @@
   position: relative;
   width: 240px;
   height: 150px;
-  border-radius: 12px;
+  border-radius: var(--radius-04);
   overflow: hidden;
   isolation: isolate;
   background:
@@ -1001,7 +841,7 @@
 
 .glassSpecimens .state-label {
   font-size: 12px;
-  margin-bottom: 8px;
+  margin-bottom: var(--spacing-03);
   opacity: 0.8;
 }
 
@@ -1023,7 +863,7 @@
   font-size: 11px;
   line-height: 15px;
   color: #ffffffa8;
-  margin: 0 0 12px;
+  margin: 0 0 var(--spacing-04);
   font-weight: 400;
 }
 
@@ -1059,8 +899,8 @@
   align-items: center;
   overflow: hidden;
   border: none;
-  border-radius: 16px;
-  padding: 10px 16px;
+  border-radius: var(--radius-05);
+  padding: 10px var(--spacing-05);
   color: #000;
   background: rgb(255 255 255 / 0.96);
   -webkit-backdrop-filter: blur(16px) brightness(1) contrast(0.9) saturate(1.8);
@@ -1096,7 +936,7 @@
 .glassSpecimens .glass-toast .pt-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-03);
   width: 100%;
 }
 .glassSpecimens .glass-toast .pt-icon {

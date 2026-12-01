@@ -1,0 +1,149 @@
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-08);
+  padding-bottom: var(--spacing-08);
+}
+
+.overview-title {
+  margin: 0;
+  max-width: 16ch;
+  font-family: "Instrument Serif", "Times New Roman", Times, serif;
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  font-synthesis: none;
+  color: var(--site-heading-color, #fff);
+}
+
+.overview-line {
+  margin: var(--spacing-04) 0 0;
+  max-width: 28rem;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 400;
+}
+
+.overview .prompt-copy {
+  margin-top: var(--spacing-05);
+}
+
+.overview-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-04);
+}
+
+.overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-03);
+  min-height: 112px;
+  padding: var(--spacing-05);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-05);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-fast);
+}
+
+.overview-card:hover {
+  background: var(--fill);
+}
+
+.overview-card:focus-visible {
+  outline: 2px solid #9452ff;
+  outline-offset: 2px;
+}
+
+.overview-card h2 {
+  margin: 0;
+}
+
+.overview-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+html.light .site-docs .overview-card {
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+html.light .site-docs .overview-card:hover {
+  background: #f4f4f4;
+}
+
+html.light .site-docs .overview-card p {
+  color: rgba(17, 17, 17, 0.6);
+}
+
+.overview-source {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-03);
+  min-width: 0;
+}
+
+.overview-file {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+}
+
+.overview-file:hover {
+  color: #fff;
+}
+
+.overview-frame {
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-04);
+  background: var(--background);
+  padding: var(--spacing-05);
+  overflow: auto;
+}
+
+.overview-frame pre {
+  margin: 0;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+html.light .site-docs .overview-file {
+  color: rgba(17, 17, 17, 0.55);
+}
+
+html.light .site-docs .overview-file:hover {
+  color: #111;
+}
+
+html.light .site-docs .overview-frame {
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+@media (min-width: 800px) {
+  .overview-title {
+    font-size: 64px;
+  }
+
+  .overview-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overview-card {
+    transition: none;
+  }
+}

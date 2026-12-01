@@ -3,6 +3,7 @@ import { Language, translations } from '../../translations';
 import './overlays-specimens.css';
 import './glass-specimens.css';
 import '../../registry/button.css';
+import GuideBubbleSpecimen from './GuideBubbleSpecimen';
 import Hover from './Hover';
 import DropdownMenu from './DropdownMenu';
 
@@ -64,7 +65,7 @@ const Overlays: React.FC<OverlaysProps> = ({ language }) => {
 
   return (
     <div className="overlaySpecimens space-y-24">
-      <section>
+      <section id="overlays-popover" className="scroll-mt-8">
         <SectionHeading title={t.popover} />
         <div className="stage is-popover">
           <div className="popover-wrap" ref={popoverRef}>
@@ -107,7 +108,7 @@ const Overlays: React.FC<OverlaysProps> = ({ language }) => {
         </div>
       </section>
 
-      <section>
+      <section id="overlays-tooltip" className="scroll-mt-8">
         <SectionHeading title={t.tooltip} />
         <div className="glassSpecimens">
           <div className="stage is-tooltip">
@@ -123,13 +124,21 @@ const Overlays: React.FC<OverlaysProps> = ({ language }) => {
         </div>
       </section>
 
+      <section id="overlays-tour" className="scroll-mt-8">
+        <SectionHeading title={t.tour} />
+        <div className="stage is-tour">
+          <GuideBubbleSpecimen language={language} />
+          <p className="tour-note">{t.tourStepSpec}</p>
+        </div>
+      </section>
+
       {/* Hover card: the product hover light (formerly the Hover page). */}
       <section id="overlays-hover-card" className="scroll-mt-8">
         <SectionHeading title={t.hoverCard} />
         <Hover language={language} />
       </section>
 
-      <section>
+      <section id="overlays-dialog" className="scroll-mt-8">
         <SectionHeading title={t.dialog} />
         <div className="stage">
           <button type="button" className="overlay-trigger" onClick={() => setDialogOpen(true)}>

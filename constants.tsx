@@ -225,6 +225,11 @@ const withoutHidden = (items: NavItem[]): NavItem[] =>
 /** Full tree, hidden sections included. Use NAV_ITEMS for anything shown. */
 export const ALL_NAV_ITEMS: NavItem[] = [
   {
+    id: 'start',
+    label: 'Overview',
+    path: '/start',
+  },
+  {
     id: 'logo',
     label: 'Logo',
     path: '/logo',

@@ -15,10 +15,10 @@
   z-index: 50;
   min-width: 150px;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--radius-04);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(17, 18, 20, 0.95);
-  padding: 4px;
+  padding: var(--spacing-02);
   color: #fff;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(24px);
@@ -47,9 +47,9 @@
   cursor: default;
   user-select: none;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--radius-00);
   background: transparent;
-  padding: 6px 8px;
+  padding: 6px var(--spacing-03);
   font: inherit;
   font-size: 14px;
   line-height: 20px;
@@ -75,14 +75,14 @@
   color: #fecaca;
 }
 .menuSpecimens .menu-icon {
-  margin-right: 8px;
+  margin-right: var(--spacing-03);
   flex-shrink: 0;
 }
 
 /* Separator: -mx-1 my-1 h-px bg-muted (global.css .dark --muted 217.2 32.6% 17.5%). */
 .menuSpecimens .menu-separator {
   height: 1px;
-  margin: 4px -4px;
+  margin: var(--spacing-02) calc(var(--spacing-02) * -1);
   background: hsl(217.2, 32.6%, 17.5%);
 }
 
@@ -199,7 +199,7 @@
   cursor: pointer;
   user-select: none;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-02);
   padding: var(--spacing-03);
   background: transparent;
   color: #fff;
@@ -231,5 +231,5 @@
 .menuSpecimens .bsel-item-text {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-03);
 }

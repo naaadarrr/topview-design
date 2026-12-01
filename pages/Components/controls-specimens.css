@@ -21,7 +21,7 @@
   font-weight: 600;
   padding: 1px 7px;
   border-radius: 999px;
-  margin-left: 8px;
+  margin-left: var(--spacing-03);
   vertical-align: middle;
   background: #ffffff12;
   color: #ffffffb0;
@@ -32,7 +32,7 @@
   font-size: 12px;
   line-height: 16px;
   color: #ffffff80;
-  margin: 0 0 8px;
+  margin: 0 0 var(--spacing-03);
 }
 
 .controlsSpecimens figure {
@@ -49,7 +49,7 @@
 .controlsSpecimens .stage {
   position: relative;
   isolation: isolate;
-  border-radius: 16px;
+  border-radius: var(--radius-05);
   padding: 64px 48px;
   overflow: hidden;
   background: var(--background);
@@ -76,7 +76,7 @@
      of that padded column; it has no width token of its own. */
   width: 416px;
   max-width: 100%;
-  border-radius: 16px;
+  border-radius: var(--radius-05);
   border: 1px solid rgba(255, 255, 255, 0.04);
   background: rgba(255, 255, 255, 0.08);
 }
@@ -105,8 +105,8 @@
   min-height: 240px;
   margin: 0;
   border: 0;
-  border-radius: 16px;
-  padding: 8px 12px;
+  border-radius: var(--radius-05);
+  padding: var(--spacing-03) var(--spacing-04);
   resize: none;
   background: transparent;
   box-shadow: none;
@@ -130,11 +130,11 @@
 .controlsSpecimens .search-field {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-03);
   width: min(320px, 100%);
   height: 40px;
   margin: 0;
-  padding: 0 8px 0 12px;
+  padding: 0 var(--spacing-03) 0 var(--spacing-04);
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.04);
   background: rgba(255, 255, 255, 0.08);
@@ -242,9 +242,9 @@
   box-sizing: border-box;
   height: 20px;
   width: 32px;
-  padding: 2px;
+  padding: var(--spacing-01);
   border: 0;
-  border-radius: 50px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   background: #6e6e6e;
   transition: background-color 200ms ease-in-out;
@@ -278,7 +278,7 @@
   display: block;
   width: 16px;
   height: 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: #fff;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   translate: 0 0;
@@ -305,7 +305,7 @@
 .controlsSpecimens .choice-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--spacing-03);
   margin: 0;
   cursor: pointer;
   color: rgba(255, 255, 255, 0.7);
@@ -323,7 +323,7 @@
   box-sizing: border-box;
   width: 16px;
   height: 16px;
-  padding: 2px;
+  padding: var(--spacing-01);
   flex-shrink: 0;
   border-radius: 2px;
   border: 1px solid rgba(255, 255, 255, 0.7);
@@ -379,7 +379,7 @@
 .controlsSpecimens .radio-option {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-03);
   margin: 0;
   padding: 0;
   border: 0;
@@ -412,10 +412,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--spacing-03);
   width: 12rem;
-  padding: 6px 12px;
-  border-radius: 12px;
+  padding: 6px var(--spacing-04);
+  border-radius: var(--radius-04);
   border: 1px solid rgba(255, 255, 255, 0.04);
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
@@ -456,7 +456,7 @@
   font-size: 14px;
   line-height: 20px;
   color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 8px;
+  margin-bottom: var(--spacing-03);
 }
 
 .controlsSpecimens .select-menu {
@@ -534,7 +534,7 @@
 
 .controlsSpecimens .select-item {
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-02);
   padding: var(--spacing-03);
   background: transparent;
   color: #fff;
@@ -563,10 +563,10 @@
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-03);
   margin: 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 8px 12px;
+  padding: var(--spacing-03) var(--spacing-04);
   color: #8a8a8a;
 }
 
@@ -604,7 +604,7 @@
 }
 
 .controlsSpecimens .select-empty {
-  padding: 8px 12px;
+  padding: var(--spacing-03) var(--spacing-04);
   font-size: 12px;
   line-height: 16px;
   color: #8a8a8a;
@@ -615,7 +615,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-03);
   width: max-content;
 }
 
@@ -660,7 +660,7 @@
   height: 100%;
   overflow: hidden;
   border-radius: 999px;
-  padding: 0 12px;
+  padding: 0 var(--spacing-04);
   font-size: 13px;
   line-height: 16px;
   font-weight: 500;
@@ -780,7 +780,7 @@
   position: relative;
   width: 100%;
   height: 16px;
-  margin-top: 4px;
+  margin-top: var(--spacing-02);
   pointer-events: none;
 }
 
@@ -800,7 +800,7 @@
 
 
 .controlsSpecimens .caption {
-  margin-top: 16px;
+  margin-top: var(--spacing-05);
   max-width: 40rem;
   font-size: 12px;
   line-height: 18px;
@@ -878,17 +878,11 @@
   outline: none;
 }
 
-.controlsSpecimens .toolbar-divider {
-  width: 1px;
-  height: 16px;
-  background: #333333;
-}
-
 /* Ohm field, input, textarea, native select. Dark values from design.ohmmmm.com/forms. */
 .controlsSpecimens .form-field {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--spacing-04);
   width: min(334px, 100%);
   text-align: left;
 }
@@ -928,14 +922,14 @@
 
 .controlsSpecimens .text-input {
   height: 36px;
-  padding: 4px 12px;
-  border-radius: 28px;
+  padding: var(--spacing-02) var(--spacing-04);
+  border-radius: var(--radius-pill);
 }
 
 .controlsSpecimens .note-area {
   min-height: 64px;
-  padding: 12px;
-  border-radius: 16px;
+  padding: var(--spacing-04);
+  border-radius: var(--radius-05);
   resize: none;
 }
 
@@ -972,7 +966,7 @@
 .controlsSpecimens .login-fields {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--spacing-03);
   width: 100%;
   max-width: 100%;
 }

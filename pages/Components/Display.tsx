@@ -3,7 +3,6 @@ import { Language, translations } from '../../translations';
 import StatusBadgeLab from './StatusBadgeLab';
 import './overlays-specimens.css';
 import './display-specimens.css';
-import './glass-specimens.css';
 
 interface DisplayProps {
   language: Language;
@@ -105,17 +104,16 @@ const Display: React.FC<DisplayProps> = ({ language }) => {
     { value: 'custom', label: t.tabCustom },
   ];
   const [activeTab, setActiveTab] = useState('public');
-  const [bfIndex, setBfIndex] = useState(0);
   const [homeTab, setHomeTab] = useState<'functions' | 'skills'>('functions');
 
   return (
     <div className="overlaySpecimens displaySpecimens space-y-24">
-      <section>
+      <section id="display-badge" className="scroll-mt-8">
         <SectionHeading title={t.statusBadgeTitle} />
         <StatusBadgeLab language={language} />
       </section>
 
-      <section>
+      <section id="display-tag" className="scroll-mt-8">
         <SectionHeading title={t.tagTitle} />
         <div className="stage">
           <div className="model-tags">
@@ -128,7 +126,7 @@ const Display: React.FC<DisplayProps> = ({ language }) => {
         </div>
       </section>
 
-      <section>
+      <section id="display-avatar" className="scroll-mt-8">
         <SectionHeading title={t.avatarTitle} />
         <div className="stage">
           <div className="avatar-row">
@@ -155,7 +153,7 @@ const Display: React.FC<DisplayProps> = ({ language }) => {
         </div>
       </section>
 
-      <section>
+      <section id="display-card" className="scroll-mt-8">
         <SectionHeading title={t.cardTitle} />
         <div className="stage">
           <div className="board-card">
@@ -184,7 +182,7 @@ const Display: React.FC<DisplayProps> = ({ language }) => {
         </div>
       </section>
 
-      <section>
+      <section id="display-tabs" className="scroll-mt-8">
         <SectionHeading title={t.tabsTitle} />
         <div className="stage">
           <div className="voice-tabs" role="tablist" aria-label={t.tabsTitle}>
@@ -203,36 +201,9 @@ const Display: React.FC<DisplayProps> = ({ language }) => {
             ))}
           </div>
         </div>
-
-        <div id="display-bf-segmented-b" className="mt-12 scroll-mt-8">
-          <h4 className="font-heading text-[14px] leading-[20px] font-semibold text-white/70 mb-4">{t.bfTitle}</h4>
-          <div className="stage">
-            {/* Same markup and classes as the bf-segmented-b rule page (LockSpecimens), recipe in glass-specimens.css .bf-seg */}
-            <div className="glassSpecimens">
-              <div className="bf-seg-demo">
-                <div className="bf-seg">
-                  <div className="thumb" style={{ transform: `translateX(${bfIndex * 52}px)` }} />
-                  <div className="tabs" role="tablist">
-                    {['720p', '1080p'].map((label, i) => (
-                      <button
-                        key={label}
-                        type="button"
-                        role="tab"
-                        aria-selected={bfIndex === i}
-                        onClick={() => setBfIndex(i)}
-                      >
-                        {label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
 
-      <section>
+      <section id="display-subtool" className="scroll-mt-8">
         <SectionHeading title={t.subtoolTitle} />
         <div className="stage">
           <SubtoolTabs
@@ -245,7 +216,7 @@ const Display: React.FC<DisplayProps> = ({ language }) => {
         </div>
       </section>
 
-      <section>
+      <section id="display-home-tabs" className="scroll-mt-8">
         <SectionHeading title={t.homeTabsTitle} />
         <div className="stage">
           <div className="home-tab-list" role="tablist" aria-label={t.homeTabsAria}>

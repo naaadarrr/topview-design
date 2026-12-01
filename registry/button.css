@@ -80,6 +80,8 @@
   background-color: #fff;
 }
 .product-cta.cta-primary {
+  height: 39px;
+  padding: 0 var(--spacing-05, 16px);
   background-color: var(--topview-purple, #731DFB);
   background-image: none;
   color: #fff;
@@ -100,7 +102,7 @@
 .product-cta.cta-primary.size-h36,
 .product-cta.cta-primary.size-h40,
 .product-cta.cta-primary.size-h48 {
-  padding: 0 20px;
+  padding: 0 var(--spacing-05, 16px);
 }
 .product-cta.cta-primary.size-h32 { height: 32px; }
 .product-cta.cta-primary.size-h36 { height: 36px; }
@@ -180,7 +182,7 @@
   gap: var(--spacing-03, 8px);
   height: auto;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-01);
   padding: 0;
   background-color: transparent;
   color: #fff;
