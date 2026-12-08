@@ -5,7 +5,7 @@
   --background: #101010;
   --surface: #131313;
   --fill: #2F2F2F;
-  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-subtle: #FFFFFF12;
   --border-strong: #232323;
 
   --spacing-01: 2px;
@@ -123,6 +123,11 @@ html.light .site-docs .text-white\/10 { color: rgba(17, 17, 17, 0.10); }
 html.light .site-docs .bg-transparent.border-white\/30,
 html.light .site-docs .border-dashed.border-white\/30 {
   border-color: rgba(0, 0, 0, 0.25);
+}
+
+/* Role-table header rule. White/70 on the light page reads as a pale line. */
+html.light .site-docs .border-b-2.border-white\/70 {
+  border-bottom-color: rgba(17, 17, 17, 0.7);
 }
 
 /* Locked / product stages stay the existing dark #101010 and keep light type. */

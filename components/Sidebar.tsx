@@ -43,7 +43,6 @@ const Sidebar: React.FC<SidebarProps> = ({
       case 'components-display': return c.display;
       case 'components-feedback': return c.feedback;
       case 'components-button': return c.buttons;
-      case 'colors-layers': return translations[language].colors.layers;
       case 'juhuo-colors': return t.juhuoColors;
       default: {
         if (id.startsWith('components-rules/')) {

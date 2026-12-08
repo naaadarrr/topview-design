@@ -256,15 +256,6 @@ export const ALL_NAV_ITEMS: NavItem[] = [
         id: 'colors',
         label: 'Color',
         path: '/colors',
-        children: [
-          { id: 'colors-purple', label: 'Purple', path: '/colors/purple' },
-          { id: 'colors-supporting', label: 'Supporting', path: '/colors/supporting' },
-          { id: 'colors-layers', label: 'Layers', path: '/colors/layers' },
-          { id: 'colors-gray', label: 'Gray', path: '/colors/gray' },
-          { id: 'colors-gradients', label: 'Gradients', path: '/colors/gradients' },
-          { id: 'colors-accessibility', label: 'Accessibility', path: '/colors/accessibility' },
-          { id: 'colors-incorrect', label: 'Incorrect', path: '/colors/incorrect' },
-        ],
       },
       {
         id: 'spacing',

@@ -4,13 +4,10 @@ import {
   TOPVIEW_PURPLE_SCALE,
   TOPVIEW_SUPPORTING_COLORS,
 } from '../constants';
-import { HOMEPAGE_GRAY_GROUPS } from '../constants/homepageGrays';
 import {
-  COLOR_CROSS_LAYER,
   COLOR_ROLE_PRIMARY,
-  COLOR_ROLES,
-  type CrossLayerId,
-  type RoleCandidate,
+  GRAY_ROLES,
+  type GrayRoleId,
 } from '../constants/colorRoles';
 import { Language, translations } from '../translations';
 import { ColorSwatch } from '../types';
@@ -22,40 +19,33 @@ interface ColorsProps {
 
 type ColorCopy = (typeof translations)['en']['colors'];
 
-const CROSS_TITLE_KEY: Record<CrossLayerId, keyof ColorCopy> = {
-  text: 'layersRoleText',
-  'border-subtle': 'layersRoleBorderSubtle',
-  'border-strong': 'layersRoleBorderStrong',
-  fill: 'layersRoleFill',
+const GRAY_WHEN_KEY: Record<GrayRoleId, keyof ColorCopy> = {
+  background: 'grayWhenBackground',
+  surface: 'grayWhenSurface',
+  'surface-raised': 'grayWhenSurfaceRaised',
+  overlay: 'grayWhenOverlay',
+  fill: 'grayWhenFill',
+  text: 'grayWhenText',
+  'text-secondary': 'grayWhenTextSecondary',
+  'text-muted': 'grayWhenTextMuted',
+  'border-subtle': 'grayWhenBorderSubtle',
+  'border-strong': 'grayWhenBorderStrong',
 };
 
-const CROSS_DUTY_KEY: Record<CrossLayerId, keyof ColorCopy> = {
-  text: 'layersDutyText',
-  'border-subtle': 'layersDutyBorderSubtle',
-  'border-strong': 'layersDutyBorderStrong',
-  fill: 'layersDutyFill',
+const GRAY_SOURCE_KEY: Record<GrayRoleId, keyof ColorCopy> = {
+  background: 'graySourceBackground',
+  surface: 'graySourceSurface',
+  'surface-raised': 'graySourceSurfaceRaised',
+  overlay: 'graySourceOverlay',
+  fill: 'graySourceFill',
+  text: 'graySourceText',
+  'text-secondary': 'graySourceTextSecondary',
+  'text-muted': 'graySourceTextMuted',
+  'border-subtle': 'graySourceBorderSubtle',
+  'border-strong': 'graySourceBorderStrong',
 };
 
-const HexNote: React.FC<{
-  item: RoleCandidate;
-  note: string;
-  pendingLabel: string;
-  copied: string | null;
-  onCopy: (hex: string) => void;
-}> = ({ item, note, pendingLabel, copied, onCopy }) => (
-  <button
-    type="button"
-    onClick={() => onCopy(item.hex)}
-    aria-label={copied === item.hex ? `Copied ${item.hex}` : `Copy ${item.hex}`}
-    className="mt-2 block text-left"
-  >
-    <span className="font-sans text-[13px] font-medium tabular-nums text-white/80">{item.hex}</span>
-    {item.pending && (
-      <span className="ml-1.5 font-sans text-[12px] leading-[18px] text-white/45">{pendingLabel}</span>
-    )}
-    <span className="mt-0.5 block font-sans text-[12px] leading-[17px] text-white/45">{note}</span>
-  </button>
-);
+const GRAY_ROLE_GRID = 'md:grid-cols-[minmax(168px,0.9fr)_minmax(220px,1.4fr)_minmax(168px,1fr)_minmax(168px,1fr)]';
 
 const Colors: React.FC<ColorsProps> = ({ language }) => {
 
@@ -78,36 +68,37 @@ const Colors: React.FC<ColorsProps> = ({ language }) => {
   };
 
   const renderScale = (scale: ColorSwatch[]) => (
-    <div className="flex w-full h-24 rounded-[10px] overflow-hidden border border-white/5">
-      {scale.map((color) => (
-        <div
-          key={color.name}
-          className="flex-1 group relative cursor-pointer hover:z-10"
-          style={{ backgroundColor: color.hex }}
-          onClick={() => copyToClipboard(color.hex)}
-        >
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-            <div className="px-3 py-1.5 bg-white text-black text-[9px] font-bold rounded-full shadow-2xl uppercase tracking-widest whitespace-nowrap">
-              {copied === color.hex ? 'Copied' : 'Copy'}
-            </div>
-          </div>
-          <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 px-3 py-2 bg-white text-black text-[10px] font-bold rounded-lg shadow-xl opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 whitespace-nowrap pointer-events-none flex flex-col items-center gap-0.5 border border-black/5">
-            <span className="uppercase tracking-wider font-sans">{color.name}</span>
-            <span className="font-mono text-neutral-400">{color.hex}</span>
-            <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-1 border-4 border-transparent border-t-white"></div>
-          </div>
-        </div>
-      ))}
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-11">
+      {scale.map((color) => {
+        const isCopied = copied === color.hex;
+        return (
+          <button
+            key={color.name}
+            type="button"
+            onClick={() => copyToClipboard(color.hex)}
+            aria-label={isCopied ? `Copied ${color.name} ${color.hex}` : `Copy ${color.name} ${color.hex}`}
+            className="flex flex-col items-stretch bg-transparent p-0 text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white/70"
+          >
+            <span className="block h-14 rounded-[8px] border border-white/10" style={{ backgroundColor: color.hex }} />
+            <span className="mt-1 font-sans text-[12px] leading-[16px] text-white">{color.name}</span>
+            <span className="font-sans text-[12px] leading-[16px] tabular-nums text-white/70">{isCopied ? 'Copied' : color.hex}</span>
+          </button>
+        );
+      })}
     </div>
   );
 
-  const background = COLOR_ROLES.find((role) => role.id === 'background');
-  const surface = COLOR_ROLES.find((role) => role.id === 'surface');
-  const raised = COLOR_ROLES.find((role) => role.id === 'surface-raised');
-  const overlay = COLOR_ROLES.find((role) => role.id === 'overlay');
+  const colorSections = [
+    { id: 'colors-purple', label: t.purple },
+    { id: 'colors-supporting', label: t.supporting },
+    { id: 'colors-gray', label: t.gray },
+    { id: 'colors-gradients', label: t.gradients },
+    { id: 'colors-accessibility', label: t.accessibility },
+  ];
 
   return (
     <div className="max-w-full text-white space-y-48 pb-40 overflow-x-hidden">
+      <div>
       <div className="flex flex-col md:flex-row justify-between items-start gap-8 w-full">
         <h1 className="site-h1">
           {t.title}
@@ -115,6 +106,18 @@ const Colors: React.FC<ColorsProps> = ({ language }) => {
         <p className="max-w-md text-[20px] leading-[26px] font-sans text-white mt-4 md:mt-10 font-normal">
           {t.desc}
         </p>
+      </div>
+      <nav className="mt-6 flex flex-wrap gap-x-4 gap-y-2 lg:hidden" aria-label={t.title}>
+        {colorSections.map((section) => (
+          <a
+            key={section.id}
+            href={`#colors/${section.id}`}
+            className="font-sans text-[14px] leading-[20px] text-white/80 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white/70"
+          >
+            {section.label}
+          </a>
+        ))}
+      </nav>
       </div>
 
       <section id="colors-purple" className="scroll-mt-8">
@@ -221,197 +224,98 @@ const Colors: React.FC<ColorsProps> = ({ language }) => {
       </section>
 
 
-      <section id="colors-layers" className="fade-in scroll-mt-8" style={{ animationDelay: '0.11s' }}>
-        <div className="flex flex-col gap-4 mb-10">
-          <h2 className="site-h2">{t.layers}</h2>
-          <p className="max-w-xl text-[14px] leading-[20px] font-sans text-white/60 font-normal">
-            {t.layersDesc}
-          </p>
+      <section id="colors-gray" className="fade-in scroll-mt-8" style={{ animationDelay: '0.12s' }}>
+        <div className="mb-10">
+          <h2 className="site-h2">{t.gray}</h2>
         </div>
 
-        <div className="max-w-2xl">
-          <div
-            className="rounded-[24px] p-8 border border-white/15"
-            style={{ background: background?.hex ?? 'transparent' }}
-          >
-            {background?.hex && (
-              <button
-                type="button"
-                onClick={() => copyToClipboard(background.hex!)}
-                aria-label={copied === background.hex ? `Copied ${background.hex}` : `Copy ${background.hex}`}
-                className="mb-6 block text-left"
-              >
-                <div className="font-sans text-[11px] leading-[16px] font-medium text-white/70">{t.layersRoleBackground}</div>
-                <div className="mt-1 font-sans text-[13px] leading-[18px] font-medium tabular-nums text-white">{background.hex}</div>
-                <div className="mt-0.5 font-sans text-[12px] leading-[17px] text-white/60">{t.layersDutyBackground}</div>
-              </button>
-            )}
-            <div className="rounded-[18px] p-8" style={{ background: surface?.hex ?? 'transparent' }}>
-              {surface?.hex && (
-                <button
-                  type="button"
-                  onClick={() => copyToClipboard(surface.hex!)}
-                  aria-label={copied === surface.hex ? `Copied ${surface.hex}` : `Copy ${surface.hex}`}
-                  className="mb-6 block text-left"
-                >
-                  <div className="font-sans text-[11px] leading-[16px] font-medium text-white/80">{t.layersRoleSurface}</div>
-                  <div className="mt-1 font-sans text-[13px] leading-[18px] font-medium tabular-nums text-white">{surface.hex}</div>
-                  <div className="mt-0.5 font-sans text-[12px] leading-[17px] text-white/60">{t.layersDutySurface}</div>
-                </button>
-              )}
-              <div className="rounded-[14px] p-8 border border-dashed border-white/30 bg-transparent">
-                <div className="font-sans text-[11px] leading-[16px] font-medium text-white/55">
-                  {t.layersRoleSurfaceRaised} · {t.layersPending}
-                </div>
-                <div className="mt-0.5 font-sans text-[12px] leading-[17px] text-white/45">{t.layersDutySurfaceRaised}</div>
-                {raised?.alsoVerified?.map((item) => (
-                  <HexNote
-                    key={item.hex}
-                    item={item}
-                    note={t[item.sourceKey as keyof ColorCopy]}
-                    pendingLabel={t.layersPending}
-                    copied={copied}
-                    onCopy={copyToClipboard}
-                  />
-                ))}
-                <div className="mt-6 rounded-[10px] p-8 border border-dashed border-white/25 bg-transparent">
-                  <div className="font-sans text-[11px] leading-[16px] font-medium text-white/50">
-                    {t.layersRoleOverlay} · {t.layersPending}
-                  </div>
-                  <div className="mt-0.5 font-sans text-[12px] leading-[17px] text-white/45">{t.layersDutyOverlay}</div>
-                  {overlay?.alsoVerified?.map((item) => (
-                    <HexNote
-                      key={item.hex}
-                      item={item}
-                      note={t[item.sourceKey as keyof ColorCopy]}
-                      pendingLabel={t.layersPending}
-                      copied={copied}
-                      onCopy={copyToClipboard}
-                    />
-                  ))}
-                </div>
+        <h3 className="site-h3 mb-2">{t.grayRolesTitle}</h3>
+        <p className="mb-6 max-w-xl font-sans text-[13px] leading-[19px] text-white/55">{t.grayDesc}</p>
+        <div className={`hidden md:grid ${GRAY_ROLE_GRID} gap-x-6 border-b-2 border-white/70 pb-3 font-sans text-[13px] leading-[18px] font-bold text-white`}>
+          <span>{t.grayColRole}</span>
+          <span>{t.grayColWhen}</span>
+          <span>{t.grayColDark}</span>
+          <span>{t.grayColLight}</span>
+        </div>
+        {GRAY_ROLES.map((role) => {
+          const decided = role.status !== 'pending';
+          return (
+            <div
+              key={role.id}
+              className={`grid grid-cols-1 gap-1 border-b border-white/10 py-4 md:items-center md:gap-x-6 md:py-3 ${GRAY_ROLE_GRID}`}
+            >
+              <div className="flex items-baseline gap-2">
+                <span className={`font-sans text-[14px] leading-[20px] font-medium ${decided ? 'text-white' : 'text-white/70'}`}>{role.id}</span>
               </div>
-            </div>
-          </div>
-          <p className="mt-3 font-sans text-[12px] leading-[17px] text-white/45">
-            {t.layersStackCaption}
-          </p>
-        </div>
-
-        <div className="mt-14 max-w-3xl">
-          <h3 className="site-h3 mb-6">{t.layersCrossTitle}</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
-            {COLOR_CROSS_LAYER.map((item) => (
-              <div key={item.id}>
-                <div className="font-sans text-[14px] leading-[20px] font-medium text-white">
-                  {t[CROSS_TITLE_KEY[item.id as CrossLayerId]]}
-                </div>
-                <div className="mt-0.5 font-sans text-[13px] leading-[18px] text-white/55">
-                  {t[CROSS_DUTY_KEY[item.id as CrossLayerId]]}
-                </div>
-                {item.hex ? (
+              <div>
+                <div className="mb-0.5 font-sans text-[12px] leading-[16px] text-white/45 md:hidden">{t.grayColWhen}</div>
+                <p className={`font-sans text-[14px] leading-[20px] ${decided ? 'text-white' : 'text-white/60'}`}>{t[GRAY_WHEN_KEY[role.id]]}</p>
+              </div>
+              <div>
+                <div className="mb-0.5 font-sans text-[12px] leading-[16px] text-white/45 md:hidden">{t.grayColDark}</div>
+                {role.status === 'pending' ? (
+                  <span className="font-sans text-[13px] leading-[18px] text-white/45">{t.layersPending}</span>
+                ) : (
                   <button
                     type="button"
-                    onClick={() => copyToClipboard(item.hex!)}
-                    aria-label={copied === item.hex ? `Copied ${item.hex}` : `Copy ${item.hex}`}
-                    className="mt-1 block text-left font-sans text-[13px] leading-[18px] font-medium tabular-nums text-white/80"
+                    onClick={() => copyToClipboard(role.dark)}
+                    aria-label={copied === role.dark ? `Copied ${role.dark}` : `Copy ${role.dark}`}
+                    className="flex items-center gap-2 text-left"
                   >
-                    {item.hex}
+                    <span
+                      className="h-5 w-5 shrink-0 rounded-[4px] border border-white/15"
+                      style={{ background: role.dark }}
+                    />
+                    <span className="font-sans text-[13px] font-medium tabular-nums text-white/80">{role.dark}</span>
                   </button>
-                ) : (
-                  <div className="mt-1 font-sans text-[12px] leading-[18px] text-white/45">{t.layersPending}</div>
                 )}
-                {item.alsoVerified?.map((cand) => (
-                  <HexNote
-                    key={`${item.id}-${cand.hex}`}
-                    item={cand}
-                    note={t[cand.sourceKey as keyof ColorCopy]}
-                    pendingLabel={t.layersPending}
-                    copied={copied}
-                    onCopy={copyToClipboard}
-                  />
-                ))}
               </div>
-            ))}
+              <div>
+                <div className="mb-0.5 font-sans text-[12px] leading-[16px] text-white/45 md:hidden">{t.grayColLight}</div>
+                {role.light == null ? (
+                  <span className="font-sans text-[13px] leading-[18px] text-white/40">{t.layersPending}</span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => copyToClipboard(role.light)}
+                    aria-label={copied === role.light ? `Copied ${role.light}` : `Copy ${role.light}`}
+                    className="flex items-center gap-2 text-left"
+                  >
+                    <span
+                      className="h-5 w-5 shrink-0 rounded-[4px] border border-white/15"
+                      style={{ background: role.light }}
+                    />
+                    <span className="font-sans text-[13px] font-medium tabular-nums text-white/80">{role.light}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          );
+        })}
+
+        <details className="mt-8 max-w-2xl">
+          <summary className="cursor-pointer font-sans text-[14px] leading-[20px] text-white/70 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white/50">
+            {t.grayEngTitle}
+          </summary>
+          <div className="mt-4 space-y-3">
+            <p className="font-sans text-[13px] leading-[19px] text-white/55">{t.grayEngMount}</p>
+            <p className="font-sans text-[13px] leading-[19px] text-white/55">{t.grayEngOverlay}</p>
+            <ul className="space-y-2">
+              {GRAY_ROLES.map((role) => (
+                <li key={role.token} className="grid grid-cols-1 gap-0.5 sm:grid-cols-[minmax(200px,240px)_1fr] sm:gap-x-4">
+                  <code className="font-mono text-[12px] leading-[16px] text-white/80">{role.token}</code>
+                  <span className="font-sans text-[12px] leading-[16px] text-white/50">
+                    {role.dark ?? t.layersPending}
+                    {' / '}
+                    {role.light ?? t.layersPending}
+                    {' '}
+                    {t[GRAY_SOURCE_KEY[role.id]]}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-
-        <div className="mt-12 max-w-2xl space-y-3">
-          <h3 className="site-h3">{t.layersNotesTitle}</h3>
-          <p className="font-sans text-[13px] leading-[19px] text-white/55">{t.layersNotePrimary}</p>
-          <p className="font-sans text-[13px] leading-[19px] text-white/55">{t.layersNoteGlass}</p>
-          <p className="font-sans text-[13px] leading-[19px] text-white/55">{t.layersNoteInverse}</p>
-          <p className="font-sans text-[13px] leading-[19px] text-white/55">{t.layersNoteLeftovers}</p>
-          <p className="font-sans text-[13px] leading-[19px] text-white/55">{t.layersNoteFlyout}</p>
-        </div>
-      </section>
-
-      <section id="colors-gray" className="fade-in scroll-mt-8" style={{ animationDelay: '0.12s' }}>
-        <div className="flex flex-col gap-4 mb-8">
-          <h2 className="site-h2">{t.gray}</h2>
-          <p className="max-w-xl text-[14px] leading-[20px] font-sans text-white/60 font-normal">
-            {t.grayDesc}
-          </p>
-        </div>
-        <div className="mt-14">
-          <h3 className="site-h3 mb-2">{t.grayInventoryTitle}</h3>
-          <p className="max-w-2xl mb-10 font-sans text-[13px] leading-[19px] text-white/50">{t.grayInventoryIntro}</p>
-        <div className="space-y-16">
-          {HOMEPAGE_GRAY_GROUPS.map((group) => {
-            const groupTitle =
-              group.id === 'surface' ? t.grayGroupSurface
-              : group.id === 'text' ? t.grayGroupText
-              : group.id === 'line' ? t.grayGroupLine
-              : group.id === 'fill' ? t.grayGroupFill
-              : t.grayGroupDual;
-            return (
-              <div key={group.id}>
-                <h3 className="site-h3 mb-5">{groupTitle}</h3>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8">
-                  {group.swatches.map((color) => {
-                    const isCopied = copied === color.hex;
-                    const usage = color.usage[language];
-                    return (
-                      <button
-                        key={color.hex}
-                        type="button"
-                        onClick={() => copyToClipboard(color.hex)}
-                        aria-label={isCopied ? `Copied ${color.hex}` : `Copy ${color.hex}`}
-                        className="flex w-full flex-col items-stretch bg-transparent p-0 text-left"
-                      >
-                        <div
-                          className="h-20 rounded-[20px] border border-white/15"
-                          style={{ background: color.hex }}
-                        />
-                        <div className="mt-2 flex items-center justify-between gap-2">
-                          <span className="font-sans text-[13px] font-medium tabular-nums text-white/80">
-                            {color.hex}
-                          </span>
-                          <span className="shrink-0 text-white" aria-hidden="true">
-                            {isCopied ? (
-                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M20 6L9 17l-5-5" />
-                              </svg>
-                            ) : (
-                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                                <rect x="9" y="9" width="13" height="13" rx="2" />
-                                <path d="M5 15V5a2 2 0 0 1 2-2h10" />
-                              </svg>
-                            )}
-                          </span>
-                        </div>
-                        <p className="mt-2 font-sans text-[12px] leading-[17px] text-white/55">
-                          {usage}
-                        </p>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        </div>
+        </details>
       </section>
 
       <section id="colors-gradients" className="fade-in scroll-mt-8" style={{ animationDelay: '0.15s' }}>
@@ -481,19 +385,16 @@ const Colors: React.FC<ColorsProps> = ({ language }) => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            {/* Purple Background */}
             <div className="bg-[#731DFB] aspect-square rounded-[10px] flex flex-col items-center justify-center gap-6 relative group overflow-hidden">
                 <span className="text-[64px] font-heading font-medium text-white relative z-10 transition-transform duration-700">Text</span>
                 <span className="text-[10px] font-sans tracking-widest uppercase text-white/60 relative z-10 font-bold">Pass, AAA (7.08:1)</span>
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.1)_0%,_transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
             </div>
-            {/* Black Background */}
             <div className="bg-[#000000] aspect-square rounded-[10px] border border-white/5 flex flex-col items-center justify-center gap-6 relative group overflow-hidden">
                 <span className="text-[64px] font-heading font-medium text-[#9452FF] relative z-10 transition-transform duration-700">Text</span>
                 <span className="text-[10px] font-sans tracking-widest uppercase text-white/60 relative z-10 font-bold">Pass, AA (4.91:1)</span>
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(94,105,255,0.1)_0%,_transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
             </div>
-            {/* White Background */}
             <div className="bg-white aspect-square rounded-[10px] border border-white/5 flex flex-col items-center justify-center gap-6 relative group overflow-hidden">
                 <span className="text-[64px] font-heading font-medium text-[#731DFB] relative z-10 transition-transform duration-700">Text</span>
                 <span className="text-[10px] font-sans tracking-widest uppercase text-black/40 relative z-10 font-bold">Pass, AA (6.16:1)</span>
@@ -501,7 +402,6 @@ const Colors: React.FC<ColorsProps> = ({ language }) => {
             </div>
         </div>
 
-        {/* Dark Background Contrast Subsection */}
         <div className="mt-32">
           <h3 className="site-h3 mb-10">{language === 'zh' ? '暗色背景对比度 (WCAG)' : 'Dark Background Contrast (WCAG)'}</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
@@ -514,12 +414,12 @@ const Colors: React.FC<ColorsProps> = ({ language }) => {
               const isFail = item.status.includes('Fail');
               const isRecommended = item.id === '4';
               return (
-                <div 
-                  key={item.id} 
+                <div
+                  key={item.id}
                   className="bg-black aspect-square rounded-[10px] border border-white/5 flex flex-col items-center justify-center gap-6 relative group overflow-hidden"
                 >
                   <div className="relative">
-                    <span 
+                    <span
                       className="text-[64px] font-heading font-medium transition-all duration-700 relative z-10"
                       style={{ color: item.color }}
                     >
@@ -539,134 +439,20 @@ const Colors: React.FC<ColorsProps> = ({ language }) => {
                         <span className="text-[10px] font-mono text-white/50">{item.color}</span>
                     </div>
                   </div>
-                  
+
                   {isRecommended && (
                     <div className="absolute bottom-0 left-0 right-0 bg-[#731DFB] py-2 translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex items-center justify-center z-20">
                       <span className="text-[10px] font-bold text-white uppercase tracking-widest">{t.bestPractice}</span>
                     </div>
                   )}
-                  
-                  <div 
+
+                  <div
                       className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
                       style={{ background: `radial-gradient(circle at center, ${item.color}15 0%, transparent 70%)` }}
                   ></div>
                 </div>
               );
             })}
-          </div>
-        </div>
-
-        {/* Incorrect Examples Section */}
-        <div id="colors-incorrect" className="mt-48 scroll-mt-8">
-          <div className="flex flex-col gap-4 mb-16">
-            <h2 className="site-h2">{t.incorrect}</h2>
-            <p className="max-w-md text-[14px] leading-[20px] font-sans text-white/60 font-normal">
-              {t.incorrectDesc}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            {/* Color Usage Card */}
-            <div className="bg-white/5 rounded-[12px] p-8">
-              <div className="bg-[#222222] rounded-[8px] aspect-video flex items-center justify-center p-8 mb-8 border border-white/5">
-                <div className="flex gap-4">
-                  {/* Correct */}
-                  <div className="flex flex-col items-center gap-2">
-                    <div className="w-16 h-24 bg-[#731DFB] rounded-sm relative">
-                      <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-white rounded-full flex items-center justify-center shadow-lg z-10">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#731DFB" strokeWidth="4">
-                          <path d="M20 6L9 17L4 12" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                  {/* Incorrect 1 */}
-                  <div className="flex flex-col items-center gap-2">
-                    <div className="w-16 h-24 bg-[#4E40F3] rounded-sm relative">
-                      <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/10 z-10">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3">
-                          <path d="M18 6L6 18M6 6l12 12" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                  {/* Incorrect 2 */}
-                  <div className="flex flex-col items-center gap-2">
-                    <div className="w-16 h-24 bg-[#6255FF] rounded-sm relative">
-                      <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/10 z-10">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3">
-                          <path d="M18 6L6 18M6 6l12 12" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <h4 className="text-xl font-bold mb-2 font-sans transition-colors">{language === 'zh' ? '不要替代品牌紫' : "Don't substitute Brand Purple"}</h4>
-              <p className="text-sm text-white/40 font-sans leading-relaxed">{language === 'zh' ? '始终使用提供的 Topview Purple，除非有特定的 UI 或无障碍需求。' : 'Always use the provided Topview Purple unless you have a specific UI or accessibility need.'}</p>
-            </div>
-
-            {/* Gradient Usage Card */}
-            <div className="bg-white/5 rounded-[12px] p-8">
-              <div className="bg-[#222222] rounded-[8px] aspect-video flex items-center justify-center p-8 mb-8 border border-white/5">
-                <div className="flex gap-4">
-                  {/* Correct Gradient 1 */}
-                  <div className="flex flex-col items-center gap-2">
-                    <div 
-                      className="w-16 h-24 rounded-sm relative"
-                      style={{ background: 'linear-gradient(180deg, #731DFB 0%, #A873FF 100%)' }}
-                    >
-                      <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-white rounded-full flex items-center justify-center shadow-lg z-10">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#731DFB" strokeWidth="4">
-                          <path d="M20 6L9 17L4 12" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                  {/* Correct Gradient 2 */}
-                  <div className="flex flex-col items-center gap-2">
-                    <div 
-                      className="w-16 h-24 rounded-sm relative"
-                      style={{ background: 'linear-gradient(90deg, #A873FF 0.04%, #E2CCFF 99.93%)' }}
-                    >
-                      <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-white rounded-full flex items-center justify-center shadow-lg z-10">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#731DFB" strokeWidth="4">
-                          <path d="M20 6L9 17L4 12" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                  {/* Incorrect Gradient 1 */}
-                  <div className="flex flex-col items-center gap-2">
-                    <div 
-                      className="w-16 h-24 rounded-sm relative"
-                      style={{ background: 'linear-gradient(83.305deg, rgb(30, 52, 255) 1.5249%, rgb(48, 213, 229) 44.341%, rgb(223, 224, 255) 68.597%, rgb(229, 59, 229) 97.781%)' }}
-                    >
-                      <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/10 z-10">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3">
-                          <path d="M18 6L6 18M6 6l12 12" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                  {/* Incorrect Gradient 2 */}
-                  <div className="flex flex-col items-center gap-2">
-                    <div 
-                      className="w-16 h-24 rounded-sm relative"
-                      style={{ background: 'linear-gradient(90deg, #5943F5 11.11%, #89FCC1 47.91%, #BB5BFF 81.55%), linear-gradient(77deg, #1E34FF 1.52%, #30D5E5 44.34%, #DFE0FF 68.6%, #E53BE5 97.78%)' }}
-                    >
-                      <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/10 z-10">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3">
-                          <path d="M18 6L6 18M6 6l12 12" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <h4 className="text-xl font-bold mb-2 font-sans transition-colors">{language === 'zh' ? '避免浑浊或复杂的渐变' : "Don't make muddy gradients"}</h4>
-              <p className="text-sm text-white/40 font-sans leading-relaxed">{language === 'zh' ? '渐变应保持明亮。如果使用渐变，请确保在起始色和结束色之间不会变成灰色或紫色。' : 'Gradients should be bright. If you are using gradients, make sure they do not turn muddy or grey in between.'}</p>
-            </div>
           </div>
         </div>
       </section>
