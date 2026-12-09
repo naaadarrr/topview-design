@@ -1,0 +1,145 @@
+{
+  "name": "topview-neutral",
+  "version": "draft",
+  "updated": "2026-12-09",
+  "prefix": "--tv-color-",
+  "notes": [
+    "Copy these values. Do not invent a hex.",
+    "Do not use the docs reading background #EFEFEF as a product color.",
+    "Text uses three tiers: text, text-secondary, text-muted. Do not use ink or muted. text-disabled is deferred.",
+    "Hover and focus are not color tokens. Glass is not part of Gray.",
+    "overlay is a scrim that dims the page. It is not the Overlays component."
+  ],
+  "roles": [
+    {
+      "role": "background",
+      "css": "--tv-color-background",
+      "use": "页底",
+      "dark": {
+        "value": "#101010",
+        "status": "locked"
+      },
+      "light": {
+        "value": "#FFFFFF",
+        "status": "locked"
+      }
+    },
+    {
+      "role": "surface",
+      "css": "--tv-color-surface",
+      "use": "主面板、输入、会话",
+      "dark": {
+        "value": "#131313",
+        "status": "locked"
+      },
+      "light": {
+        "value": "#FFFFFF",
+        "status": "locked"
+      }
+    },
+    {
+      "role": "surface-raised",
+      "css": "--tv-color-surface-raised",
+      "use": "菜单、tooltip、抬起的一层",
+      "dark": {
+        "value": "#242424",
+        "status": "chosen"
+      },
+      "light": {
+        "value": "#FAFAFA",
+        "status": "chosen"
+      }
+    },
+    {
+      "role": "overlay",
+      "css": "--tv-color-overlay",
+      "use": "压暗整页的蒙层。不是菜单",
+      "dark": {
+        "value": "#00000099",
+        "status": "chosen"
+      },
+      "light": {
+        "value": "#00000099",
+        "status": "chosen"
+      }
+    },
+    {
+      "role": "fill",
+      "css": "--tv-color-fill",
+      "use": "弱填充、图标砖。不是悬停",
+      "dark": {
+        "value": "#2F2F2F",
+        "status": "locked"
+      },
+      "light": {
+        "value": "#F5F5F5",
+        "status": "locked"
+      }
+    },
+    {
+      "role": "text",
+      "css": "--tv-color-text",
+      "use": "正文和主信息。最实的一档",
+      "dark": {
+        "value": "#FFFFFF",
+        "status": "chosen"
+      },
+      "light": {
+        "value": "#0A0A0A",
+        "status": "chosen"
+      }
+    },
+    {
+      "role": "text-secondary",
+      "css": "--tv-color-text-secondary",
+      "use": "仍可读的说明、标签",
+      "dark": {
+        "value": "#D4D4D4",
+        "status": "chosen"
+      },
+      "light": {
+        "value": "#171717",
+        "status": "chosen"
+      }
+    },
+    {
+      "role": "text-muted",
+      "css": "--tv-color-text-muted",
+      "use": "可忽略的旁注、时间",
+      "dark": {
+        "value": "#8A8A8A",
+        "status": "chosen"
+      },
+      "light": {
+        "value": "#737373",
+        "status": "chosen"
+      }
+    },
+    {
+      "role": "border-subtle",
+      "css": "--tv-color-border-subtle",
+      "use": "低对比分隔。优先白透明",
+      "dark": {
+        "value": "#FFFFFF12",
+        "status": "locked"
+      },
+      "light": {
+        "value": "#E5E5E5",
+        "status": "locked"
+      }
+    },
+    {
+      "role": "border-strong",
+      "css": "--tv-color-border-strong",
+      "use": "更明显的分隔、灰实线",
+      "dark": {
+        "value": "#232323",
+        "status": "locked"
+      },
+      "light": {
+        "value": "#D1D5DC",
+        "status": "locked"
+      }
+    }
+  ]
+}

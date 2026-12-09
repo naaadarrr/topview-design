@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "registry": "shadcn build registry.json -o public/r"
+    "registry": "shadcn build registry.json -o public/r",
+    "agent-entry": "node --experimental-strip-types scripts/export-agent-entry.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

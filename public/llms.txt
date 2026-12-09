@@ -1,0 +1,23 @@
+Topview Design System
+
+People and agents use the same role names. Do not scrape the page body.
+
+Read in this order.
+
+1. https://topview-design.vercel.app/DESIGN.md
+2. https://topview-design.vercel.app/tokens/neutral.json
+3. https://topview-design.vercel.app/md/logo.md
+4. https://topview-design.vercel.app/md/color.md
+5. https://topview-design.vercel.app/md/spacing.md
+6. https://topview-design.vercel.app/md/radius.md
+7. https://topview-design.vercel.app/md/typography.md
+8. https://topview-design.vercel.app/md/glass.md
+9. https://topview-design.vercel.app/md/motion.md
+10. https://topview-design.vercel.app/md/forms.md
+11. https://topview-design.vercel.app/md/buttons.md
+12. https://topview-design.vercel.app/md/overlays.md
+13. https://topview-design.vercel.app/md/display.md
+14. https://topview-design.vercel.app/md/toast.md
+
+MCP: https://topview-design.vercel.app/mcp
+Tools: list_sections, get_section, search_docs.
