@@ -27,20 +27,107 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-04);
+  justify-content: flex-start;
+  gap: var(--spacing-05);
 }
 
 .overview-actions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-03);
+  gap: var(--spacing-04);
 }
 
-.overview-actions .prompt-copy {
-  margin-top: 0;
+.overview-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.72);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.overview-action:hover {
+  color: #fff;
+}
+
+.overview-action:focus-visible {
+  outline: 2px solid #9452ff;
+  outline-offset: 2px;
+}
+
+.overview-action-more {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.overview-more {
+  position: relative;
+}
+
+.overview-menu {
+  position: absolute;
+  top: calc(100% + var(--spacing-02));
+  left: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-01);
+  margin: 0;
+  padding: var(--spacing-02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-02);
+  background: var(--surface);
+}
+
+.overview-menu button,
+.overview-menu a {
+  display: block;
+  padding: var(--spacing-02) var(--spacing-03);
+  border: 0;
+  border-radius: var(--radius-00);
+  background: none;
+  color: rgba(255, 255, 255, 0.86);
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: left;
   text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.overview-menu button:hover,
+.overview-menu a:hover {
+  background: var(--fill);
+}
+
+html.light .site-docs .overview-action {
+  color: rgba(17, 17, 17, 0.72);
+}
+
+html.light .site-docs .overview-action:hover {
+  color: #111;
+}
+
+html.light .site-docs .overview-menu {
+  border-color: rgba(0, 0, 0, 0.12);
+  background: #fff;
+}
+
+html.light .site-docs .overview-menu button,
+html.light .site-docs .overview-menu a {
+  color: #181818;
+}
+
+html.light .site-docs .overview-menu button:hover,
+html.light .site-docs .overview-menu a:hover {
+  background: #f4f4f4;
 }
 
 .overview-line {
@@ -60,15 +147,61 @@
 .overview-card {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-03);
-  min-height: 112px;
-  padding: var(--spacing-05);
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-05);
   background: var(--surface);
   color: inherit;
   text-decoration: none;
   transition: background-color var(--dur-fast) var(--ease-fast);
+}
+
+.overview-specimen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--spacing-08) * 2 + 56px);
+  padding: var(--spacing-06);
+  background: var(--background);
+  border-bottom: 1px solid var(--border-subtle);
+  pointer-events: none;
+}
+
+.overview-scale {
+  display: flex;
+  width: 100%;
+  height: 56px;
+  overflow: hidden;
+  border-radius: var(--radius-02);
+}
+
+.overview-scale span {
+  flex: 1 1 0;
+}
+
+.overview-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-04);
+  width: 100%;
+}
+
+.overview-controls .login-input {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.overview-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-03);
+  padding: var(--spacing-05);
 }
 
 .overview-card:hover {
@@ -94,6 +227,15 @@
 html.light .site-docs .overview-card {
   background: #fff;
   border-color: rgba(0, 0, 0, 0.12);
+}
+
+html.light .site-docs .overview-specimen {
+  background: #efefef;
+  border-bottom-color: rgba(0, 0, 0, 0.12);
+}
+
+html.light .site-docs .overview-controls .login-input {
+  color: rgba(17, 17, 17, 0.4);
 }
 
 html.light .site-docs .overview-card:hover {
