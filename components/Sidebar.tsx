@@ -39,6 +39,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       case 'typography': return t.typography;
       case 'motion': return t.motion;
       case 'components': return t.components;
+      case 'working-with-ai': return t.workingWithAi;
       case 'glass': return c.glass;
       case 'components-rules': return c.rules;
       case 'components-controls': return c.controls;

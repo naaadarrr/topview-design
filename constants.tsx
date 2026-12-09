@@ -306,6 +306,7 @@ export const ALL_NAV_ITEMS: NavItem[] = [
       { id: 'components-feedback', label: 'Feedback', path: '/components/feedback' },
     ],
   },
+  { id: 'working-with-ai', label: 'Working with AI', path: '/working-with-ai' },
 ];
 
 export const NAV_ITEMS: NavItem[] = withoutHidden(ALL_NAV_ITEMS);

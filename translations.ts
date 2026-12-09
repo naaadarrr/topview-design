@@ -12,6 +12,7 @@ export const translations = {
       typography: "Typography",
       motion: "Motion",
       components: "Components",
+      workingWithAi: "Working with AI",
       juhuoColors: "Color"
     },
     overview: {
@@ -23,7 +24,18 @@ export const translations = {
       foundations: "Foundations",
       foundationsBody: "Color, spacing, radius, type, glass, and motion.",
       components: "Components",
-      componentsBody: "Forms, buttons, overlays, display, and feedback."
+      componentsBody: "Forms, buttons, overlays, display, and feedback.",
+      brand: "Brand",
+      brandBody: "Logo, symbol, and favicon.",
+      ai: "Working with AI",
+      aiBody: "Prompt, markdown, llms.txt, and MCP."
+    },
+    ai: {
+      promptTitle: "Copy this prompt",
+      line: "Hand this system to an agent.",
+      markdownTitle: "Markdown",
+      llmsTitle: "llms.txt",
+      mcpTitle: "MCP"
     },
     agent: {
       title: "给 Agent",
@@ -608,6 +620,7 @@ export const translations = {
       typography: "字体",
       motion: "动效",
       components: "组件",
+      workingWithAi: "和 AI 一起用",
       juhuoColors: "颜色"
     },
     overview: {
@@ -619,7 +632,18 @@ export const translations = {
       foundations: "基础",
       foundationsBody: "颜色、间距、圆角、字体、玻璃和动效。",
       components: "组件",
-      componentsBody: "表单、按钮、浮层、展示和反馈。"
+      componentsBody: "表单、按钮、浮层、展示和反馈。",
+      brand: "标志",
+      brandBody: "标志、符号和图标。",
+      ai: "和 AI 一起用",
+      aiBody: "提示词、Markdown、llms.txt 和 MCP。"
+    },
+    ai: {
+      promptTitle: "复制这段提示词",
+      line: "把这套规范交给 Agent。",
+      markdownTitle: "Markdown",
+      llmsTitle: "llms.txt",
+      mcpTitle: "MCP"
     },
     agent: {
       title: "给 Agent",

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Sidebar from './components/Sidebar';
 import Logos from './pages/Logos';
 import Start from './pages/Start';
+import WorkingWithAi from './pages/WorkingWithAi';
 import Colors from './pages/Colors';
 import JuhuoColors from './pages/JuhuoColors';
 import Typography from './pages/Typography';
@@ -257,6 +258,7 @@ const App: React.FC = () => {
   const renderContent = () => {
     switch (activeSection) {
       case 'start': return <Start language={language} />;
+      case 'working-with-ai': return <WorkingWithAi language={language} />;
       case 'logo': return <Logos language={language} />;
       case 'colors': return <Colors language={language} />;
       case 'juhuo-colors': return <JuhuoColors language={language} />;

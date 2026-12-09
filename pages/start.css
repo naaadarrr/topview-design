@@ -23,113 +23,6 @@
   gap: var(--spacing-04);
 }
 
-.overview-head-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--spacing-05);
-}
-
-.overview-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-04);
-}
-
-.overview-action {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-02);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: rgba(255, 255, 255, 0.72);
-  font: inherit;
-  font-size: 14px;
-  line-height: 20px;
-  cursor: pointer;
-}
-
-.overview-action:hover {
-  color: #fff;
-}
-
-.overview-action:focus-visible {
-  outline: 2px solid #9452ff;
-  outline-offset: 2px;
-}
-
-.overview-action-more {
-  font-size: 20px;
-  line-height: 1;
-}
-
-.overview-more {
-  position: relative;
-}
-
-.overview-menu {
-  position: absolute;
-  top: calc(100% + var(--spacing-02));
-  left: 0;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-01);
-  margin: 0;
-  padding: var(--spacing-02);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-02);
-  background: var(--surface);
-}
-
-.overview-menu button,
-.overview-menu a {
-  display: block;
-  padding: var(--spacing-02) var(--spacing-03);
-  border: 0;
-  border-radius: var(--radius-00);
-  background: none;
-  color: rgba(255, 255, 255, 0.86);
-  font: inherit;
-  font-size: 13px;
-  line-height: 20px;
-  text-align: left;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.overview-menu button:hover,
-.overview-menu a:hover {
-  background: var(--fill);
-}
-
-html.light .site-docs .overview-action {
-  color: rgba(17, 17, 17, 0.72);
-}
-
-html.light .site-docs .overview-action:hover {
-  color: #111;
-}
-
-html.light .site-docs .overview-menu {
-  border-color: rgba(0, 0, 0, 0.12);
-  background: #fff;
-}
-
-html.light .site-docs .overview-menu button,
-html.light .site-docs .overview-menu a {
-  color: #181818;
-}
-
-html.light .site-docs .overview-menu button:hover,
-html.light .site-docs .overview-menu a:hover {
-  background: #f4f4f4;
-}
-
 .overview-line {
   margin: 0;
   max-width: 28rem;
@@ -197,6 +90,26 @@ html.light .site-docs .overview-menu a:hover {
   color: rgba(255, 255, 255, 0.4);
 }
 
+.overview-brand-mark {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.overview-ai-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-02);
+  width: 100%;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.overview-ai-lines span {
+  display: block;
+}
+
 .overview-card-copy {
   display: flex;
   flex-direction: column;
@@ -232,6 +145,10 @@ html.light .site-docs .overview-card {
 html.light .site-docs .overview-specimen {
   background: #efefef;
   border-bottom-color: rgba(0, 0, 0, 0.12);
+}
+
+html.light .site-docs .overview-specimen:has(.overview-brand-mark) {
+  background: var(--background);
 }
 
 html.light .site-docs .overview-controls .login-input {

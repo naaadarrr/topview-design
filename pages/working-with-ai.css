@@ -1,0 +1,70 @@
+.workingWithAi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-08);
+  padding-bottom: var(--spacing-08);
+}
+
+.workingWithAi-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-04);
+}
+
+.workingWithAi-line,
+.workingWithAi-prompt {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 400;
+}
+
+.workingWithAi-prompt {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.workingWithAi-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-04);
+}
+
+.workingWithAi-section h2 {
+  margin: 0;
+}
+
+.workingWithAi-file,
+.workingWithAi-links a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.workingWithAi-file:focus-visible,
+.workingWithAi-links a:focus-visible {
+  outline: 2px solid #9452ff;
+  outline-offset: 2px;
+}
+
+.workingWithAi-links,
+.workingWithAi-tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-02);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.workingWithAi-tools {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+html.light .site-docs .workingWithAi-tools {
+  color: rgba(17, 17, 17, 0.7);
+}
