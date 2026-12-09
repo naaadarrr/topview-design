@@ -22,6 +22,12 @@ export const translations = {
       components: "Components",
       componentsBody: "Forms, buttons, overlays, display, and feedback."
     },
+    agent: {
+      title: "给 Agent",
+      line: "把这个链接给你的 agent，让它按 Topview 设计系统做界面",
+      copy: "Copy",
+      copied: "Copied"
+    },
     landing: {
       logo: "Logo",
       foundations: "Foundations",
@@ -608,6 +614,12 @@ export const translations = {
       foundationsBody: "颜色、间距、圆角、字体、玻璃和动效。",
       components: "组件",
       componentsBody: "表单、按钮、浮层、展示和反馈。"
+    },
+    agent: {
+      title: "给 Agent",
+      line: "把这个链接给你的 agent，让它按 Topview 设计系统做界面",
+      copy: "复制",
+      copied: "已复制"
     },
     landing: {
       logo: "标志",

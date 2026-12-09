@@ -12,6 +12,7 @@ import ComponentsPage from './pages/Components/ComponentsPage';
 import Splash from './components/Splash';
 import { Language } from './translations';
 import { ALL_NAV_ITEMS, JUHUO_NAV_ITEMS, NAV_ITEMS, isHiddenSection } from './constants';
+import { markdownPath, sectionByPageId } from './agent/sections';
 import SiteThemeToggle, { TopviewWordmark } from './components/SiteThemeToggle';
 
 type ViewState = 'splash' | 'content';
@@ -174,6 +175,25 @@ const App: React.FC = () => {
 
 
   useEffect(() => {
+    const section = sectionByPageId(activeSection);
+    const existing = document.head.querySelector('link[rel="alternate"][data-agent-md]');
+    if (!section) {
+      existing?.remove();
+      return;
+    }
+    const href = markdownPath(section.id);
+    let link = existing as HTMLLinkElement | null;
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'alternate';
+      link.type = 'text/markdown';
+      link.setAttribute('data-agent-md', 'true');
+      document.head.appendChild(link);
+    }
+    link.href = href;
+  }, [activeSection]);
+
+  useEffect(() => {
     if (!mainRef.current || activeSubId) return;
     mainRef.current.scrollTop = 0;
   }, [activeSection, view, activeSubId]);
@@ -303,22 +323,20 @@ const App: React.FC = () => {
 
           <div className="flex-1 min-h-0 w-full pb-4 pt-4 overflow-hidden">
             <div className="mx-auto h-full min-h-0 w-[87.5%] max-w-[1680px]">
-              <div className="items-stretch lg:grid lg:grid-cols-[280px_minmax(0,1fr)] gap-4 h-full min-h-0 overflow-hidden">
-              <aside className="hidden lg:block h-full min-h-0 shrink-0 overflow-hidden">
-                <div className="site-frame site-sidebar h-full w-full rounded-2xl border border-white/10 overflow-hidden">
-                  <Sidebar
-                    activeId={activeSection}
-                    activeSubId={activeSubId}
-                    onNavigate={handleNavigate}
-                    language={language}
-                    brandLine={brandLine}
-                  />
-                </div>
+              <div className="site-frame h-full min-h-0 rounded-2xl border border-white/10 overflow-hidden lg:grid lg:grid-cols-[280px_minmax(0,1fr)]">
+              <aside className="site-sidebar hidden lg:block h-full min-h-0 shrink-0 overflow-hidden border-r border-white/10">
+                <Sidebar
+                  activeId={activeSection}
+                  activeSubId={activeSubId}
+                  onNavigate={handleNavigate}
+                  language={language}
+                  brandLine={brandLine}
+                />
               </aside>
 
               <main
                 ref={mainRef}
-                className="site-frame site-docs min-w-0 min-h-0 h-full rounded-2xl border border-white/10 overflow-y-auto overflow-x-hidden overscroll-contain"
+                className="site-docs min-w-0 min-h-0 h-full overflow-y-auto overflow-x-hidden overscroll-contain"
               >
                 <div className="p-6 md:p-8 h-full min-w-0">
                   <div className="w-full min-w-0 max-w-full">

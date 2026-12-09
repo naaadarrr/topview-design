@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { LLMS_URL, MCP_URL } from '../agent/sections';
 import { JUHUO_NAV_ITEMS, NAV_ITEMS } from '../constants';
 import { Language, translations } from '../translations';
 import lockedSystem from '../contracts/locked-system.json';
@@ -21,7 +22,9 @@ const Sidebar: React.FC<SidebarProps> = ({
   brandLine = 'topview',
 }) => {
   const t = translations[language].sidebar;
+  const agent = translations[language].agent;
   const navItems = brandLine === 'juhuo' ? JUHUO_NAV_ITEMS : NAV_ITEMS;
+  const [copiedLlms, setCopiedLlms] = useState(false);
 
   const c = translations[language].components;
 
@@ -55,8 +58,18 @@ const Sidebar: React.FC<SidebarProps> = ({
     }
   };
 
+  const copyLlms = async () => {
+    try {
+      await navigator.clipboard.writeText(LLMS_URL);
+      setCopiedLlms(true);
+      window.setTimeout(() => setCopiedLlms(false), 1500);
+    } catch {
+      setCopiedLlms(false);
+    }
+  };
+
   return (
-    <nav className="w-full h-full px-6 py-8 overflow-y-auto overflow-x-hidden overscroll-contain">
+    <nav className="w-full h-full px-6 py-8 overflow-y-auto overflow-x-hidden overscroll-contain flex flex-col">
       <div className="flex flex-col gap-1">
         {navItems.map((item) => {
           const isActive = activeId === item.id;
@@ -175,6 +188,19 @@ const Sidebar: React.FC<SidebarProps> = ({
             </div>
           );
         })}
+      </div>
+      <div className="mt-auto pt-8">
+        <p className="catalog-title px-3 text-[16px] leading-[22px] text-white">{agent.title}</p>
+        <p className="mt-2 px-3 font-sans text-[13px] leading-[18px] text-white/55">{agent.line}</p>
+        <button
+          type="button"
+          onClick={copyLlms}
+          className="mt-3 w-full rounded-lg border border-white/10 px-3 py-2 text-left font-sans text-[12px] leading-[16px] text-white/80 hover:text-white"
+        >
+          {copiedLlms ? agent.copied : agent.copy}
+          <span className="mt-1 block truncate text-[11px] leading-[14px] text-white/45">{LLMS_URL}</span>
+        </button>
+        <p className="mt-2 px-3 font-sans text-[11px] leading-[16px] text-white/45 break-all">{MCP_URL}</p>
       </div>
     </nav>
   );

@@ -74,6 +74,10 @@ html.light .site-frame {
   border-color: rgba(0, 0, 0, 0.12);
 }
 
+html.light .site-frame > aside {
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
 /* Sidebar + header docs type */
 html.light .site-sidebar .text-white,
 html.light .site-header .text-white,
@@ -318,10 +322,6 @@ html.light { --site-heading-color: #111111; }
   .site-h1 { font-size: 88px; }
   .site-h2 { font-size: 56px; line-height: 72px; }
 }
-@media (min-width: 1024px) {
-  .site-h1 { font-size: 112px; }
-}
-
 /* mem662: dark-mode specimen boards #181818 (page is #101010). Fill only; stroke and contents unchanged. */
 html.dark .site-docs .stage,
 html.dark .site-docs .product-toast-stage {
