@@ -17,6 +17,8 @@ export const translations = {
     overview: {
       title: "Overview",
       line: "Foundations and components for Topview.",
+      copyLlms: "Copy llms.txt",
+      viewMarkdown: "View Markdown",
       foundations: "Foundations",
       foundationsBody: "Color, spacing, radius, type, glass, and motion.",
       components: "Components",
@@ -610,6 +612,8 @@ export const translations = {
     overview: {
       title: "概览",
       line: "Topview 的基础和组件。",
+      copyLlms: "复制 llms.txt",
+      viewMarkdown: "查看 Markdown",
       foundations: "基础",
       foundationsBody: "颜色、间距、圆角、字体、玻璃和动效。",
       components: "组件",
