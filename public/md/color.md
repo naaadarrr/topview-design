@@ -1,6 +1,6 @@
 # Color
 
-Brand purple, supporting accents, and Gray roles.
+Color covers brand purple, supporting accents, Gray roles, approved gradients, and contrast pairs.
 
 ## Brand purple
 
@@ -44,16 +44,16 @@ Light background and surface are both `#FFFFFF`. The border separates them.
 
 | Role | When to use | Dark | Light |
 |---|---|---|---|
-| `background` | 页底 | `#101010` | `#FFFFFF` |
-| `surface` | 主面板、输入、会话 | `#131313` | `#FFFFFF` |
-| `surface-raised` | 菜单、tooltip、抬起的一层 | `#242424` | `#FAFAFA` |
-| `overlay` | 压暗整页的蒙层。不是菜单 | `#00000099` | `#00000099` |
-| `fill` | 弱填充、图标砖。不是悬停 | `#2F2F2F` | `#F5F5F5` |
-| `text` | 正文和主信息。最实的一档 | `#FFFFFF` | `#0A0A0A` |
-| `text-secondary` | 仍可读的说明、标签 | `#D4D4D4` | `#171717` |
-| `text-muted` | 可忽略的旁注、时间 | `#8A8A8A` | `#737373` |
-| `border-subtle` | 低对比分隔。优先白透明 | `#FFFFFF12` | `#E5E5E5` |
-| `border-strong` | 更明显的分隔、灰实线 | `#232323` | `#D1D5DC` |
+| `background` | Page ground | `#101010` | `#FFFFFF` |
+| `surface` | Main panel, input, and session | `#131313` | `#FFFFFF` |
+| `surface-raised` | Menus, tooltips, and a raised layer | `#242424` | `#FAFAFA` |
+| `overlay` | A scrim that dims the page. Not a menu | `#00000099` | `#00000099` |
+| `fill` | Weak fill and icon tiles. Not hover | `#2F2F2F` | `#F5F5F5` |
+| `text` | Body and primary information. The most solid step | `#FFFFFF` | `#0A0A0A` |
+| `text-secondary` | Still-readable descriptions and labels | `#D4D4D4` | `#171717` |
+| `text-muted` | Asides and timestamps you can ignore | `#8A8A8A` | `#737373` |
+| `border-subtle` | Low-contrast dividers. Prefer white alpha | `#FFFFFF12` | `#E5E5E5` |
+| `border-strong` | Clearer dividers and solid gray lines | `#232323` | `#D1D5DC` |
 
 <!-- gray-roles:end -->
 

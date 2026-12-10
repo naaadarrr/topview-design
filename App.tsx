@@ -9,9 +9,10 @@ import Typography from './pages/Typography';
 import Foundations from './pages/Foundations';
 import Glass from './pages/Glass';
 import Motion from './pages/Motion';
+import Icons from './pages/Icons';
 import ComponentsPage from './pages/Components/ComponentsPage';
 import Splash from './components/Splash';
-import { Language } from './translations';
+import { Language, translations } from './translations';
 import { ALL_NAV_ITEMS, JUHUO_NAV_ITEMS, NAV_ITEMS, isHiddenSection } from './constants';
 import { markdownPath, sectionByPageId } from './agent/sections';
 import SiteThemeToggle, { TopviewWordmark } from './components/SiteThemeToggle';
@@ -31,6 +32,12 @@ const KNOWN_SECTIONS = new Set(
 
 /** Old / group hashes land on the real Color, Spacing, and Radius pages. */
 const HASH_ALIASES: Record<string, { section: string; subId: string | null }> = {
+  'working-with-ai/ai-topview': { section: 'working-with-ai', subId: null },
+  'working-with-ai/ai-llms': { section: 'working-with-ai', subId: null },
+  'working-with-ai/ai-mcp': { section: 'working-with-ai', subId: null },
+  'working-with-ai/topview': { section: 'working-with-ai', subId: null },
+  'working-with-ai/llms': { section: 'working-with-ai', subId: null },
+  'working-with-ai/mcp': { section: 'working-with-ai', subId: null },
   color: { section: 'colors', subId: null },
   foundations: { section: 'colors', subId: null },
   'foundations/colors': { section: 'colors', subId: null },
@@ -267,12 +274,16 @@ const App: React.FC = () => {
       case 'typography': return <Typography language={language} />;
       case 'glass': return <Glass language={language} />;
       case 'motion': return <Motion language={language} />;
+      case 'icons': return <Icons language={language} />;
       case 'components-rules':
       case 'components-controls':
       case 'components-button':
       case 'components-overlays':
       case 'components-display':
       case 'components-feedback':
+      case 'components-breadcrumb':
+      case 'components-upload':
+      case 'components-empty':
         return (
           <ComponentsPage
             language={language}
@@ -305,9 +316,9 @@ const App: React.FC = () => {
       {showContent && (
         <div className="site-shell fixed inset-0 flex flex-col bg-[#101010] text-white overflow-hidden">
           <div className="shrink-0 pt-4">
-            <header className="site-header mx-auto h-[80px] w-[87.5%] max-w-[1680px] rounded-2xl border border-white/10 flex items-center px-5 md:px-6 bg-[#101010]">
+            <header className="site-header mx-auto h-[80px] w-[87.5%] max-w-[1680px] rounded-2xl border border-white/10 flex items-center justify-between gap-3 px-5 md:px-6 bg-[#101010]">
               <div
-                className="flex items-center cursor-pointer h-full gap-3"
+                className="flex items-center justify-self-start cursor-pointer gap-3 min-w-0"
                 onClick={goHome}
               >
                 {brandLine === 'juhuo' ? (
@@ -319,14 +330,17 @@ const App: React.FC = () => {
                   <TopviewWordmark />
                 )}
               </div>
-              <SiteThemeToggle language={language} />
+              <div className="justify-self-end">
+                <SiteThemeToggle language={language} />
+              </div>
             </header>
           </div>
 
           <div className="flex-1 min-h-0 w-full pb-4 pt-4 overflow-hidden">
             <div className="mx-auto h-full min-h-0 w-[87.5%] max-w-[1680px]">
-              <div className="site-frame h-full min-h-0 rounded-2xl border border-white/10 overflow-hidden lg:grid lg:grid-cols-[280px_minmax(0,1fr)]">
-              <aside className="site-sidebar hidden lg:block h-full min-h-0 shrink-0 overflow-hidden border-r border-white/10">
+              <div className="items-stretch lg:grid lg:grid-cols-[280px_minmax(0,1fr)] gap-4 h-full min-h-0 overflow-hidden">
+              <aside className="hidden lg:block h-full min-h-0 shrink-0 overflow-hidden">
+                <div className="site-frame site-sidebar h-full w-full rounded-2xl border border-white/10 overflow-hidden">
                 <Sidebar
                   activeId={activeSection}
                   activeSubId={activeSubId}
@@ -334,13 +348,14 @@ const App: React.FC = () => {
                   language={language}
                   brandLine={brandLine}
                 />
+                </div>
               </aside>
 
               <main
                 ref={mainRef}
-                className="site-docs min-w-0 min-h-0 h-full overflow-y-auto overflow-x-hidden overscroll-contain"
+                className="site-frame site-docs min-w-0 min-h-0 h-full rounded-2xl border border-white/10 overflow-y-auto overflow-x-hidden overscroll-contain"
               >
-                <div className="p-6 md:p-8 h-full min-w-0">
+                <div className="px-12 py-6 md:py-8 h-full min-w-0">
                   <div className="w-full min-w-0 max-w-full">
                     {renderContent()}
                   </div>

@@ -1,29 +1,34 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
-import {
-  AGENT_SECTIONS,
-  LLMS_URL,
-  MCP_TOOLS,
-  MCP_URL,
-} from '../agent/sections';
+import { DESIGN_PATH, LLMS_URL, MCP_URL, ORIGIN } from '../agent/sections';
 import { Language, translations } from '../translations';
 import './Components/button-inventory.css';
 import './working-with-ai.css';
 
-const RULES_PATH = '/agents/topview.md';
+const RULES_PATH = DESIGN_PATH;
 const LLMS_PATH = '/llms.txt';
+const SKILL_COMMAND = `npx skills add ${ORIGIN}`;
 
-const PROPOSAL_PROMPT = `你在用 Topview 的规范。先读 ${LLMS_URL} 。只用里面点名的角色和组件。不新造颜色、尺寸、控件。`;
+const PROMPT = {
+  en: `You are using the Topview design system. Colors, sizes, and controls from training data do not count. Read ${LLMS_URL} first. Use only the roles and components it names. Do not invent a color, size, or control.`,
+  zh: `你在用 Topview 的规范。训练数据里的颜色、尺寸和控件不算数。先读 ${LLMS_URL} 。只用里面点名的角色和组件。不新造颜色、尺寸、控件。`,
+} as const;
 
-type CopiedTarget = 'prompt' | 'llms' | 'mcp' | null;
+const MCP_CLIENT_CONFIG = JSON.stringify(
+  { mcpServers: { 'topview-design': { url: MCP_URL } } },
+  null,
+  2,
+);
+
+type CopiedTarget = 'prompt' | 'skill' | 'mcp' | null;
 
 const WorkingWithAi: React.FC<{ language: Language }> = ({ language }) => {
   const t = translations[language].ai;
   const overview = translations[language].overview;
   const copyLabel = translations[language].buttonInventory;
-  const copyIdle = translations[language].agent.copy;
   const [copied, setCopied] = useState<CopiedTarget>(null);
   const timer = useRef<number | null>(null);
+  const prompt = PROMPT[language];
 
   useEffect(() => () => {
     if (timer.current) window.clearTimeout(timer.current);
@@ -40,58 +45,48 @@ const WorkingWithAi: React.FC<{ language: Language }> = ({ language }) => {
     }
   };
 
+  const copyButton = (target: Exclude<CopiedTarget, null>, text: string, idle: string) => (
+    <button type="button" className="prompt-copy" onClick={() => copyText(target, text)}>
+      {copied === target ? <Check size={14} strokeWidth={2} /> : <Copy size={14} strokeWidth={2} />}
+      {copied === target ? copyLabel.copiedCommand : idle}
+    </button>
+  );
+
   return (
     <div className="workingWithAi">
       <header className="workingWithAi-head">
         <h1 className="site-h1">{overview.ai}</h1>
-        <p className="workingWithAi-line text-white/70">{t.line}</p>
+        <p className="workingWithAi-line text-white">{t.line}</p>
       </header>
 
       <section className="workingWithAi-section">
-        <h2 className="site-h3">{t.promptTitle}</h2>
-        <p className="workingWithAi-prompt text-white/70">{PROPOSAL_PROMPT}</p>
-        <button type="button" className="prompt-copy" onClick={() => copyText('prompt', PROPOSAL_PROMPT)}>
-          {copied === 'prompt' ? <Check size={14} strokeWidth={2} /> : <Copy size={14} strokeWidth={2} />}
-          {copied === 'prompt' ? copyLabel.copiedCommand : copyLabel.copyCommand}
-        </button>
+        <div className="workingWithAi-row">
+          <h2 className="site-h3">{t.promptTitle}</h2>
+          {copyButton('prompt', prompt, copyLabel.copyCommand)}
+        </div>
+        <pre className="workingWithAi-prompt"><code>{prompt}</code></pre>
+        <div className="workingWithAi-row">
+          <a className="workingWithAi-file" href={LLMS_PATH} target="_blank" rel="noreferrer">{t.openLlms}</a>
+          <a className="workingWithAi-file" href={RULES_PATH} target="_blank" rel="noreferrer">{t.openTopview}</a>
+        </div>
       </section>
 
       <section className="workingWithAi-section">
-        <h2 className="site-h3">{t.markdownTitle}</h2>
-        <a className="workingWithAi-file" href={RULES_PATH} target="_blank" rel="noreferrer">
-          {overview.viewMarkdown}
-        </a>
-        <ul className="workingWithAi-links">
-          {AGENT_SECTIONS.map((section) => (
-            <li key={section.id}>
-              <a href={section.hash}>{section.title}</a>
-            </li>
-          ))}
-        </ul>
+        <div className="workingWithAi-row">
+          <h2 className="site-h3">{t.skillTitle}</h2>
+          {copyButton('skill', SKILL_COMMAND, t.copySkill)}
+        </div>
+        <p className="workingWithAi-body">{t.skillBody}</p>
+        <pre className="workingWithAi-prompt"><code>{SKILL_COMMAND}</code></pre>
       </section>
 
       <section className="workingWithAi-section">
-        <h2 className="site-h3">{t.llmsTitle}</h2>
-        <a className="workingWithAi-file" href={LLMS_PATH} target="_blank" rel="noreferrer">
-          {t.llmsTitle}
-        </a>
-        <button type="button" className="prompt-copy" onClick={() => copyText('llms', LLMS_URL)}>
-          {copied === 'llms' ? <Check size={14} strokeWidth={2} /> : <Copy size={14} strokeWidth={2} />}
-          {copied === 'llms' ? copyLabel.copiedCommand : overview.copyLlms}
-        </button>
-      </section>
-
-      <section className="workingWithAi-section">
-        <h2 className="site-h3">{t.mcpTitle}</h2>
-        <button type="button" className="prompt-copy" onClick={() => copyText('mcp', MCP_URL)}>
-          {copied === 'mcp' ? <Check size={14} strokeWidth={2} /> : <Copy size={14} strokeWidth={2} />}
-          {copied === 'mcp' ? copyLabel.copiedCommand : copyIdle}
-        </button>
-        <ul className="workingWithAi-tools">
-          {MCP_TOOLS.map((tool) => (
-            <li key={tool}>{tool}</li>
-          ))}
-        </ul>
+        <div className="workingWithAi-row">
+          <h2 className="site-h3">{t.mcpTitle}</h2>
+          {copyButton('mcp', MCP_CLIENT_CONFIG, t.copyMcp)}
+        </div>
+        <p className="workingWithAi-body">{t.mcpBody}</p>
+        <pre className="workingWithAi-prompt"><code>{MCP_CLIENT_CONFIG}</code></pre>
       </section>
     </div>
   );

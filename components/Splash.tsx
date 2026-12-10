@@ -9,7 +9,7 @@ async function waitForCatalogFonts() {
   if (typeof document === 'undefined' || !document.fonts) return;
   try {
     await Promise.all([
-      document.fonts.load('400 112px "Instrument Serif"'),
+      document.fonts.load('400 112px "Instrument Sans"'),
       document.fonts.load('400 16px "Instrument Sans"'),
     ]);
     await document.fonts.ready;

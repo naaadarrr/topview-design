@@ -73,7 +73,6 @@ function collectInks(): Ink[] {
   const hot = tryInk('hot-red', 'HOT', '#EB0000');
   const fresh = tryInk('new-red', 'NEW', '#FF0000');
   const supporting = TOPVIEW_SUPPORTING_COLORS
-    .filter((color) => color.hex.toLowerCase() !== '#c9f75e')
     .map((color) => tryInk(slug(color.name), color.name, color.hex));
   return [lightPurple, brand, hot, fresh, ...supporting].filter(isInk);
 }

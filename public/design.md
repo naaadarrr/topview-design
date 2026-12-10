@@ -1,0 +1,105 @@
+# Topview Design System — rules for agents
+
+The directory for agents is [llms.txt](https://topview-design.vercel.app/llms.txt). This file is the rules that directory points to.
+
+## How to use
+
+Use only the roles, sizes, and components named here and in the chapter files.
+If a value is missing, mark it pending and stop.
+Do not invent a color, size, or control.
+
+## Foundations
+
+### Logo
+
+[Logo](https://topview-design.vercel.app/md/logo.md) covers the approved horizontal, vertical, and symbol lockups, the Lottie animation, and the favicon sizes.
+Do not invent a new lockup or colorway.
+
+### Color
+
+[Color](https://topview-design.vercel.app/md/color.md) covers brand purple, supporting accents, Gray roles, approved gradients, and contrast pairs.
+Brand purple is only for the primary action. Purple 500 is `#731DFB`, token `--topview-purple`. Official Generate `#4E40F3` and the Board switch / slider `#9452FF` stay separate.
+
+Write a gray as a role name, for example `--tv-color-background`.
+The role table is [neutral colors](https://topview-design.vercel.app/tokens/neutral.json). It is the same table as the Gray page.
+Copy the hex in that table.
+Do not fill a role with a nearby gray, a shadcn default, or the docs reading background `#EFEFEF`.
+
+1. New UI uses only the role names in the table.
+2. Text has three tiers: `text`, `text-secondary`, `text-muted`. Do not use `ink` or `muted`. Do not add a fourth tier. `text-disabled` stays deferred.
+3. When the text tier is uncertain, use the more solid tier. Do not default to `text-muted`.
+4. Hover and focus are not color tokens.
+5. A new dark border prefers white alpha. Glass stays out of Gray.
+6. Copy the light values in the table. They come from the Ad Studio `:root`. Do not replace them with a shadcn default or the docs reading background `#EFEFEF`.
+7. `overlay` is the scrim that dims the page. It is not a menu, and it is not the Overlays component. Do not mix it with `surface-raised`.
+8. Locked specimens stay out of these roles: micro-glass `#171717`, skeleton `#2A2A2A`. Menu grounds `#141414` and `#222222` stay out of `surface-raised`.
+
+### Spacing
+
+[Spacing](https://topview-design.vercel.app/md/spacing.md) sets `--spacing-01` to `--spacing-08`: 2px, then multiples of 4, through 40px.
+Space grows from inside an element out to page modules.
+
+### Radius
+
+[Radius](https://topview-design.vercel.app/md/radius.md) sets `--radius-00` through `--radius-05` and `--radius-pill`.
+Menu item, pill, toast, and sheet stay pending.
+
+### Typography
+
+[Typography](https://topview-design.vercel.app/md/typography.md) sets Darker Grotesque for titles and Instrument Sans for the text-style table.
+The product body defaults to Inter. Board and Canvas use the system font.
+13, 11, and 10 are still in the product. They are not type roles yet.
+
+### Glass
+
+[Glass](https://topview-design.vercel.app/md/glass.md) is a material, not a layer. It needs content behind it.
+Copy only `.arrow-final`, `.card-micro.a`, `.card-micro.daily`, `.g`, and `.module-icon`.
+The circular glass arrow is banner-only. Do not reuse it as a general control.
+
+### Motion
+
+[Motion](https://topview-design.vercel.app/md/motion.md) names `--dur-fast` 160ms, `--dur-base` 200ms, and `--dur-slow` 250ms, plus `--ease-fast` and `--ease-enter`.
+Do not invent a duration or easing.
+
+## Components
+
+### Forms
+
+[Forms](https://topview-design.vercel.app/md/forms.md) covers field, title field, select, search select, segment, switch, checkbox, and radio.
+A switch takes effect as soon as it is flipped.
+
+### Buttons
+
+[Buttons](https://topview-design.vercel.app/md/buttons.md) lists 7 variants: primary, white, neutral, outline, ghost, danger, and link.
+Heights are 32, 36, 40, and 48. Radius stays 8px on every size.
+Do not invent a new variant, height, or radius.
+
+### Overlays
+
+[Overlays](https://topview-design.vercel.app/md/overlays.md) covers dropdown menu, popover, tooltip, dialog, tour, and hover on dark product surfaces.
+Product overlays use a solid fill or locked glass. They do not use light frost.
+Hover is not a color token.
+
+### Display
+
+[Display](https://topview-design.vercel.app/md/display.md) covers badge, tag, avatar, card, and tab specs already in the product.
+Do not invent a badge, tag, or card.
+
+### Toast
+
+[Toast](https://topview-design.vercel.app/md/toast.md) places feedback at the top of the page.
+Tones are Success, Error, Warning, and Info.
+The two skeleton fills stay separate. Do not average them.
+Do not copy the toast dock as glass.
+
+## Not this round
+
+- Do not change product repositories.
+- Do not create Figma variables.
+- Do not write `--tv-color-*` into `index.css`.
+- Do not add a user light-theme switch.
+
+## MCP
+
+Optional MCP: https://topview-design.vercel.app/mcp
+Tools: list_sections, get_section, search_docs.

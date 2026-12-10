@@ -29,26 +29,20 @@ const JuhuoColors: React.FC<JuhuoColorsProps> = ({ language }) => {
     <div className="max-w-full text-white space-y-48 pb-40 overflow-x-visible">
       {/* Brand identity */}
       <section id="juhuo-colors-primary" className="scroll-mt-8">
-        <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-20 w-full">
-          <div className="flex flex-col gap-6">
-            <img
-              src="/juhuo/logo.png"
-              alt="Juhuo"
-              className="h-16 w-16 rounded-2xl object-contain bg-black"
-            />
-            <h1 className="catalog-title text-[64px] md:text-[88px] lg:text-[112px] leading-none tracking-tight">
-              {t.title}
-            </h1>
-          </div>
-          <p className="max-w-md text-[20px] leading-[26px] font-sans text-white mt-4 md:mt-10 font-normal">
-            {t.desc}
-          </p>
+        <div className="docs-page-head fade-in">
+          <img
+            src="/juhuo/logo.png"
+            alt="Juhuo"
+            className="h-16 w-16 rounded-2xl object-contain bg-black"
+          />
+          <h1 className="site-h1">{t.title}</h1>
+          <p className="docs-page-line text-white">{t.desc}</p>
         </div>
 
         {/* Primary swatch */}
         <div
-          className="group relative w-full aspect-[16/9] md:aspect-[21/9] rounded-[10px] p-4 flex flex-col justify-end overflow-hidden hover:brightness-110 cursor-none"
-          style={{ backgroundColor: JUHUO_PRIMARY.hex, transition: 'filter 0.7s ease' }}
+          className="group relative w-full aspect-[16/9] md:aspect-[21/9] rounded-[10px] p-4 flex flex-col justify-end overflow-hidden cursor-none"
+          style={{ backgroundColor: JUHUO_PRIMARY.hex }}
           onMouseMove={(e) => {
             const rect = e.currentTarget.getBoundingClientRect();
             setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
@@ -56,7 +50,7 @@ const JuhuoColors: React.FC<JuhuoColorsProps> = ({ language }) => {
           onClick={() => copyToClipboard(JUHUO_PRIMARY.hex)}
         >
           <div
-            className="absolute bg-white text-black px-6 py-3 rounded-full text-sm font-bold uppercase tracking-wider shadow-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 whitespace-nowrap"
+            className="copy-chip absolute bg-white text-black px-6 py-3 rounded-full text-sm font-bold uppercase tracking-wider shadow-2xl opacity-0 group-hover:opacity-100 pointer-events-none z-50 whitespace-nowrap"
             style={{
               left: mousePos.x,
               top: mousePos.y,
@@ -170,7 +164,7 @@ const JuhuoColors: React.FC<JuhuoColorsProps> = ({ language }) => {
             return (
               <div key={color.name} className="group space-y-8">
                 <div
-                  className={`aspect-[4/2] rounded-[10px] transition-all duration-500 group-hover:brightness-110 ${
+                  className={`swatch-edge aspect-[4/2] rounded-[10px] border border-white/10 ${
                     isGradient ? 'overflow-hidden' : 'border border-white/5'
                   } ${color.name === 'White' ? 'bg-white' : ''}`}
                   style={{ background: isGradient ? color.css : color.hex }}
@@ -360,7 +354,7 @@ const JuhuoColors: React.FC<JuhuoColorsProps> = ({ language }) => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           <div className="bg-[#E83028] aspect-square rounded-[10px] flex flex-col items-center justify-center gap-6 relative group overflow-hidden">
-            <span className="text-[64px] font-heading font-medium text-white relative z-10 transition-transform duration-700">
+            <span className="text-[64px] font-heading font-medium text-white relative z-10">
               Text
             </span>
             <span className="text-[10px] font-sans tracking-widest uppercase text-white/60 relative z-10 font-bold">
@@ -368,7 +362,7 @@ const JuhuoColors: React.FC<JuhuoColorsProps> = ({ language }) => {
             </span>
           </div>
           <div className="bg-[#000000] aspect-square rounded-[10px] border border-white/5 flex flex-col items-center justify-center gap-6 relative group overflow-hidden">
-            <span className="text-[64px] font-heading font-medium text-[#FF7E47] relative z-10 transition-transform duration-700">
+            <span className="text-[64px] font-heading font-medium text-[#FF7E47] relative z-10">
               Text
             </span>
             <span className="text-[10px] font-sans tracking-widest uppercase text-white/60 relative z-10 font-bold">
@@ -376,7 +370,7 @@ const JuhuoColors: React.FC<JuhuoColorsProps> = ({ language }) => {
             </span>
           </div>
           <div className="bg-white aspect-square rounded-[10px] border border-white/5 flex flex-col items-center justify-center gap-6 relative group overflow-hidden">
-            <span className="text-[64px] font-heading font-medium text-[#E83028] relative z-10 transition-transform duration-700">
+            <span className="text-[64px] font-heading font-medium text-[#E83028] relative z-10">
               Text
             </span>
             <span className="text-[10px] font-sans tracking-widest uppercase text-black/40 relative z-10 font-bold">
@@ -403,7 +397,7 @@ const JuhuoColors: React.FC<JuhuoColorsProps> = ({ language }) => {
                   className="bg-black aspect-square rounded-[10px] border border-white/5 flex flex-col items-center justify-center gap-6 relative group overflow-hidden"
                 >
                   <span
-                    className="text-[64px] font-heading font-medium transition-all duration-700 relative z-10"
+                    className="text-[64px] font-heading font-medium relative z-10"
                     style={{ color: item.color }}
                   >
                     Text
@@ -420,7 +414,7 @@ const JuhuoColors: React.FC<JuhuoColorsProps> = ({ language }) => {
                     </div>
                   </div>
                   {isRecommended && (
-                    <div className="absolute bottom-0 left-0 right-0 bg-[#E83028] py-2 translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex items-center justify-center z-20">
+                    <div className="absolute bottom-0 left-0 right-0 bg-[#E83028] py-2 flex items-center justify-center z-20">
                       <span className="text-[10px] font-bold text-white uppercase tracking-widest">
                         {t.bestPractice}
                       </span>

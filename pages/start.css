@@ -7,7 +7,7 @@
 
 .overview-title {
   margin: 0;
-  max-width: 16ch;
+  max-width: none;
   font-family: "Instrument Serif", "Times New Roman", Times, serif;
   font-size: 40px;
   line-height: 1.05;
@@ -20,12 +20,25 @@
 .overview-head {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-04);
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: left;
+  gap: var(--spacing-07);
+  margin-bottom: 2rem;
+}
+@media (min-width: 768px) {
+  .overview-head {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .overview-head .overview-line {
+    margin-top: 2.5rem;
+  }
 }
 
 .overview-line {
   margin: 0;
-  max-width: 28rem;
+  max-width: 36rem;
   font-size: 20px;
   line-height: 26px;
   font-weight: 400;
@@ -35,6 +48,9 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--spacing-04);
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
 }
 
 .overview-card {

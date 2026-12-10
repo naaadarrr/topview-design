@@ -27,7 +27,7 @@ export default function SiteThemeToggle({ language }: { language: Language }) {
   const t = translations[language].shell;
 
   return (
-    <div className="ml-auto flex items-center">
+    <div className="flex items-center">
       <ThemeToggleButton2
         className="size-10 p-2 shrink-0"
         isDark={isDark}

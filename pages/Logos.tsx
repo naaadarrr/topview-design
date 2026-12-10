@@ -211,13 +211,9 @@ const Logos: React.FC<LogosProps> = ({ language }) => {
     <>
     <div className="w-full min-w-0 max-w-full overflow-x-hidden text-white space-y-32">
       {/* Header Section */}
-      <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-20 fade-in">
-        <h1 className="site-h1">
-          {t.title}
-        </h1>
-        <p className="max-w-md text-[20px] leading-[26px] font-sans text-white mt-4 md:mt-10 font-normal">
-          {t.desc}
-        </p>
+      <div className="docs-page-head fade-in">
+        <h1 className="site-h1">{t.title}</h1>
+        <p className="docs-page-line text-white">{t.desc}</p>
       </div>
 
       <div className="space-y-32 fade-in" style={{ animationDelay: '0.1s' }}>

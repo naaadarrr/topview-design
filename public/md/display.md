@@ -1,29 +1,63 @@
 # Display
 
-Badges, tags, tabs, avatars, and cards.
+Display covers badge, tag, avatar, card, and tab specs already in the product.
 
 ## Badge
 
-ModelSelector/Badges.tsx, HOT and NEW. 1px wrapper, radius 8px; face px 6, radius 8px, 10px semibold white, line-height 14px. HOT `#eb0000` → `#95008a` → `#3300fc`; NEW `#FF0000`.
+### Allowed
 
-Status badge: 16px pill, 12px medium, 8px pad, flat 15% fill and 50% glow. Purple is Purple 300 `#A873FF`. Gold is Enterprise Gold `#FFD666`. HOT is `#EB0000` and NEW is `#FF0000`.
+HOT and NEW come from ModelSelector/Badges.tsx. The wrapper is 1px with radius 8px. The face uses px 6, radius 8px, 10px semibold white, and line-height 14px. HOT steps from `#eb0000` to `#95008a` to `#3300fc`. NEW is `#FF0000`.
+
+The status badge is a 16px pill with 12px medium type and 8px padding. Fill is a flat 15% and glow is 50%. Purple is Purple 300 `#A873FF`. Gold is Enterprise Gold `#FFD666`. HOT is `#EB0000` and NEW is `#FF0000`.
+
+### Example
+
+The badge specimen is https://topview-design.vercel.app/#components-display/display-badge.
 
 ## Tag
 
-ModelSelector/Tags.tsx: 1px `#4e4e52` border, transparent, radius 5px, px 6, py 4, 11px white/85, line-height 14px, gap 4.
+### Allowed
+
+ModelSelector/Tags.tsx uses a 1px `#4e4e52` border, a transparent fill, and radius 5px. Padding is px 6 and py 4. Type is 11px at white/85, with line-height 14px and a gap of 4.
+
+### Example
+
+The tag specimen is https://topview-design.vercel.app/#components-display/display-tag.
 
 ## Avatar
 
-Sidebar/UserAvatar.tsx with no photo: circle, `shadow-sm`, gradient yellow-400 → orange-400 → red-500 → purple-500. md is 24px, lg is 32px, and the ui/avatar default is 40px, same gradient. The dock row in AppSidebar is 40px tall, radius 10px, border `#232323`, padding 8px, with a 24px photo. Name is 14px medium `#e3e3e3`. Plan is 12px medium `#8A8A8A`. Hover fills `#2f2f2f` over 160ms, `cubic-bezier(0.23, 1, 0.32, 1)`, and lengthens to 320ms; press moves down 1px.
+### Allowed
+
+Sidebar/UserAvatar.tsx with no photo is a circle with `shadow-sm`. The gradient runs yellow-400, orange-400, red-500, and purple-500. md is 24px, lg is 32px, and the ui/avatar default is 40px with the same gradient. The dock row in AppSidebar is 40px tall, with radius 10px, border `#232323`, padding 8px, and a 24px photo. The name is 14px medium `#e3e3e3`. The plan is 12px medium `#8A8A8A`. Hover fills `#2f2f2f` over 160ms on `cubic-bezier(0.23, 1, 0.32, 1)`, and the hover lengthens to 320ms. Press moves the row down 1px.
+
+### Example
+
+The avatar specimen is https://topview-design.vercel.app/#components-display/display-avatar.
 
 ## Card
 
-BoardCard. The grid column starts at 236px. Shell radius 16px, padding 4px, fill `#101010`. Rest matches the Film Studio poster: inset highlight, 0 10px 24px shadow, and the resting edge (inset ring white/8, top `rgba(217, 237, 254, 0.14)`, bottom `rgba(217, 237, 254, 0.12)`). Cover is 4/3, radius 12px, ground `#111214`. An empty board uses the three-cell mosaic at white/3.5 with a 2px gap. Title is 15px semibold Outfit. Meta is 11px medium: the count is white/58, the rest white/42. Hover uses the Film Studio poster edge: inset ring white/25, top and bottom `rgba(217, 237, 254)` highlights, and the shadow lifts to 0 14px 30px, over 200ms ease.
+### Allowed
 
-Model row: the menu is up to 540px wide. Radius 12px, gap 12px, padding 12×10. The icon well is 40px, radius 12px, border white/5, fill white/8. Name is 14px semibold. Selected fill is `#333333` with a 16px check. The resting row is transparent and hovers to `#1a1a1a`.
+BoardCard starts its grid column at 236px. Shell radius is 16px, padding is 4px, and fill is `#101010`. Rest matches the Film Studio poster. The rest state has an inset highlight, a 0 10px 24px shadow, and the resting edge. The resting edge is an inset ring at white/8, a top of `rgba(217, 237, 254, 0.14)`, and a bottom of `rgba(217, 237, 254, 0.12)`. The cover is 4 by 3, with radius 12px and ground `#111214`. An empty board uses the three-cell mosaic at white/3.5 with a 2px gap. The title is 15px semibold Outfit. Meta is 11px medium. The count is white/58 and the rest is white/42. Hover uses the Film Studio poster edge. The hover edge is an inset ring at white/25, with top and bottom highlights at `rgba(217, 237, 254)`. The shadow lifts to 0 14px 30px over 200ms ease.
+
+The model row menu is up to 540px wide. Radius is 12px, gap is 12px, and padding is 12×10. The icon well is 40px, with radius 12px, border white/5, and fill white/8. The name is 14px semibold. The selected fill is `#333333` with a 16px check. The resting row is transparent and hovers to `#1a1a1a`.
+
+### Example
+
+The card specimen is https://topview-design.vercel.app/#components-display/display-card.
 
 ## Tabs
 
-ui/tabs.tsx in the Board VoiceoverDialog. List: h-9, radius 12px, white/5, padding 4. Trigger: radius 8px, px 12, py 6, 14px medium, white/70; active white with black text and `shadow-sm`.
+### Allowed
 
-The page also shows a sub-tool switch and Home tabs (Cinematic Suite / Film Skills). Copy the specimen.
+ui/tabs.tsx in the Board VoiceoverDialog sets the list to h-9, radius 12px, white/5, and padding 4. The trigger uses radius 8px, px 12, py 6, and 14px medium at white/70. The active trigger is white with black text and `shadow-sm`.
+
+The page also shows a sub-tool switch and Home tabs for Cinematic Suite and Film Skills.
+
+### Example
+
+The tab specimen is https://topview-design.vercel.app/#components-display/display-tabs.
+
+The sub-tool switch specimen is https://topview-design.vercel.app/#components-display/display-subtool.
+
+The Home tab specimen is https://topview-design.vercel.app/#components-display/display-home-tabs.

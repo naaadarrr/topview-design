@@ -1,0 +1,11 @@
+{
+  "skills": [
+    {
+      "name": "topview-design-system",
+      "description": "Use when designing or building Topview product UI. Read the public directory at https://topview-design.vercel.app/llms.txt before choosing colors, sizes, or components.",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

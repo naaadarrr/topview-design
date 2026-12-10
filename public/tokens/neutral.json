@@ -14,7 +14,7 @@
     {
       "role": "background",
       "css": "--tv-color-background",
-      "use": "页底",
+      "use": "Page ground",
       "dark": {
         "value": "#101010",
         "status": "locked"
@@ -27,7 +27,7 @@
     {
       "role": "surface",
       "css": "--tv-color-surface",
-      "use": "主面板、输入、会话",
+      "use": "Main panel, input, and session",
       "dark": {
         "value": "#131313",
         "status": "locked"
@@ -40,7 +40,7 @@
     {
       "role": "surface-raised",
       "css": "--tv-color-surface-raised",
-      "use": "菜单、tooltip、抬起的一层",
+      "use": "Menus, tooltips, and a raised layer",
       "dark": {
         "value": "#242424",
         "status": "chosen"
@@ -53,7 +53,7 @@
     {
       "role": "overlay",
       "css": "--tv-color-overlay",
-      "use": "压暗整页的蒙层。不是菜单",
+      "use": "A scrim that dims the page. Not a menu",
       "dark": {
         "value": "#00000099",
         "status": "chosen"
@@ -66,7 +66,7 @@
     {
       "role": "fill",
       "css": "--tv-color-fill",
-      "use": "弱填充、图标砖。不是悬停",
+      "use": "Weak fill and icon tiles. Not hover",
       "dark": {
         "value": "#2F2F2F",
         "status": "locked"
@@ -79,7 +79,7 @@
     {
       "role": "text",
       "css": "--tv-color-text",
-      "use": "正文和主信息。最实的一档",
+      "use": "Body and primary information. The most solid step",
       "dark": {
         "value": "#FFFFFF",
         "status": "chosen"
@@ -92,7 +92,7 @@
     {
       "role": "text-secondary",
       "css": "--tv-color-text-secondary",
-      "use": "仍可读的说明、标签",
+      "use": "Still-readable descriptions and labels",
       "dark": {
         "value": "#D4D4D4",
         "status": "chosen"
@@ -105,7 +105,7 @@
     {
       "role": "text-muted",
       "css": "--tv-color-text-muted",
-      "use": "可忽略的旁注、时间",
+      "use": "Asides and timestamps you can ignore",
       "dark": {
         "value": "#8A8A8A",
         "status": "chosen"
@@ -118,7 +118,7 @@
     {
       "role": "border-subtle",
       "css": "--tv-color-border-subtle",
-      "use": "低对比分隔。优先白透明",
+      "use": "Low-contrast dividers. Prefer white alpha",
       "dark": {
         "value": "#FFFFFF12",
         "status": "locked"
@@ -131,7 +131,7 @@
     {
       "role": "border-strong",
       "css": "--tv-color-border-strong",
-      "use": "更明显的分隔、灰实线",
+      "use": "Clearer dividers and solid gray lines",
       "dark": {
         "value": "#232323",
         "status": "locked"

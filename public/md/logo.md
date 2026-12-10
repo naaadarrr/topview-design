@@ -1,6 +1,6 @@
 # Logo
 
-Brand logos in horizontal and vertical formats.
+Logo covers the approved horizontal, vertical, and symbol lockups, the Lottie animation, and the favicon sizes.
 
 ## Formats
 

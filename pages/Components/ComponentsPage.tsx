@@ -6,6 +6,9 @@ import Overlays from './Overlays';
 import ButtonInventory, { ButtonInstall } from './ButtonInventory';
 import Display from './Display';
 import Feedback from './Feedback';
+import Breadcrumb from './Breadcrumb';
+import Upload from './Upload';
+import EmptyState from './EmptyState';
 import LockRulePage from './LockRulePage';
 import lockedSystem from '../../contracts/locked-system.json';
 import { isHiddenSection } from '../../constants';
@@ -18,13 +21,9 @@ interface ComponentsPageProps {
 }
 
 const PageHeader: React.FC<{ title: string; line?: string }> = ({ title, line }) => (
-  <div className="flex flex-col md:flex-row justify-between items-start gap-8 w-full">
+  <div className="docs-page-head fade-in">
     <h1 className="site-h1">{title}</h1>
-    {line ? (
-      <p className="max-w-md text-[20px] leading-[26px] font-sans text-white mt-4 md:mt-10 font-normal">
-        {line}
-      </p>
-    ) : null}
+    {line ? <p className="docs-page-line text-white">{line}</p> : null}
   </div>
 );
 
@@ -78,6 +77,21 @@ const ComponentsPage: React.FC<ComponentsPageProps> = ({ language, page, activeS
       title: t.feedback,
       line: translations[language].feedback.pageLine,
       body: <Feedback language={language} />,
+    },
+    'components-breadcrumb': {
+      title: translations[language].breadcrumb.title,
+      line: translations[language].breadcrumb.pageLine,
+      body: <Breadcrumb language={language} />,
+    },
+    'components-upload': {
+      title: translations[language].upload.title,
+      line: translations[language].upload.pageLine,
+      body: <Upload language={language} />,
+    },
+    'components-empty': {
+      title: translations[language].emptyState.title,
+      line: translations[language].emptyState.pageLine,
+      body: <EmptyState language={language} />,
     },
   };
 

@@ -8,21 +8,34 @@
 .workingWithAi-head {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-04);
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: left;
+  gap: var(--spacing-07);
+  margin-bottom: 2rem;
+}
+@media (min-width: 768px) {
+  .workingWithAi-head {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .workingWithAi-head .workingWithAi-line {
+    margin-top: 2.5rem;
+  }
 }
 
-.workingWithAi-line,
-.workingWithAi-prompt {
+.workingWithAi h1 {
+  text-wrap: balance;
+}
+
+.workingWithAi-line {
   margin: 0;
-  max-width: 28rem;
+  max-width: 36rem;
   font-size: 20px;
   line-height: 26px;
   font-weight: 400;
-}
-
-.workingWithAi-prompt {
-  font-size: 14px;
-  line-height: 20px;
+  text-wrap: pretty;
+  text-align: left;
 }
 
 .workingWithAi-section {
@@ -36,35 +49,56 @@
   margin: 0;
 }
 
-.workingWithAi-file,
-.workingWithAi-links a {
+.workingWithAi-body {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 14px;
+  line-height: 20px;
+  text-wrap: pretty;
+}
+
+.workingWithAi-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-04);
+}
+
+.workingWithAi-prompt {
+  width: 100%;
+  margin: 0;
+  padding: var(--spacing-05);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-03);
+  background: var(--surface);
+  color: rgba(255, 255, 255, 0.86);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 22px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.workingWithAi-file {
   color: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.workingWithAi-file:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
 .workingWithAi-file:focus-visible,
-.workingWithAi-links a:focus-visible {
+.workingWithAi .prompt-copy:focus-visible {
   outline: 2px solid #9452ff;
   outline-offset: 2px;
 }
 
-.workingWithAi-links,
-.workingWithAi-tools {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-02);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.workingWithAi-tools {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-html.light .site-docs .workingWithAi-tools {
-  color: rgba(17, 17, 17, 0.7);
+html.light .site-docs .workingWithAi-prompt {
+  border-color: rgba(0, 0, 0, 0.12);
+  background: #fff;
+  color: #181818;
 }

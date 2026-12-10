@@ -1,23 +1,31 @@
 Topview Design System
 
+This file is the directory for agents.
+
 People and agents use the same role names. Do not scrape the page body.
 
 Read in this order.
 
-1. https://topview-design.vercel.app/DESIGN.md
+1. https://topview-design.vercel.app/design.md
 2. https://topview-design.vercel.app/tokens/neutral.json
-3. https://topview-design.vercel.app/md/logo.md
-4. https://topview-design.vercel.app/md/color.md
-5. https://topview-design.vercel.app/md/spacing.md
-6. https://topview-design.vercel.app/md/radius.md
-7. https://topview-design.vercel.app/md/typography.md
-8. https://topview-design.vercel.app/md/glass.md
-9. https://topview-design.vercel.app/md/motion.md
-10. https://topview-design.vercel.app/md/forms.md
-11. https://topview-design.vercel.app/md/buttons.md
-12. https://topview-design.vercel.app/md/overlays.md
-13. https://topview-design.vercel.app/md/display.md
-14. https://topview-design.vercel.app/md/toast.md
 
-MCP: https://topview-design.vercel.app/mcp
+## Foundations
+
+- [Logo](https://topview-design.vercel.app/md/logo.md): Logo covers the approved horizontal, vertical, and symbol lockups, the Lottie animation, and the favicon sizes.
+- [Color](https://topview-design.vercel.app/md/color.md): Color covers brand purple, supporting accents, Gray roles, approved gradients, and contrast pairs.
+- [Spacing](https://topview-design.vercel.app/md/spacing.md): Spacing sets the scale from 2px to 40px and how space grows from inside an element out to page modules.
+- [Radius](https://topview-design.vercel.app/md/radius.md): Radius sets `--radius-00` through `--radius-pill` for corners in the product.
+- [Typography](https://topview-design.vercel.app/md/typography.md): Typography sets Darker Grotesque for titles, Instrument Sans for body, and the six text styles on this page.
+- [Glass](https://topview-design.vercel.app/md/glass.md): Glass names the five allowed glass classes and the specs for frost-thin, frost, and frost-thick.
+- [Motion](https://topview-design.vercel.app/md/motion.md): Motion names the duration and ease tokens already in the product.
+
+## Components
+
+- [Forms](https://topview-design.vercel.app/md/forms.md): Forms covers field, title field, select, search select, segment, switch, checkbox, and radio.
+- [Buttons](https://topview-design.vercel.app/md/buttons.md): Buttons lists the 7 variants, the heights 32, 36, 40, and 48, and the 8px radius.
+- [Overlays](https://topview-design.vercel.app/md/overlays.md): Overlays covers dropdown menu, popover, tooltip, dialog, tour, and hover on dark product surfaces.
+- [Display](https://topview-design.vercel.app/md/display.md): Display covers badge, tag, avatar, card, and tab specs already in the product.
+- [Toast](https://topview-design.vercel.app/md/toast.md): Toast places feedback at the top of the page and keeps the two skeleton fills separate.
+
+Optional MCP: https://topview-design.vercel.app/mcp
 Tools: list_sections, get_section, search_docs.

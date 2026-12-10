@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Language, translations } from '../../translations';
 import './glass-specimens.css';
+import './skeleton-specimens.css';
 
 interface FeedbackProps {
   language: Language;
@@ -197,6 +198,47 @@ const Feedback: React.FC<FeedbackProps> = ({ language }) => {
               </button>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="feedback-skeleton" className="scroll-mt-8">
+        <h3 className="site-h3 mb-2">{t.skeletonTitle}</h3>
+        <p className="mb-6 max-w-xl font-sans text-[14px] leading-[20px] text-white/60">{t.skeletonLead}</p>
+        <div className="stage skel-board">
+          <figure className="skel-figure">
+            <div className="skel-dock" aria-busy="true" aria-label={t.skeletonDock}>
+              <div className="skel-rows">
+                {['58%', '72%', '64%', '55%'].map((width) => (
+                  <div className="skel-row" key={width}>
+                    <span className="skel-icon skel-pulse" />
+                    <span className="skel-line skel-pulse" style={{ width }} />
+                  </div>
+                ))}
+              </div>
+            </div>
+            <figcaption>
+              <span className="block font-medium text-white">{t.skeletonDock}</span>
+              {t.skeletonDockSpec}
+            </figcaption>
+          </figure>
+          <figure className="skel-figure">
+            <div className="skel-account" aria-busy="true" aria-label={t.skeletonAccount}>
+              <div className="skel-account-rows">
+                <div className="skel-account-row">
+                  <span className="skel-account-icon" />
+                  <span className="skel-account-bar" />
+                </div>
+                <div className="skel-account-row">
+                  <span className="skel-account-icon" />
+                  <span className="skel-account-bar" />
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              <span className="block font-medium text-white">{t.skeletonAccount}</span>
+              {t.skeletonAccountSpec}
+            </figcaption>
+          </figure>
         </div>
       </section>
     </div>

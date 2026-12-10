@@ -1,8 +1,8 @@
 # Typography
 
-Darker Grotesque for titles, Instrument Sans for body.
+Typography sets Darker Grotesque for titles, Instrument Sans for body, and the six text styles on this page.
 
-These families and text styles live on this page. They are not sidebar children.
+These families and text styles are not sidebar children.
 
 ## In-product fonts
 

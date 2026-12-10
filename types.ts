@@ -31,5 +31,9 @@ export interface NavItem {
   path: string;
   /** Nav-only parent: its children are separate pages, not anchors. */
   group?: boolean;
+  /** Keep children visible. The item itself stays a page. */
+  expanded?: boolean;
+  /** Open this URL instead of a hash route. */
+  href?: string;
   children?: NavItem[];
 }

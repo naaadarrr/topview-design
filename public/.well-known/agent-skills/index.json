@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "topview-design-system",
+      "type": "skill-md",
+      "description": "Use when designing or building Topview product UI. Read the public directory at https://topview-design.vercel.app/llms.txt before choosing colors, sizes, or components.",
+      "url": "../skills/topview-design-system/SKILL.md",
+      "digest": "sha256:cdd42ee99f0e8c2eddb2d751ce380bbc7340a81ce75bad5fdb331a5e09785c12"
+    }
+  ]
+}

@@ -80,14 +80,10 @@ const Foundations: React.FC<FoundationsProps> = ({ language, section }) => {
     <div className="foundationsSpecimens max-w-full text-white space-y-16 pb-40 overflow-x-hidden">
       {section === 'spacing' ? (
       <section id="spacing" className="fade-in scroll-mt-8 space-y-16">
-        <div className="flex flex-col md:flex-row justify-between items-start gap-8 w-full">
-          <h1 className="site-h1">
-            {s.title}
-          </h1>
-          <p className="max-w-md text-[20px] leading-[26px] font-sans text-white mt-4 md:mt-10 font-normal">
-            {s.pageLine}
-          </p>
-        </div>
+        <div className="docs-page-head fade-in">
+        <h1 className="site-h1">{s.title}</h1>
+        <p className="docs-page-line text-white">{s.pageLine}</p>
+      </div>
 
         <div>
           <SectionHeading title={s.scaleLabel.replace('{n}', String(spacingScale.length))} />
@@ -183,14 +179,10 @@ const Foundations: React.FC<FoundationsProps> = ({ language, section }) => {
       </section>
       ) : (
       <section id="radius" className="fade-in scroll-mt-8 space-y-16">
-        <div className="flex flex-col md:flex-row justify-between items-start gap-8 w-full">
-          <h1 className="site-h1">
-            {r.title}
-          </h1>
-          <p className="max-w-md text-[20px] leading-[26px] font-sans text-white mt-4 md:mt-10 font-normal">
-            {r.pageLine}
-          </p>
-        </div>
+        <div className="docs-page-head fade-in">
+        <h1 className="site-h1">{r.title}</h1>
+        <p className="docs-page-line text-white">{r.pageLine}</p>
+      </div>
 
         <div>
           <SectionHeading title={r.scaleLabel} />

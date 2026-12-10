@@ -48,12 +48,10 @@ const Motion: React.FC<MotionProps> = ({ language }) => {
   return (
     <div className="motionSpecimens max-w-full text-white space-y-16 pb-40 overflow-x-hidden">
       <section className="fade-in scroll-mt-8">
-        <div className="flex flex-col md:flex-row justify-between items-start gap-8 w-full">
-          <h1 className="site-h1">{t.title}</h1>
-          <p className="max-w-md text-[20px] leading-[26px] font-sans text-white mt-4 md:mt-10 font-normal">
-            {t.pageLine}
-          </p>
-        </div>
+        <div className="docs-page-head fade-in">
+        <h1 className="site-h1">{t.title}</h1>
+        <p className="docs-page-line text-white">{t.pageLine}</p>
+      </div>
       </section>
 
       <section>

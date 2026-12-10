@@ -32,7 +32,7 @@
           extend: {
             fontFamily: {
               sans: ['"Instrument Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-              heading: ['"Instrument Serif"', 'Georgia', 'serif'],
+              heading: ['"Instrument Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
             },
           },
         },
@@ -40,7 +40,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- display=block avoids FOUT/flash when Instrument Serif swaps in on catalog -->
+    <!-- display=block avoids FOUT/flash when Instrument Sans swaps in on catalog -->
     <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@300;400;500;600;700;800;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
     <!-- Video specimens only. Not site UI faces. -->
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Google+Sans+Flex:opsz,wght@6..144,400&family=League+Gothic&family=Lexend+Deca:wght@400;700&family=Montserrat:wght@500&family=Saira+Extra+Condensed:wght@700&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@
         /* Content page titles + catalog/sidebar display face */
         h1:not(.font-sans), h2:not(.font-sans), h3:not(.font-sans), h4:not(.font-sans),
         .font-heading, .catalog-title {
-            font-family: 'Instrument Serif', 'Times New Roman', Times, serif;
+            font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
             font-synthesis: none;
         }
         .catalog-title {
@@ -109,7 +109,7 @@
             to { opacity: 1; transform: scale(1); }
         }
         .fade-in {
-            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: none;
         }
         .slide-up {
             animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;

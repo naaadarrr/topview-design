@@ -1,6 +1,6 @@
 # Motion
 
-Durations already in the product, named as tokens.
+Motion names the duration and ease tokens already in the product.
 
 Ease tokens live in `:root` with the durations.
 

@@ -1,6 +1,6 @@
 # Spacing
 
-A global spacing scale, `--spacing-01` to `--spacing-08`: 2px, then multiples of 4. Spacing follows nesting and grows from inside an element out to page modules.
+Spacing sets the scale from 2px to 40px and how space grows from inside an element out to page modules. Tokens `--spacing-01` to `--spacing-08` start at 2px, then use multiples of 4.
 
 `rem` is px ÷ 16. Values come from the product. The variables are in `:root`.
 

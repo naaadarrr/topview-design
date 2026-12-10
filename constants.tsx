@@ -33,15 +33,10 @@ export type SupportingColor = {
 
 export const TOPVIEW_SUPPORTING_COLORS: SupportingColor[] = [
   { name: 'Team Sky', hex: '#3D7AE8', rgb: '61 / 122 / 232', usage: 'Team plan CTA' },
-  { name: 'Accent Blue', hex: '#2F6BFF', rgb: '47 / 107 / 255', usage: 'Accent badge / blue CTA' },
   { name: 'Credits Lilac', hex: '#D4B5FF', rgb: '212 / 181 / 255', usage: 'Credits icon / status text' },
   { name: 'Promo Pink', hex: '#F0B7FF', rgb: '240 / 183 / 255', usage: 'Strikethrough / promo' },
   { name: 'Credits Magenta', hex: '#ED1572', rgb: '237 / 21 / 114', usage: 'Credits badge' },
   { name: 'Enterprise Gold', hex: '#FFD666', rgb: '255 / 214 / 102', usage: 'Enterprise CTA stop' },
-  { name: 'Codex Lavender', hex: '#DED0FF', rgb: '222 / 208 / 255', usage: 'Codex plugin banner' },
-  { name: 'Codex Yellow', hex: '#FFF36D', rgb: '255 / 243 / 109', usage: 'Codex offer badge' },
-  { name: 'Codex Coral', hex: '#FF795F', rgb: '255 / 121 / 95', usage: 'Codex banner accent' },
-  { name: 'Codex Lime', hex: '#C9F75E', rgb: '201 / 247 / 94', usage: 'Codex banner accent' },
 ];
 
 export type GradientSwatch = {
@@ -271,13 +266,10 @@ export const ALL_NAV_ITEMS: NavItem[] = [
         id: 'typography',
         label: 'Typography',
         path: '/typography',
-        children: [
-          { id: 'typography-families', label: 'Families', path: '/typography/families' },
-          { id: 'typography-text-styles', label: 'Text Styles', path: '/typography/text-styles' },
-        ],
       },
       { id: 'glass', label: 'Glass', path: '/glass' },
       { id: 'motion', label: 'Motion', path: '/motion' },
+      { id: 'icons', label: 'Icons', path: '/icons' },
     ],
   },
   {
@@ -304,12 +296,41 @@ export const ALL_NAV_ITEMS: NavItem[] = [
       { id: 'components-overlays', label: 'Overlays', path: '/components/overlays' },
       { id: 'components-display', label: 'Display', path: '/components/display' },
       { id: 'components-feedback', label: 'Feedback', path: '/components/feedback' },
+      { id: 'components-breadcrumb', label: 'Breadcrumb', path: '/components/breadcrumb' },
+      { id: 'components-upload', label: 'Upload', path: '/components/upload' },
+      { id: 'components-empty', label: 'Empty', path: '/components/empty' },
     ],
   },
-  { id: 'working-with-ai', label: 'Working with AI', path: '/working-with-ai' },
+  {
+    id: 'working-with-ai',
+    label: 'Working with AI',
+    path: '/working-with-ai',
+  },
 ];
 
 export const NAV_ITEMS: NavItem[] = withoutHidden(ALL_NAV_ITEMS);
+
+/** Left rail: page links, plus Foundations / Components as group headings. No in-page anchors. Working with AI sits under Overview. */
+export const FLAT_NAV_PAGES: NavItem[] = (() => {
+  const pages = NAV_ITEMS.flatMap((item) => {
+    if (item.group) {
+      return [{
+        ...item,
+        children: (item.children ?? []).map(({ children: _anchors, ...page }) => page),
+      }];
+    }
+    const { children: _anchors, ...page } = item;
+    return [page];
+  });
+  const aiIndex = pages.findIndex((item) => item.id === 'working-with-ai');
+  const startIndex = pages.findIndex((item) => item.id === 'start');
+  if (aiIndex === -1 || startIndex === -1 || aiIndex === startIndex + 1) return pages;
+  const [ai] = pages.splice(aiIndex, 1);
+  const insertAt = pages.findIndex((item) => item.id === 'start') + 1;
+  pages.splice(insertAt, 0, ai);
+  return pages;
+})();
+
 
 export const JUHUO_NAV_ITEMS: NavItem[] = [
   {
@@ -324,6 +345,10 @@ export const JUHUO_NAV_ITEMS: NavItem[] = [
     ],
   },
 ];
+
+/** Juhuo left rail: pages only, no in-page anchors. */
+export const FLAT_JUHUO_NAV_PAGES: NavItem[] = JUHUO_NAV_ITEMS.map(({ children: _anchors, ...page }) => page);
+
 
 export const LANDING_MODULES: import('./types').LandingModule[] = [
   // How to Series

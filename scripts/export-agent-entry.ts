@@ -7,6 +7,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   AGENT_SECTIONS,
+  DESIGN_PATH,
+  DESIGN_URL,
   MCP_TOOLS,
   MCP_URL,
   ORIGIN,
@@ -94,21 +96,33 @@ function fillGrayRoles(md: string, table: string): string {
 }
 
 function designMd(): string {
+  const chapter = (id: AgentSectionId) => markdownUrl(id);
   return `# Topview Design System — rules for agents
 
-Read this file first, then [neutral colors](${ORIGIN}/tokens/neutral.json).
-Index: [llms.txt](${ORIGIN}/llms.txt).
+The directory for agents is [llms.txt](${ORIGIN}/llms.txt). This file is the rules that directory points to.
 
 ## How to use
 
-When building a Topview interface, write color as a role name, for example \`--tv-color-background\`.
-Do not add a new raw hex in a component.
+Use only the roles, sizes, and components named here and in the chapter files.
+If a value is missing, mark it pending and stop.
+Do not invent a color, size, or control.
 
-The role table is \`tokens/neutral.json\`. It is the same table as the Gray page.
+## Foundations
+
+### Logo
+
+[Logo](${chapter('logo')}) covers the approved horizontal, vertical, and symbol lockups, the Lottie animation, and the favicon sizes.
+Do not invent a new lockup or colorway.
+
+### Color
+
+[Color](${chapter('color')}) covers brand purple, supporting accents, Gray roles, approved gradients, and contrast pairs.
+Brand purple is only for the primary action. Purple 500 is \`#731DFB\`, token \`--topview-purple\`. Official Generate \`#4E40F3\` and the Board switch / slider \`#9452FF\` stay separate.
+
+Write a gray as a role name, for example \`--tv-color-background\`.
+The role table is [neutral colors](${ORIGIN}/tokens/neutral.json). It is the same table as the Gray page.
 Copy the hex in that table.
 Do not fill a role with a nearby gray, a shadcn default, or the docs reading background \`#EFEFEF\`.
-
-## Follow these
 
 1. New UI uses only the role names in the table.
 2. Text has three tiers: \`text\`, \`text-secondary\`, \`text-muted\`. Do not use \`ink\` or \`muted\`. Do not add a fourth tier. \`text-disabled\` stays deferred.
@@ -119,6 +133,64 @@ Do not fill a role with a nearby gray, a shadcn default, or the docs reading bac
 7. \`overlay\` is the scrim that dims the page. It is not a menu, and it is not the Overlays component. Do not mix it with \`surface-raised\`.
 8. Locked specimens stay out of these roles: micro-glass \`#171717\`, skeleton \`#2A2A2A\`. Menu grounds \`#141414\` and \`#222222\` stay out of \`surface-raised\`.
 
+### Spacing
+
+[Spacing](${chapter('spacing')}) sets \`--spacing-01\` to \`--spacing-08\`: 2px, then multiples of 4, through 40px.
+Space grows from inside an element out to page modules.
+
+### Radius
+
+[Radius](${chapter('radius')}) sets \`--radius-00\` through \`--radius-05\` and \`--radius-pill\`.
+Menu item, pill, toast, and sheet stay pending.
+
+### Typography
+
+[Typography](${chapter('typography')}) sets Darker Grotesque for titles and Instrument Sans for the text-style table.
+The product body defaults to Inter. Board and Canvas use the system font.
+13, 11, and 10 are still in the product. They are not type roles yet.
+
+### Glass
+
+[Glass](${chapter('glass')}) is a material, not a layer. It needs content behind it.
+Copy only \`.arrow-final\`, \`.card-micro.a\`, \`.card-micro.daily\`, \`.g\`, and \`.module-icon\`.
+The circular glass arrow is banner-only. Do not reuse it as a general control.
+
+### Motion
+
+[Motion](${chapter('motion')}) names \`--dur-fast\` 160ms, \`--dur-base\` 200ms, and \`--dur-slow\` 250ms, plus \`--ease-fast\` and \`--ease-enter\`.
+Do not invent a duration or easing.
+
+## Components
+
+### Forms
+
+[Forms](${chapter('forms')}) covers field, title field, select, search select, segment, switch, checkbox, and radio.
+A switch takes effect as soon as it is flipped.
+
+### Buttons
+
+[Buttons](${chapter('buttons')}) lists 7 variants: primary, white, neutral, outline, ghost, danger, and link.
+Heights are 32, 36, 40, and 48. Radius stays 8px on every size.
+Do not invent a new variant, height, or radius.
+
+### Overlays
+
+[Overlays](${chapter('overlays')}) covers dropdown menu, popover, tooltip, dialog, tour, and hover on dark product surfaces.
+Product overlays use a solid fill or locked glass. They do not use light frost.
+Hover is not a color token.
+
+### Display
+
+[Display](${chapter('display')}) covers badge, tag, avatar, card, and tab specs already in the product.
+Do not invent a badge, tag, or card.
+
+### Toast
+
+[Toast](${chapter('toast')}) places feedback at the top of the page.
+Tones are Success, Error, Warning, and Info.
+The two skeleton fills stay separate. Do not average them.
+Do not copy the toast dock as glass.
+
 ## Not this round
 
 - Do not change product repositories.
@@ -128,23 +200,37 @@ Do not fill a role with a nearby gray, a shadcn default, or the docs reading bac
 
 ## MCP
 
-Remote MCP: ${MCP_URL}
+Optional MCP: ${MCP_URL}
 Tools: ${MCP_TOOLS.join(', ')}.
 `;
 }
 
-function llmsTxt(mdUrls: string[]): string {
+function llmsTxt(): string {
+  const componentIds = new Set<AgentSectionId>(['forms', 'buttons', 'overlays', 'display', 'toast']);
+  const line = (section: (typeof AGENT_SECTIONS)[number]) =>
+    `- [${section.title}](${markdownUrl(section.id)}): ${section.summary}`;
+  const foundations = AGENT_SECTIONS.filter((section) => !componentIds.has(section.id)).map(line);
+  const components = AGENT_SECTIONS.filter((section) => componentIds.has(section.id)).map(line);
   return `Topview Design System
+
+This file is the directory for agents.
 
 People and agents use the same role names. Do not scrape the page body.
 
 Read in this order.
 
-1. ${ORIGIN}/DESIGN.md
+1. ${DESIGN_URL}
 2. ${ORIGIN}/tokens/neutral.json
-${mdUrls.map((url, index) => `${index + 3}. ${url}`).join('\n')}
 
-MCP: ${MCP_URL}
+## Foundations
+
+${foundations.join('\n')}
+
+## Components
+
+${components.join('\n')}
+
+Optional MCP: ${MCP_URL}
 Tools: ${MCP_TOOLS.join(', ')}.
 `;
 }
@@ -212,12 +298,11 @@ export function exportAgentEntry() {
 
   const design = designMd();
   if (design.includes('Do not build an MCP')) {
-    throw new Error('DESIGN.md must not say Do not build an MCP');
+    throw new Error('design.md must not say Do not build an MCP');
   }
-  writeIfChanged(join(ROOT, 'public/DESIGN.md'), design);
+  writeIfChanged(join(ROOT, 'public', DESIGN_PATH.slice(1)), design);
 
-  const mdUrls = AGENT_SECTIONS.map((section) => markdownUrl(section.id));
-  const llms = llmsTxt(mdUrls);
+  const llms = llmsTxt();
   if (!llms.includes(MCP_URL) || MCP_TOOLS.some((tool) => !llms.includes(tool))) {
     throw new Error('llms.txt must list the MCP URL and tools');
   }

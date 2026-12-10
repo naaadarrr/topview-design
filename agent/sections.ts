@@ -1,4 +1,6 @@
 export const ORIGIN = 'https://topview-design.vercel.app';
+export const DESIGN_PATH = '/design.md';
+export const DESIGN_URL = `${ORIGIN}${DESIGN_PATH}`;
 export const LLMS_URL = `${ORIGIN}/llms.txt`;
 export const MCP_URL = `${ORIGIN}/mcp`;
 export const MCP_TOOLS = ['list_sections', 'get_section', 'search_docs'] as const;
@@ -20,6 +22,7 @@ export type AgentSectionId =
 export type AgentSection = {
   id: AgentSectionId;
   title: string;
+  summary: string;
   /** Human hash, including the leading #. */
   hash: string;
   /** App.tsx activeSection that shows this chapter. */
@@ -28,18 +31,110 @@ export type AgentSection = {
 };
 
 export const AGENT_SECTIONS: readonly AgentSection[] = [
-  { id: 'logo', title: 'Logo', hash: '#logo', pageId: 'logo', file: 'logo.md' },
-  { id: 'color', title: 'Color', hash: '#colors', pageId: 'colors', file: 'color.md' },
-  { id: 'spacing', title: 'Spacing', hash: '#spacing', pageId: 'spacing', file: 'spacing.md' },
-  { id: 'radius', title: 'Radius', hash: '#radius', pageId: 'radius', file: 'radius.md' },
-  { id: 'typography', title: 'Typography', hash: '#typography', pageId: 'typography', file: 'typography.md' },
-  { id: 'glass', title: 'Glass', hash: '#glass', pageId: 'glass', file: 'glass.md' },
-  { id: 'motion', title: 'Motion', hash: '#motion', pageId: 'motion', file: 'motion.md' },
-  { id: 'forms', title: 'Forms', hash: '#components-controls', pageId: 'components-controls', file: 'forms.md' },
-  { id: 'buttons', title: 'Buttons', hash: '#components-button', pageId: 'components-button', file: 'buttons.md' },
-  { id: 'overlays', title: 'Overlays', hash: '#components-overlays', pageId: 'components-overlays', file: 'overlays.md' },
-  { id: 'display', title: 'Display', hash: '#components-display', pageId: 'components-display', file: 'display.md' },
-  { id: 'toast', title: 'Toast', hash: '#components-feedback', pageId: 'components-feedback', file: 'toast.md' },
+  {
+    id: 'logo',
+    title: 'Logo',
+    summary:
+      'Logo covers the approved horizontal, vertical, and symbol lockups, the Lottie animation, and the favicon sizes.',
+    hash: '#logo',
+    pageId: 'logo',
+    file: 'logo.md',
+  },
+  {
+    id: 'color',
+    title: 'Color',
+    summary:
+      'Color covers brand purple, supporting accents, Gray roles, approved gradients, and contrast pairs.',
+    hash: '#colors',
+    pageId: 'colors',
+    file: 'color.md',
+  },
+  {
+    id: 'spacing',
+    title: 'Spacing',
+    summary:
+      'Spacing sets the scale from 2px to 40px and how space grows from inside an element out to page modules.',
+    hash: '#spacing',
+    pageId: 'spacing',
+    file: 'spacing.md',
+  },
+  {
+    id: 'radius',
+    title: 'Radius',
+    summary: 'Radius sets `--radius-00` through `--radius-pill` for corners in the product.',
+    hash: '#radius',
+    pageId: 'radius',
+    file: 'radius.md',
+  },
+  {
+    id: 'typography',
+    title: 'Typography',
+    summary:
+      'Typography sets Darker Grotesque for titles, Instrument Sans for body, and the six text styles on this page.',
+    hash: '#typography',
+    pageId: 'typography',
+    file: 'typography.md',
+  },
+  {
+    id: 'glass',
+    title: 'Glass',
+    summary:
+      'Glass names the five allowed glass classes and the specs for frost-thin, frost, and frost-thick.',
+    hash: '#glass',
+    pageId: 'glass',
+    file: 'glass.md',
+  },
+  {
+    id: 'motion',
+    title: 'Motion',
+    summary: 'Motion names the duration and ease tokens already in the product.',
+    hash: '#motion',
+    pageId: 'motion',
+    file: 'motion.md',
+  },
+  {
+    id: 'forms',
+    title: 'Forms',
+    summary:
+      'Forms covers field, title field, select, search select, segment, switch, checkbox, and radio.',
+    hash: '#components-controls',
+    pageId: 'components-controls',
+    file: 'forms.md',
+  },
+  {
+    id: 'buttons',
+    title: 'Buttons',
+    summary: 'Buttons lists the 7 variants, the heights 32, 36, 40, and 48, and the 8px radius.',
+    hash: '#components-button',
+    pageId: 'components-button',
+    file: 'buttons.md',
+  },
+  {
+    id: 'overlays',
+    title: 'Overlays',
+    summary:
+      'Overlays covers dropdown menu, popover, tooltip, dialog, tour, and hover on dark product surfaces.',
+    hash: '#components-overlays',
+    pageId: 'components-overlays',
+    file: 'overlays.md',
+  },
+  {
+    id: 'display',
+    title: 'Display',
+    summary: 'Display covers badge, tag, avatar, card, and tab specs already in the product.',
+    hash: '#components-display',
+    pageId: 'components-display',
+    file: 'display.md',
+  },
+  {
+    id: 'toast',
+    title: 'Toast',
+    summary:
+      'Toast places feedback at the top of the page and keeps the two skeleton fills separate.',
+    hash: '#components-feedback',
+    pageId: 'components-feedback',
+    file: 'toast.md',
+  },
 ] as const;
 
 export function markdownPath(id: AgentSectionId): string {

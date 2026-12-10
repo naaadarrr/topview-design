@@ -74,10 +74,6 @@ html.light .site-frame {
   border-color: rgba(0, 0, 0, 0.12);
 }
 
-html.light .site-frame > aside {
-  border-color: rgba(0, 0, 0, 0.12);
-}
-
 /* Sidebar + header docs type */
 html.light .site-sidebar .text-white,
 html.light .site-header .text-white,
@@ -96,6 +92,98 @@ html.light .site-sidebar .hover\:text-white:hover {
 
 html.light .site-sidebar .text-neutral-500 {
   color: #737373;
+}
+
+/* Catalog type uses the Gray text tiers. Group and current page are text. Hover is text-secondary. The other lines are text-muted. */
+.site-sidebar .nav-rail {
+  position: relative;
+}
+.site-sidebar .nav-page {
+  color: #8A8A8A;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-fast),
+    background-color var(--dur-fast) var(--ease-fast);
+}
+.site-sidebar .nav-page:hover {
+  color: #D4D4D4;
+  background: transparent;
+}
+.site-sidebar .nav-page.is-active {
+  color: #FFFFFF;
+  font-weight: 500;
+  background: transparent;
+}
+html.light .site-sidebar .nav-page {
+  color: #737373;
+}
+html.light .site-sidebar .nav-page:hover {
+  color: #171717;
+  background: transparent;
+}
+html.light .site-sidebar .nav-page.is-active {
+  color: #0A0A0A;
+  background: transparent;
+}
+
+.site-sidebar .nav-group {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+.site-sidebar .nav-group-label {
+  margin: 0;
+  color: #FFFFFF;
+  font-weight: 500;
+  cursor: default;
+}
+html.light .site-sidebar .nav-group-label {
+  color: #0A0A0A;
+}
+
+/* Copy confirmation. Same move as the icon plate: 160ms, scale 0.9 to 1. */
+@keyframes copy-mark-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+.copy-mark {
+  display: inline-flex;
+}
+.copy-mark,
+.prompt-copy svg {
+  animation: copy-mark-in var(--dur-fast) var(--ease-fast);
+}
+.copy-chip {
+  transition: opacity var(--dur-fast) var(--ease-fast);
+}
+.swatch-edge {
+  transition: border-color var(--dur-fast) var(--ease-fast);
+}
+.group:hover .swatch-edge,
+.swatch-edge:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+html.light .site-docs .swatch-edge {
+  border-color: rgba(0, 0, 0, 0.12);
+}
+html.light .site-docs .group:hover .swatch-edge,
+html.light .site-docs .swatch-edge:hover {
+  border-color: rgba(0, 0, 0, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-sidebar .nav-page,
+  .copy-chip,
+  .swatch-edge {
+    transition: none;
+  }
+  .copy-mark,
+  .prompt-copy svg {
+    animation: none;
+  }
 }
 
 /* Docs labels/type on the page canvas — not inside product stages */
@@ -132,6 +220,11 @@ html.light .site-docs .border-dashed.border-white\/30 {
 /* Role-table header rule. White/70 on the light page reads as a pale line. */
 html.light .site-docs .border-b-2.border-white\/70 {
   border-bottom-color: rgba(17, 17, 17, 0.7);
+}
+
+/* Role-table row rule. Same gray hairline as the spacing and size tables. */
+html.light .site-docs .border-b.border-white\/10 {
+  border-bottom-color: rgba(0, 0, 0, 0.08);
 }
 
 /* Locked / product stages stay the existing dark #101010 and keep light type. */
@@ -305,13 +398,13 @@ html.light .site-docs .bg-\[\#000000\] .text-white\/20,
 html.light .site-docs .bg-\[\#731DFB\] .text-white\/20 { color: rgba(255, 255, 255, 0.20); }
 /* Do not retune locked glass recipes in this file. */
 
-/* Site heading tiers (mem661): page title / section / sub-heading. Instrument Serif, one color per theme. */
+/* Site heading tiers (mem661): page title / section / sub-heading. Instrument Sans, one color per theme. */
 html.dark { --site-heading-color: #ffffff; }
 html.light { --site-heading-color: #111111; }
 .site-h1,
 .site-h2,
 .site-h3 {
-  font-family: 'Instrument Serif', 'Times New Roman', Times, serif;
+  font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
   font-synthesis: none;
   color: var(--site-heading-color, #ffffff);
 }
@@ -322,8 +415,50 @@ html.light { --site-heading-color: #111111; }
   .site-h1 { font-size: 88px; }
   .site-h2 { font-size: 56px; line-height: 72px; }
 }
-/* mem662: dark-mode specimen boards #181818 (page is #101010). Fill only; stroke and contents unchanged. */
+@media (min-width: 1024px) {
+  .site-h1 { font-size: 112px; }
+}
+
+/* Dark-mode specimen boards use the surface token #131313 (page is #101010). Fill only; stroke and contents unchanged. */
 html.dark .site-docs .stage,
 html.dark .site-docs .product-toast-stage {
-  background-color: #181818;
+  background-color: var(--surface);
+}
+
+
+/* Docs page title left, intro on the right — same row as the online layout. */
+.docs-page-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: left;
+  gap: var(--spacing-07);
+  width: 100%;
+  margin-bottom: 5rem;
+}
+.docs-page-head .docs-page-line {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 400;
+}
+@media (min-width: 768px) {
+  .docs-page-head {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .docs-page-head .docs-page-line {
+    margin-top: 2.5rem;
+    text-align: left;
+  }
+}
+
+/* Sidebar directory + page titles: Instrument Serif. Body stays Instrument Sans. */
+.site-sidebar .nav-page,
+.site-sidebar .nav-group-label,
+h1.site-h1,
+h1.overview-title {
+  font-family: 'Instrument Serif', ui-serif, serif !important;
 }

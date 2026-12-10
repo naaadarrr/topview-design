@@ -1,0 +1,171 @@
+.controlsSpecimens .entry-board {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 48px;
+}
+
+.controlsSpecimens .entry-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.controlsSpecimens .entry-name {
+  font-size: 12px;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* FolderBreadcrumbs: 14px, gap 8px, slash, muted ancestors, white current. */
+.controlsSpecimens .crumb {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #8a8a8a;
+}
+
+.controlsSpecimens .crumb button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.controlsSpecimens .crumb button:hover {
+  color: #ffffff;
+}
+
+.controlsSpecimens .crumb-ancestor {
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.controlsSpecimens .crumb-current {
+  max-width: 192px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
+.controlsSpecimens .crumb-sep {
+  flex: none;
+}
+
+/* NoData: 120px icon, 14px line, 16px under the icon. */
+.controlsSpecimens .empty-nodata {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.controlsSpecimens .empty-nodata img {
+  width: 120px;
+  height: 120px;
+}
+
+.controlsSpecimens .empty-nodata p {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ImageUploadBase tile, and the dashed frame while a file is over the area. */
+.controlsSpecimens .drop-frame {
+  border: 2px dashed transparent;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.controlsSpecimens .drop-frame.is-drag {
+  border-color: #9452ff;
+  background: rgba(148, 82, 255, 0.1);
+}
+
+.controlsSpecimens .drop-tile {
+  display: flex;
+  width: 96px;
+  height: 96px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 8px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+}
+
+.controlsSpecimens .drop-tile:hover,
+.controlsSpecimens .drop-tile:focus-visible {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.controlsSpecimens .drop-frame.is-drag .drop-tile:hover,
+.controlsSpecimens .drop-frame.is-drag .drop-tile:focus-visible {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.controlsSpecimens .drop-tile svg {
+  width: 20px;
+  height: 20px;
+}
+
+.controlsSpecimens .drop-label {
+  display: grid;
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 12px;
+  text-align: center;
+}
+
+.controlsSpecimens .drop-label span {
+  grid-area: 1 / 1;
+}
+
+.controlsSpecimens .drop-rest {
+  color: #8a8a8a;
+}
+
+.controlsSpecimens .drop-hover,
+.controlsSpecimens .drop-drag {
+  visibility: hidden;
+  color: #ede9fe;
+}
+
+.controlsSpecimens .drop-tile:hover .drop-rest,
+.controlsSpecimens .drop-tile:focus-visible .drop-rest {
+  visibility: hidden;
+}
+
+.controlsSpecimens .drop-tile:hover .drop-hover,
+.controlsSpecimens .drop-tile:focus-visible .drop-hover {
+  visibility: visible;
+}
+
+.controlsSpecimens .drop-frame.is-drag .drop-rest,
+.controlsSpecimens .drop-frame.is-drag .drop-hover,
+.controlsSpecimens .drop-frame.is-drag .drop-tile:hover .drop-hover {
+  visibility: hidden;
+}
+
+.controlsSpecimens .drop-frame.is-drag .drop-drag {
+  visibility: visible;
+}

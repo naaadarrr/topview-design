@@ -1,6 +1,6 @@
 # Radius
 
-Corner radii in use in the product.
+Radius sets `--radius-00` through `--radius-pill` for corners in the product.
 
 `--radius-00` through `--radius-05` and `--radius-pill` are in `:root`. Menu item, pill, toast, and sheet stay 待定.
 

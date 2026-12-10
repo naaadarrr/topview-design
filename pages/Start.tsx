@@ -5,7 +5,7 @@ import './Components/button-inventory.css';
 import './Components/controls-specimens.css';
 import './start.css';
 
-const AI_LINES = ['Prompt', 'Markdown', 'llms.txt', 'MCP'] as const;
+const AI_LINES = ['Prompt', 'design.md', 'llms.txt', 'MCP'] as const;
 
 const Start: React.FC<{ language: Language }> = ({ language }) => {
   const t = translations[language].overview;
