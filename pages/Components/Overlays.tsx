@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { AlertTriangle, ImagePlus } from 'lucide-react';
 import { Language, translations } from '../../translations';
 import './overlays-specimens.css';
+import './product-specimens.css';
 import './glass-specimens.css';
 import '../../registry/button.css';
 import GuideBubbleSpecimen from './GuideBubbleSpecimen';
@@ -188,12 +190,91 @@ const Overlays: React.FC<OverlaysProps> = ({ language }) => {
             </>
           ) : null}
         </div>
+        <div className="stage is-pair mt-6" id="overlays-confirm-drama">
+          <div className="drama-confirm-stage">
+            <div>
+              <div className="state-label">{t.dramaConfirmBefore}</div>
+              <div className="drama-confirm" role="group" aria-labelledby="drama-warn-title">
+                <div className="drama-confirm-body">
+                  <div className="drama-confirm-title" id="drama-warn-title">
+                    <AlertTriangle aria-hidden="true" />
+                    {t.dramaConfirmWarnTitle}
+                  </div>
+                  <p className="drama-confirm-msg">{t.dramaConfirmWarnMsg}</p>
+                </div>
+                <div className="drama-confirm-actions">
+                  <button type="button" className="drama-confirm-cancel" tabIndex={-1}>
+                    {t.dramaConfirmCancel}
+                  </button>
+                  <button type="button" className="drama-confirm-ok" tabIndex={-1}>
+                    {t.dramaConfirmContinue}
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div className="state-label">{t.dramaConfirmBefore}</div>
+              <div className="drama-confirm is-cost" role="group" aria-labelledby="drama-cost-title">
+                <div className="drama-confirm-body">
+                  <div className="drama-confirm-title" id="drama-cost-title">
+                    <ImagePlus aria-hidden="true" />
+                    {t.dramaConfirmCostTitle}
+                  </div>
+                  <div className="drama-confirm-cost-box">
+                    <div className="drama-confirm-cost-row"><span>{t.dramaConfirmModel}</span><span>Seedream</span></div>
+                    <div className="drama-confirm-cost-row"><span>{t.dramaConfirmTotal}</span><span>24</span></div>
+                    <div className="drama-confirm-cost-row"><span>{t.dramaConfirmBalance}</span><span>128</span></div>
+                  </div>
+                </div>
+                <div className="drama-confirm-actions">
+                  <button type="button" className="drama-confirm-cancel" tabIndex={-1}>
+                    {t.dramaConfirmCancel}
+                  </button>
+                  <button type="button" className="drama-confirm-ok" tabIndex={-1}>
+                    {t.dramaConfirmGenerate}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="stage is-pair mt-6" id="overlays-confirm-drama-spec">
+          <div className="drama-confirm-stage">
+            <div>
+              <div className="state-label">{t.dramaConfirmAfter}</div>
+              <div className="dialog-panel drama-confirm-spec" role="group" aria-labelledby="drama-warn-spec-title">
+                <h4 id="drama-warn-spec-title" className="dialog-title">{t.dramaConfirmWarnTitle}</h4>
+                <p className="dialog-confirm-msg">{t.dramaConfirmWarnMsg}</p>
+                <div className="dialog-footer">
+                  <button type="button" className="dialog-cancel">{t.dramaConfirmCancel}</button>
+                  <button type="button" className="dialog-save">{t.dramaConfirmContinue}</button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div className="state-label">{t.dramaConfirmAfter}</div>
+              <div className="dialog-panel drama-confirm-spec" role="group" aria-labelledby="drama-cost-spec-title">
+                <h4 id="drama-cost-spec-title" className="dialog-title">{t.dramaConfirmCostTitle}</h4>
+                <div className="dialog-confirm-cost">
+                  <div className="dialog-confirm-cost-row"><span>{t.dramaConfirmModel}</span><span>Seedream</span></div>
+                  <div className="dialog-confirm-cost-row"><span>{t.dramaConfirmTotal}</span><span>24</span></div>
+                  <div className="dialog-confirm-cost-row"><span>{t.dramaConfirmBalance}</span><span>128</span></div>
+                </div>
+                <div className="dialog-footer">
+                  <button type="button" className="dialog-cancel">{t.dramaConfirmCancel}</button>
+                  <button type="button" className="dialog-save">{t.dramaConfirmGenerate}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id="overlays-menu" className="scroll-mt-8">
         <SectionHeading title={translations[language].components.menu} />
         <DropdownMenu language={language} />
       </section>
+
     </div>
   );
 };

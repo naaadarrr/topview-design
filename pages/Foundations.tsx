@@ -51,12 +51,14 @@ const Foundations: React.FC<FoundationsProps> = ({ language, section }) => {
     '--radius-03': r.scaleSegmentItem,
     '--radius-04': r.scaleItem,
     '--radius-05': r.scalePanel,
+    '--radius-06': r.scaleModal,
     '--radius-pill': r.scalePill,
   };
   const radiusScale = RADIUS_SCALE.map((item) => ({
     token: item.token,
     name: radiusNames[item.token],
     value: item.token === '--radius-pill' ? `${r.pillValue} (${item.px}px)` : `${item.px}px`,
+    px: item.px,
     radius: `${item.px}px`,
   }));
 
@@ -71,6 +73,7 @@ const Foundations: React.FC<FoundationsProps> = ({ language, section }) => {
     { name: r.dutyItem, value: `--radius-04 · ${radiusPx('--radius-04')}px`, used: r.dutyItemUsed },
     { name: r.dutySegmentTrack, value: `--radius-04 · ${radiusPx('--radius-04')}px`, used: r.dutySegmentTrackUsed },
     { name: r.dutyPanel, value: `--radius-05 · ${radiusPx('--radius-05')}px`, used: r.dutyPanelUsed },
+    { name: r.dutyModal, value: `--radius-06 · ${radiusPx('--radius-06')}px`, used: r.dutyModalUsed },
     { name: r.dutyPill, value: r.pending, used: r.dutyPillUsed },
     { name: r.dutyToast, value: r.pending, used: r.dutyToastUsed },
     { name: r.dutySheet, value: r.pending, used: r.dutySheetUsed },
@@ -202,6 +205,7 @@ const Foundations: React.FC<FoundationsProps> = ({ language, section }) => {
                 <span className="space-where">{item.name}</span>
                 <span className="space-example">
                   <span className="space-swatch radius-swatch" style={{ borderRadius: item.radius }} />
+                  <span className="radius-swatch-size">{item.px}</span>
                 </span>
               </div>
             ))}

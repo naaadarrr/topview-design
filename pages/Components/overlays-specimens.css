@@ -11,7 +11,7 @@
   min-height: 320px;
   overflow: hidden;
   background: var(--background);
-  border: 1px solid #ffffff10;
+  border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -27,12 +27,12 @@
   min-height: 420px;
   padding-top: 48px;
   padding-bottom: 48px;
-  background: #000;
+  background: #101010;
 }
 
 html.dark .site-docs .overlaySpecimens .stage.is-popover,
 html.light .site-docs .overlaySpecimens .stage.is-popover {
-  background-color: #000;
+  background-color: #101010;
 }
 
 .overlaySpecimens .badge {
@@ -362,9 +362,9 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 .overlaySpecimens .dialog-title {
   margin: 0;
   font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  font-size: 20px;
-  line-height: 24px;
-  font-weight: 400;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: #ffffff;
 }
@@ -405,12 +405,17 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   flex-direction: row;
   justify-content: flex-end;
   gap: var(--spacing-03);
-  margin-top: var(--spacing-06);
+  margin-top: var(--spacing-03);
 }
 
 .overlaySpecimens .dialog-cancel {
   appearance: none;
-  padding: var(--spacing-03) var(--spacing-05);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 var(--spacing-05);
   border: 0;
   border-radius: var(--radius-02);
   background: #242424;
@@ -432,7 +437,12 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 
 .overlaySpecimens .dialog-save {
   appearance: none;
-  padding: var(--spacing-03) var(--spacing-05);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 var(--spacing-05);
   border: 0;
   border-radius: var(--radius-02);
   background-color: rgba(255, 255, 255, 0.86);
@@ -481,6 +491,30 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 
 .overlaySpecimens .dialog-layer .dialog-panel {
   pointer-events: auto;
+}
+
+.overlaySpecimens .state-label {
+  font-size: 12px;
+  line-height: 16px;
+  color: #ffffff80;
+  margin: 0 0 var(--spacing-03);
+}
+
+.overlaySpecimens .stage.is-pair {
+  align-items: stretch;
+  justify-content: center;
+}
+
+/* Product confirm widths: ConfirmDialog 380px, CostConfirmDialog 400px. */
+.overlaySpecimens .stage.is-pair .drama-confirm-stage {
+  grid-template-columns: 380px 400px;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .overlaySpecimens .stage.is-pair .drama-confirm-stage {
+    grid-template-columns: minmax(0, 400px);
+  }
 }
 
 /* FilterMenu sections from Board toolbar, b0c5a29: Rating, Date, Source, Creator.

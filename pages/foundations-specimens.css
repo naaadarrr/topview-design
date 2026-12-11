@@ -5,7 +5,7 @@
   padding: 64px 48px;
   overflow: hidden;
   background: var(--background);
-  border: 1px solid #ffffff10;
+  border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -31,7 +31,7 @@
 }
 
 .foundationsSpecimens .space-radius-grid {
-  grid-template-columns: minmax(150px, 1.1fr) 150px minmax(140px, 1fr) 88px;
+  grid-template-columns: minmax(150px, 1.1fr) 150px minmax(140px, 1fr) 132px;
 }
 
 .foundationsSpecimens .space-radius-duty-grid {
@@ -44,8 +44,18 @@
 }
 
 .foundationsSpecimens .radius-swatch {
-  width: 72px;
-  height: 36px;
+  width: 48px;
+  height: 48px;
+  box-sizing: border-box;
+  background: #2F2F2F;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+}
+
+.foundationsSpecimens .radius-swatch-size {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #fff;
 }
 
 .foundationsSpecimens .note {
@@ -147,6 +157,7 @@
 .foundationsSpecimens .space-example {
   display: flex;
   align-items: center;
+  gap: var(--spacing-04);
   min-height: 40px;
 }
 
@@ -154,6 +165,10 @@
   display: block;
   flex-shrink: 0;
   background: #fff;
+}
+
+.foundationsSpecimens .space-swatch.radius-swatch {
+  background: #2F2F2F;
 }
 
 .foundationsSpecimens .space-where {

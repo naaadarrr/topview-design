@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Calendar, Check, Copy, Star, User, Wand2, X } from 'lucide-react';
 import { Language, translations } from '../translations';
 import './icons.css';
+import { SIDEBAR_ICONS, sidebarGlyph, type SidebarIconId } from './sidebarIcons';
 import './Components/button-inventory.css';
 
 interface IconsProps {
@@ -314,6 +315,9 @@ const Icons: React.FC<IconsProps> = ({ language }) => {
     ...group,
     items: group.items.filter((id) => item[id].name.toLowerCase().includes(needle)),
   })).filter((group) => group.items.length > 0);
+  const sidebarVisible = SIDEBAR_ICONS.filter((icon) =>
+    (language === 'zh' ? icon.zh : icon.en).toLowerCase().includes(needle),
+  );
 
   return (
     <div className="icon-page max-w-full pb-40 text-white">
@@ -345,7 +349,7 @@ const Icons: React.FC<IconsProps> = ({ language }) => {
         />
       </label>
 
-      {visible.length === 0 ? (
+      {visible.length === 0 && sidebarVisible.length === 0 ? (
         <p className="icon-miss">{t.noMatches}</p>
       ) : (
         <div className="icon-groups">
@@ -364,6 +368,19 @@ const Icons: React.FC<IconsProps> = ({ language }) => {
               </ul>
             </section>
           ))}
+          {sidebarVisible.length > 0 ? (
+            <section className="icon-group" key="sidebar">
+              <h2 className="site-h3">{groups.sidebar}</h2>
+              <ul className="icon-set">
+                {sidebarVisible.map((icon) => (
+                  <li key={icon.id}>
+                    <span className="icon-glyph">{sidebarGlyph(icon.id as SidebarIconId, GRID_SIZE)}</span>
+                    <p className="icon-name">{language === 'zh' ? icon.zh : icon.en}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
         </div>
       )}
     </div>

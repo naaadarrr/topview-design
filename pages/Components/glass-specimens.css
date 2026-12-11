@@ -82,7 +82,7 @@
   padding: 64px 48px;
   overflow: hidden;
   background: var(--background);
-  border: 1px solid #ffffff10;
+  border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -869,11 +869,10 @@
 
 .glassSpecimens .product-toast-stage {
   background: var(--background);
-  border: 1px solid #ffffff10;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-05);
   padding: 20px var(--spacing-05);
 }
-
 
 /* D. C's Toast structure + 16px radius / backdrop-filter + thicker untinted white glass.
    Not locked. Not a new product lock.
@@ -959,4 +958,31 @@
   font-weight: 500;
   line-height: normal;
   color: rgba(0, 0, 0, 0.9);
+}
+
+/* Short prompt: same docked success toast, no icon, width follows the text. */
+.glassSpecimens .toast-dock.is-fit {
+  width: max-content;
+  max-width: min(320px, calc(100vw - var(--spacing-07)));
+}
+.glassSpecimens .toast-dock.is-fit .toast-pile {
+  width: max-content;
+  height: var(--pile-rest, 88px);
+}
+.glassSpecimens .toast-dock.is-fit .toast-pile-item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: auto;
+}
+.glassSpecimens .toast-dock.is-fit .toast-pile-item:first-child {
+  position: relative;
+  width: max-content;
+}
+.glassSpecimens .toast-dock.is-fit .glass-toast {
+  width: max-content;
+  align-items: center;
+}
+.glassSpecimens .toast-dock.is-fit .glass-toast .pt-twoline {
+  width: auto;
 }

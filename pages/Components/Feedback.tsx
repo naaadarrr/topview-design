@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Language, translations } from '../../translations';
 import './glass-specimens.css';
+import './product-specimens.css';
 import './skeleton-specimens.css';
 
 interface FeedbackProps {
@@ -47,9 +48,10 @@ const GlassToast: React.FC<{
   title: string;
   body?: string;
   dataTone: string;
-}> = ({ tone, title, body, dataTone }) => (
+  icon?: boolean;
+}> = ({ tone, title, body, dataTone, icon = true }) => (
   <div className="glass-toast" data-tone={dataTone} role={tone === 'warning' || tone === 'error' ? 'alert' : 'status'}>
-    <ProductToastIcon tone={tone} />
+    {icon ? <ProductToastIcon tone={tone} /> : null}
     <div className="pt-twoline">
       <p className="pt-title">{title}</p>
       {body ? <p className="pt-body">{body}</p> : null}
@@ -117,6 +119,7 @@ type DemoToast = {
   dataTone: string;
   title: string;
   body?: string;
+  icon?: boolean;
 };
 
 const TOAST_LIFE = 4000;
@@ -169,7 +172,7 @@ const Feedback: React.FC<FeedbackProps> = ({ language }) => {
   ];
 
   const pile = toasts.length > 0 ? (
-    <div className="toast-dock">
+    <div className={toasts.every((toast) => toast.icon === false) ? 'toast-dock is-fit' : 'toast-dock'}>
       <ToastPile>
         {toasts.map((toast) => (
           <GlassToast
@@ -177,8 +180,9 @@ const Feedback: React.FC<FeedbackProps> = ({ language }) => {
             tone={toast.tone}
             dataTone={toast.dataTone}
             title={toast.title}
-                  body={toast.body}
-                />
+            body={toast.body}
+            icon={toast.icon !== false}
+          />
         ))}
       </ToastPile>
     </div>
@@ -200,6 +204,29 @@ const Feedback: React.FC<FeedbackProps> = ({ language }) => {
           </div>
         </div>
       </section>
+
+      <section id="feedback-short" className="scroll-mt-8">
+        <h3 className="site-h3 mb-8">{t.shortTitle}</h3>
+        <div className="product-toast-stage toast-demo">
+          <div className="toast-trigger-row">
+            <button
+              type="button"
+              className="toast-trigger"
+              onClick={() => {
+                push({
+                  tone: 'success',
+                  dataTone: 'success',
+                  title: t.shortMessage,
+                  icon: false,
+                });
+              }}
+            >
+              {t.shortTitle}
+            </button>
+          </div>
+        </div>
+      </section>
+
 
       <section id="feedback-skeleton" className="scroll-mt-8">
         <h3 className="site-h3 mb-2">{t.skeletonTitle}</h3>

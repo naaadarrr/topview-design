@@ -8,6 +8,8 @@ Toast appears at the top of the page.
 
 Tones are Success, Error, Warning, and Info. The page shows a title-only card next to the two-line card.
 
+A short prompt is a single line with no icon. It uses the same toast as Success and appears at the top of the page.
+
 Radius for toast stays 待定. Locked Alert D is 16px. Several product UIs use 18px with no Board token.
 
 A white toast is an inverse layer, not the light theme.

@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Language, translations } from '../../translations';
 import './controls-specimens.css';
+import './product-specimens.css';
 
 interface ControlsProps {
   language: Language;
@@ -10,10 +11,6 @@ const SectionHeading: React.FC<{ title: string }> = ({ title }) => (
   <h3 className="site-h3 mb-6">
     {title}
   </h3>
-);
-
-const GroupLabel: React.FC<{ title: string }> = ({ title }) => (
-  <h3 className="font-sans text-[14px] leading-[20px] font-semibold text-white/70">{title}</h3>
 );
 
 const CheckIcon = () => (
@@ -380,46 +377,6 @@ const BoardSlider: React.FC<{
   );
 };
 
-const ToolbarIconButton: React.FC<{
-  label: string;
-  active?: boolean;
-  onClick?: () => void;
-  children: React.ReactNode;
-}> = ({ label, active = false, onClick, children }) => (
-  <button
-    type="button"
-    className={`toolbar-icon-btn${active ? ' is-active' : ''}`}
-    aria-label={label}
-    aria-pressed={onClick ? active : undefined}
-    onClick={onClick}
-  >
-    <span aria-hidden className="toolbar-icon-hover" />
-    {children}
-  </button>
-);
-
-// JustifiedLayoutIcon from ViewMenu/components/LayoutIcons.tsx (default layout is JUSTIFIED).
-const JustifiedLayoutIcon = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round" aria-hidden="true">
-    <rect x="1.75" y="2.25" width="12.5" height="11.5" rx="1" />
-    <path d="M1.75 6.08h12.5M1.75 9.92h12.5M6.5 2.25v3.83M10 6.08v3.84M5.5 9.92v3.83" />
-  </svg>
-);
-
-// lucide-react 0.468.0 geometry (Filter, CheckSquare = square-check-big, Upload).
-const LucideFilterIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
-  </svg>
-);
-
-const LucideCheckSquareIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M21 10.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.5" />
-    <path d="m9 11 3 3L22 4" />
-  </svg>
-);
-
 const PasswordEye: React.FC<{ clipId: string }> = ({ clipId }) => (
   <svg className="password-eye" viewBox="0 0 24 24" aria-hidden="true">
     <defs>
@@ -469,7 +426,6 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
   const [sliderMd, setSliderMd] = useState(2);
   const [sliderTicks, setSliderTicks] = useState(3);
   const [sliderSm, setSliderSm] = useState(2);
-  const [batchMode, setBatchMode] = useState(false);
   const [proof, setProof] = useState('');
   const [keepCopy, setKeepCopy] = useState(true);
   const [resolution, setResolution] = useState<'720' | '1080'>('1080');
@@ -490,8 +446,7 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
   return (
     <div className="controlsSpecimens space-y-24">
       <div>
-        <GroupLabel title={t.fieldsTitle} />
-        <div className="mt-6 space-y-24">
+        <div className="space-y-24">
       <section id="controls-field" className="scroll-mt-8">
         <SectionHeading title={t.fieldTitle} />
         <div className="stage">
@@ -552,17 +507,13 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
           <div className="row" style={{ alignItems: 'flex-start', gap: 28 }}>
             <div>
               <div className="state-label">{t.stateDefault}</div>
-              <button type="button" className="select-trigger" tabIndex={-1}>
-                <span>{t.selectOptionA}</span>
-                <ChevronDown />
-              </button>
-            </div>
-            <div>
-              <div className="state-label">{t.stateHover}</div>
-              <button type="button" className="select-trigger show-hover" tabIndex={-1}>
-                <span>{t.selectOptionA}</span>
-                <ChevronDown />
-              </button>
+              <div>
+                <div className="select-label">{t.selectLabel}</div>
+                <button type="button" className="select-trigger" tabIndex={-1}>
+                  <span>{t.selectOptionA}</span>
+                  <ChevronDown />
+                </button>
+              </div>
             </div>
             <div>
               <div className="state-label">{t.stateOpen}</div>
@@ -678,26 +629,38 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
         </div>
       </section>
 
-      <section id="controls-toolbar" className="scroll-mt-8">
-        <SectionHeading title={t.toolbarTitle} />
-        <div className="stage">
-          <div className="board-toolbar-right">
-            <ToolbarIconButton label={t.toolbarView}>
-              <JustifiedLayoutIcon />
-            </ToolbarIconButton>
-            <ToolbarIconButton label={t.toolbarFilter}>
-              <LucideFilterIcon />
-            </ToolbarIconButton>
-            <ToolbarIconButton
-              label={t.toolbarBatch}
-              active={batchMode}
-              onClick={() => setBatchMode((on) => !on)}
-            >
-              <LucideCheckSquareIcon />
-            </ToolbarIconButton>
+      <section id="controls-audio" className="scroll-mt-8">
+        <SectionHeading title={t.audioTitle} />
+        <div className="stage" style={{ alignItems: 'stretch' }}>
+          <div className="audio-row">
+            <div className="audio-preview">
+              <button type="button" className="audio-preview-btn" aria-label={t.audioPlay}>
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+              </button>
+            </div>
+            <div className="audio-wave" aria-hidden="true">
+              <svg viewBox="0 0 960 160" preserveAspectRatio="none">
+                {Array.from({ length: 80 }, (_, index) => {
+                  const peak = 0.2 + ((index * 37) % 50) / 70;
+                  const h = Math.max(2, peak * 152);
+                  return (
+                    <rect
+                      key={index}
+                      x={index * 12}
+                      y={80 - h / 2}
+                      width={3}
+                      height={h}
+                      rx={1}
+                      fill={index < 28 ? 'rgba(148,82,255,0.85)' : 'currentColor'}
+                    />
+                  );
+                })}
+              </svg>
+            </div>
           </div>
         </div>
       </section>
+
     </div>
   );
 };

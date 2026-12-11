@@ -94,6 +94,7 @@ const Logos: React.FC<LogosProps> = ({ language }) => {
       { path: '/logo/Topview_Logo_New_RGB/SVG/Horizontal_Black.svg', name: 'SVG/Horizontal_Black.svg' },
       { path: '/logo/Topview_Logo_New_RGB/SVG/Horizontal_White.svg', name: 'SVG/Horizontal_White.svg' },
       { path: '/logo/Topview_Logo_New_RGB/SVG/Horizontal_Purple.svg', name: 'SVG/Horizontal_Purple.svg' },
+      { path: '/logo/Topview_Logo_New_RGB/SVG/Horizontal_Purple_White.svg', name: 'SVG/Horizontal_Purple_White.svg' },
       { path: '/logo/Topview_Logo_New_RGB/SVG/Vertical_Black.svg', name: 'SVG/Vertical_Black.svg' },
       { path: '/logo/Topview_Logo_New_RGB/SVG/Vertical_White.svg', name: 'SVG/Vertical_White.svg' },
       { path: '/logo/Topview_Logo_New_RGB/SVG/Vertical_Purple.svg', name: 'SVG/Vertical_Purple.svg' },
@@ -103,6 +104,7 @@ const Logos: React.FC<LogosProps> = ({ language }) => {
       { path: '/logo/Topview_Logo_New_RGB/PNG/Horizontal_Black.png', name: 'PNG/Horizontal_Black.png' },
       { path: '/logo/Topview_Logo_New_RGB/PNG/Horizontal_White.png', name: 'PNG/Horizontal_White.png' },
       { path: '/logo/Topview_Logo_New_RGB/PNG/Horizontal_Purple.png', name: 'PNG/Horizontal_Purple.png' },
+      { path: '/logo/Topview_Logo_New_RGB/PNG/Horizontal_Purple_White.png', name: 'PNG/Horizontal_Purple_White.png' },
       { path: '/logo/Topview_Logo_New_RGB/PNG/Vertical_Black.png', name: 'PNG/Vertical_Black.png' },
       { path: '/logo/Topview_Logo_New_RGB/PNG/Vertical_White.png', name: 'PNG/Vertical_White.png' },
       { path: '/logo/Topview_Logo_New_RGB/PNG/Vertical_Purple.png', name: 'PNG/Vertical_Purple.png' },
@@ -171,7 +173,7 @@ const Logos: React.FC<LogosProps> = ({ language }) => {
         <div className="absolute inset-x-0 bottom-0 opacity-0 group-hover:opacity-100 transition-[opacity,transform] duration-300 flex items-end justify-start p-3 md:p-4 z-20">
           <button
             onClick={() => handleDownload(src, downloadName)}
-            className="bg-white text-black px-3 py-2 md:px-4 md:py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest transform translate-y-2 group-hover:translate-y-0 transition-[transform,background-color,color] duration-300 hover:bg-[#731DFB] hover:text-white shadow-lg whitespace-nowrap"
+            className="bg-white text-black px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide transform translate-y-2 group-hover:translate-y-0 transition-[transform,background-color,color] duration-300 hover:bg-[#731DFB] hover:text-white shadow-lg whitespace-nowrap"
           >
             Download Lottie JSON
           </button>
@@ -180,25 +182,26 @@ const Logos: React.FC<LogosProps> = ({ language }) => {
     );
   };
 
-  const LogoCard = ({ path, nameBase, dark = false }: { path: string, nameBase: string, dark?: boolean }) => {
+  const LogoCard = ({ path, nameBase, surface = 'light' }: { path: string, nameBase: string, surface?: 'light' | 'dark' | 'brand' | 'white' }) => {
     const pngPath = svgToPngPath(path);
     const nameSvg = `${nameBase}.svg`;
     const namePng = `${nameBase}.png`;
+    const surfaceClass = surface === 'brand' ? 'bg-[#731DFB]' : surface === 'dark' ? 'bg-[#101010]' : surface === 'white' ? 'bg-white' : 'bg-neutral-100';
     return (
-      <div className={`group relative ${dark ? 'bg-[#222222]' : 'bg-neutral-100'} rounded-[10px] p-12 md:p-14 min-h-[200px] flex items-center justify-center overflow-hidden transition-all duration-500 shadow-inner min-w-0`}>
+      <div className={`group relative ${surfaceClass} rounded-[10px] p-12 md:p-14 min-h-[200px] flex items-center justify-center overflow-hidden transition-all duration-500 min-w-0`}>
         <img src={path} alt={nameBase} className="h-14 md:h-16 relative z-10 max-w-full object-contain" />
 
         {/* Hover Download Buttons — wrap + compact so they stay inside the card */}
         <div className="absolute inset-x-0 bottom-0 opacity-0 group-hover:opacity-100 transition-[opacity,transform] duration-300 flex flex-wrap items-end justify-start gap-2 p-3 md:p-4 z-20">
           <button
             onClick={() => handleDownload(path, nameSvg)}
-            className="bg-white text-black px-3 py-2 md:px-4 md:py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest transform translate-y-2 group-hover:translate-y-0 transition-[transform,background-color,color] duration-300 hover:bg-[#731DFB] hover:text-white shadow-lg whitespace-nowrap"
+            className="bg-white text-black px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide transform translate-y-2 group-hover:translate-y-0 transition-[transform,background-color,color] duration-300 hover:bg-[#731DFB] hover:text-white shadow-lg whitespace-nowrap"
           >
             Download SVG
           </button>
           <button
             onClick={() => handleDownload(pngPath, namePng)}
-            className="bg-white text-black px-3 py-2 md:px-4 md:py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest transform translate-y-2 group-hover:translate-y-0 transition-[transform,background-color,color] duration-300 hover:bg-[#731DFB] hover:text-white shadow-lg whitespace-nowrap"
+            className="bg-white text-black px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide transform translate-y-2 group-hover:translate-y-0 transition-[transform,background-color,color] duration-300 hover:bg-[#731DFB] hover:text-white shadow-lg whitespace-nowrap"
           >
             Download PNG
           </button>
@@ -214,39 +217,51 @@ const Logos: React.FC<LogosProps> = ({ language }) => {
       <div className="docs-page-head fade-in">
         <h1 className="site-h1">{t.title}</h1>
         <p className="docs-page-line text-white">{t.desc}</p>
+        <div id="logo-download" className="scroll-mt-8 mt-8">
+          <button
+            onClick={handleDownloadAll}
+            disabled={isZipping}
+            className="px-12 py-4 bg-white text-black text-sm font-bold rounded-full hover:bg-[#731DFB] hover:text-white transition-colors disabled:opacity-50 disabled:cursor-wait"
+          >
+            {isZipping ? 'Preparing ZIP…' : t.downloadAll}
+          </button>
+        </div>
       </div>
 
       <div className="space-y-32 fade-in" style={{ animationDelay: '0.1s' }}>
         <section id="logo-horizontal" className="scroll-mt-8">
           <h3 className="site-h3 mb-8">Horizontal</h3>
-          <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Horizontal_Black.svg" nameBase="TopView-Horizontal-Black" />
-        </section>
-
-        <section id="logo-horizontal-reverse" className="scroll-mt-8">
-          <h3 className="site-h3 mb-8">Horizontal Reverse</h3>
-          <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Horizontal_White.svg" nameBase="TopView-Horizontal-White" dark />
-        </section>
-
-        <section id="logo-horizontal-purple" className="scroll-mt-8">
-          <h3 className="site-h3 mb-8">Horizontal Purple</h3>
-          <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Horizontal_Purple.svg" nameBase="TopView-Horizontal-Purple" />
+          <div className="grid grid-cols-2 gap-4 md:gap-6 min-w-0">
+            <div className="min-w-0">
+              <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Horizontal_Black.svg" nameBase="TopView-Horizontal-Black" surface="white" />
+            </div>
+            <div id="logo-horizontal-reverse" className="scroll-mt-8 min-w-0">
+              <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Horizontal_White.svg" nameBase="TopView-Horizontal-White" surface="dark" />
+            </div>
+            <div id="logo-horizontal-purple" className="scroll-mt-8 min-w-0">
+              <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Horizontal_Purple.svg" nameBase="TopView-Horizontal-Purple" surface="light" />
+            </div>
+            <div id="logo-horizontal-purple-white" className="scroll-mt-8 min-w-0">
+              <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Horizontal_Purple_White.svg" nameBase="TopView-Horizontal-Purple-White" surface="dark" />
+            </div>
+          </div>
         </section>
 
         <section id="logo-vertical" className="scroll-mt-8">
           <h3 className="site-h3 mb-8">Vertical</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 min-w-0">
-            <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Vertical_Black.svg" nameBase="TopView-Vertical-Black" />
-            <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Vertical_White.svg" nameBase="TopView-Vertical-White" dark />
-            <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Vertical_Purple.svg" nameBase="TopView-Vertical-Purple" />
+            <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Vertical_Black.svg" nameBase="TopView-Vertical-Black" surface="white" />
+            <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Vertical_White.svg" nameBase="TopView-Vertical-White" surface="dark" />
+            <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Vertical_Purple.svg" nameBase="TopView-Vertical-Purple" surface="white" />
           </div>
         </section>
 
         <section id="logo-symbol" className="scroll-mt-8">
           <h3 className="site-h3 mb-8">Symbol</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 min-w-0">
-            <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Symbol_Black.svg" nameBase="TopView-Symbol-Black" />
-            <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Symbol_White.svg" nameBase="TopView-Symbol-White" dark />
-            <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Symbol_Purple.svg" nameBase="TopView-Symbol-Purple" />
+            <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Symbol_Black.svg" nameBase="TopView-Symbol-Black" surface="white" />
+            <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Symbol_White.svg" nameBase="TopView-Symbol-White" surface="dark" />
+            <LogoCard path="/logo/Topview_Logo_New_RGB/SVG/Symbol_Purple.svg" nameBase="TopView-Symbol-Purple" surface="white" />
           </div>
         </section>
 
@@ -279,7 +294,7 @@ const Logos: React.FC<LogosProps> = ({ language }) => {
                   <div className="absolute inset-x-0 bottom-0 opacity-0 group-hover:opacity-100 transition-[opacity,transform] duration-300 flex items-end justify-center p-3 z-20">
                     <button
                       onClick={() => handleDownload(path, file)}
-                      className="bg-white text-black px-3 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest transform translate-y-2 group-hover:translate-y-0 transition-[transform,background-color,color] duration-300 hover:bg-[#731DFB] hover:text-white shadow-lg whitespace-nowrap"
+                      className="bg-white text-black px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide transform translate-y-2 group-hover:translate-y-0 transition-[transform,background-color,color] duration-300 hover:bg-[#731DFB] hover:text-white shadow-lg whitespace-nowrap"
                     >
                       Download
                     </button>
@@ -304,25 +319,11 @@ const Logos: React.FC<LogosProps> = ({ language }) => {
                   '/logo/Topview_Logo_New_RGB/Topview%20Japan%20logo/TopviewJapan_new_logo.png',
                   'TopView-Japan-Logo.png'
                 )}
-                className="bg-white text-black px-3 py-2 md:px-4 md:py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest transform translate-y-2 group-hover:translate-y-0 transition-[transform,background-color,color] duration-300 hover:bg-[#731DFB] hover:text-white shadow-lg whitespace-nowrap"
+                className="bg-white text-black px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide transform translate-y-2 group-hover:translate-y-0 transition-[transform,background-color,color] duration-300 hover:bg-[#731DFB] hover:text-white shadow-lg whitespace-nowrap"
               >
                 Download PNG
               </button>
             </div>
-          </div>
-        </section>
-
-        {/* Download Section */}
-        <section id="logo-download" className="pb-4 scroll-mt-8">
-          <h3 className="site-h3 mb-8">Download All Assets</h3>
-          <div className="flex flex-col items-start gap-6">
-            <button
-              onClick={handleDownloadAll}
-              disabled={isZipping}
-              className="px-12 py-4 bg-white text-black text-sm font-bold uppercase tracking-wider rounded-full hover:bg-[#731DFB] hover:text-white transition-colors disabled:opacity-50 disabled:cursor-wait"
-            >
-              {isZipping ? 'Preparing ZIP…' : t.downloadAll}
-            </button>
           </div>
         </section>
 

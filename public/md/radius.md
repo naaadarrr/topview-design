@@ -2,7 +2,7 @@
 
 Radius sets `--radius-00` through `--radius-pill` for corners in the product.
 
-`--radius-00` through `--radius-05` and `--radius-pill` are in `:root`. Menu item, pill, toast, and sheet stay 待定.
+`--radius-00` through `--radius-06` and `--radius-pill` are in `:root`. `--radius-06` is 20px for modals. Menu item, pill, toast, and sheet stay 待定.
 
 ## Scale
 
@@ -14,6 +14,7 @@ Radius sets `--radius-00` through `--radius-pill` for corners in the product.
 | `--radius-03` | 10px | Segment option |
 | `--radius-04` | 12px | Item / track |
 | `--radius-05` | 16px | Panel |
+| `--radius-06` | 20px | Modal |
 | `--radius-pill` | 9999px | Pill |
 
 ## Used by
@@ -30,6 +31,7 @@ Radius sets `--radius-00` through `--radius-pill` for corners in the product.
 | Item | `--radius-04` · 12px | Board `--panel-item-radius`, model list items. |
 | Segment track | `--radius-04` · 12px | Board `--panel-segment-radius`. |
 | Panel | `--radius-05` · 16px | Board `--panel-radius` (triggers and overlays); homepage cards `rounded-[16px]`. |
+| Modal | `--radius-06` · 20px | Plugin modal radius 20px, and MCP result cards 20px. |
 | Pill | 待定 | Switches, chips, and badges use full or 50px pills. No single token. |
 | Toast | 待定 | Locked Alert D is 16px; several product UIs use 18px with no Board token. |
 | Sheet | 待定 | Some Film Studio shells and dialogs use 24px; no Board token. |

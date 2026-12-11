@@ -20,7 +20,7 @@
   border-radius: 16px;
   padding: 48px;
   background: var(--background);
-  border: 1px solid #ffffff10;
+  border: 1px solid var(--border-subtle);
 }
 
 .motionSpecimens .motion-live {

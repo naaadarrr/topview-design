@@ -1,12 +1,12 @@
 .icon-page {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: var(--spacing-08);
 }
 
 .icon-page .button-page-intro {
-  align-items: center;
+  align-items: flex-start;
   width: 100%;
 }
 
@@ -14,7 +14,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--spacing-06);
   margin: 0;
   padding: 0;
@@ -42,7 +42,8 @@
   gap: var(--spacing-03);
   width: fit-content;
   max-width: min(100%, 36rem);
-  margin-inline: auto;
+  margin-inline: 0;
+  align-self: flex-start;
   min-height: var(--spacing-08);
   padding: 0 var(--spacing-04);
   border: 1px solid var(--border-subtle);
@@ -77,7 +78,7 @@
 .icon-groups {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: var(--spacing-08);
   width: 100%;
 }
@@ -85,7 +86,7 @@
 .icon-group {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: var(--spacing-05);
   width: 100%;
 }
@@ -93,13 +94,13 @@
 .icon-group h2 {
   margin: 0;
   width: 100%;
-  text-align: center;
+  text-align: left;
 }
 
 .icon-set {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   width: 100%;
   gap: var(--spacing-06) var(--spacing-04);
   margin: 0;
@@ -143,5 +144,5 @@
 
 .icon-miss {
   width: 100%;
-  text-align: center;
+  text-align: left;
 }

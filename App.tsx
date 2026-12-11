@@ -300,7 +300,7 @@ const App: React.FC = () => {
   const showContent = view === 'content' || isSplashExiting;
 
   return (
-    <div className="site-root h-full bg-[#101010] text-white relative overflow-hidden">
+    <div className="site-root h-full text-white relative overflow-hidden">
       {/* Splash curtain — slides up to reveal the page */}
       {showSplash && (
         <div
@@ -314,9 +314,9 @@ const App: React.FC = () => {
 
       {/* Content shell — only <main> may scroll */}
       {showContent && (
-        <div className="site-shell fixed inset-0 flex flex-col bg-[#101010] text-white overflow-hidden">
-          <div className="shrink-0 pt-4">
-            <header className="site-header mx-auto h-[80px] w-[87.5%] max-w-[1680px] rounded-2xl border border-white/10 flex items-center justify-between gap-3 px-5 md:px-6 bg-[#101010]">
+        <div className="site-shell fixed inset-0 flex flex-col text-white overflow-hidden">
+          <div className="site-shell-header shrink-0">
+            <header className="site-header h-[80px] w-full flex items-center justify-between gap-3 px-5 md:px-6">
               <div
                 className="flex items-center justify-self-start cursor-pointer gap-3 min-w-0"
                 onClick={goHome}
@@ -327,20 +327,34 @@ const App: React.FC = () => {
                     <span className="text-lg font-heading tracking-tight">Juhuo</span>
                   </>
                 ) : (
-                  <TopviewWordmark />
+                  <>
+                    <TopviewWordmark />
+                    <span className="site-header-product" aria-label="design system">
+                      {'design system'.split('').map((ch, i, chars) => (
+                        <span
+                          key={i}
+                          aria-hidden="true"
+                          style={{ fontWeight: Math.round(400 + (300 * i) / (chars.length - 1)), fontVariationSettings: `'wght' ${Math.round(400 + (300 * i) / (chars.length - 1))}` }}
+                        >
+                          {ch === ' ' ? '\u00a0' : ch}
+                        </span>
+                      ))}
+                    </span>
+                  </>
                 )}
               </div>
-              <div className="justify-self-end">
+              <div className="justify-self-end flex items-center gap-3">
+                <span className="site-header-status">Under construction</span>
                 <SiteThemeToggle language={language} />
               </div>
             </header>
           </div>
 
-          <div className="flex-1 min-h-0 w-full pb-4 pt-4 overflow-hidden">
-            <div className="mx-auto h-full min-h-0 w-[87.5%] max-w-[1680px]">
-              <div className="items-stretch lg:grid lg:grid-cols-[280px_minmax(0,1fr)] gap-4 h-full min-h-0 overflow-hidden">
+          <div className="site-shell-body flex-1 min-h-0 w-full overflow-hidden">
+            <div className="h-full min-h-0 w-full">
+              <div className="site-shell-columns items-stretch h-full min-h-0 overflow-hidden">
               <aside className="hidden lg:block h-full min-h-0 shrink-0 overflow-hidden">
-                <div className="site-frame site-sidebar h-full w-full rounded-2xl border border-white/10 overflow-hidden">
+                <div className="site-frame site-sidebar h-full w-full overflow-hidden">
                 <Sidebar
                   activeId={activeSection}
                   activeSubId={activeSubId}
@@ -353,7 +367,7 @@ const App: React.FC = () => {
 
               <main
                 ref={mainRef}
-                className="site-frame site-docs min-w-0 min-h-0 h-full rounded-2xl border border-white/10 overflow-y-auto overflow-x-hidden overscroll-contain"
+                className="site-frame site-docs min-w-0 min-h-0 h-full overflow-y-auto overflow-x-hidden overscroll-contain"
               >
                 <div className="px-12 py-6 md:py-8 h-full min-w-0">
                   <div className="w-full min-w-0 max-w-full">

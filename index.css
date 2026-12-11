@@ -3,6 +3,7 @@
    --topview-purple and --bg-dark stay in index.html. --bg-dark (#111111) is not --background. */
 :root {
   --background: #101010;
+  --black: #000000;
   --surface: #131313;
   --fill: #2F2F2F;
   --border-subtle: #FFFFFF12;
@@ -23,6 +24,7 @@
   --radius-03: 10px;
   --radius-04: 12px;
   --radius-05: 16px;
+  --radius-06: 20px;
   --radius-pill: 9999px;
 
   --dur-fast: 160ms;
@@ -54,23 +56,69 @@ html.light {
 html.light,
 html.light body,
 html.light #root {
-  background-color: #EFEFEF;
+  background-color: #FFFFFF;
   color: #111111;
 }
 
 html.light .site-root,
 html.light .site-shell {
-  background-color: #EFEFEF !important;
+  background-color: #FFFFFF !important;
   color: #111111;
 }
 
 html.light .site-header {
-  background-color: #EFEFEF !important;
+  background-color: #F5F5F5 !important;
   color: #111111;
   border-color: rgba(0, 0, 0, 0.12);
 }
 
 html.light .site-frame {
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+/* Dark panels: header, left rail, and docs use the surface token. Page stays --background. */
+html.dark .site-header,
+html.dark .site-frame {
+  background-color: var(--surface);
+}
+
+/* Shell chrome: outer inset and the gaps between header, sidebar, and docs use --spacing-03 (8px).
+   Panel radius uses --radius-05. Panel stroke uses --border-subtle. */
+.site-root,
+.site-shell {
+  background-color: var(--background);
+}
+.site-shell-header {
+  padding-left: var(--spacing-03);
+  padding-right: var(--spacing-03);
+  padding-top: var(--spacing-03);
+}
+.site-shell-body {
+  padding-left: var(--spacing-03);
+  padding-right: var(--spacing-03);
+  padding-bottom: var(--spacing-03);
+  padding-top: var(--spacing-03);
+}
+.site-shell-columns {
+  gap: var(--spacing-03);
+}
+@media (min-width: 1024px) {
+  .site-shell-columns {
+    display: grid;
+    /* 280px holds through a laptop. Wider windows grow the catalog, and stop at 360px. */
+    grid-template-columns: clamp(280px, 18vw, 360px) minmax(0, 1fr);
+  }
+}
+.site-header,
+.site-frame {
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-05);
+}
+html.light .site-header,
+html.light .site-frame {
+  background-color: #F5F5F5;
   border-color: rgba(0, 0, 0, 0.12);
 }
 
@@ -117,6 +165,11 @@ html.light .site-sidebar .text-neutral-500 {
   font-weight: 500;
   background: transparent;
 }
+.site-sidebar .nav-page:focus,
+.site-sidebar .nav-page:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
 html.light .site-sidebar .nav-page {
   color: #737373;
 }
@@ -132,16 +185,18 @@ html.light .site-sidebar .nav-page.is-active {
 .site-sidebar .nav-group {
   display: flex;
   flex-direction: column;
-  margin-top: 8px;
+  margin-top: 20px;
 }
 .site-sidebar .nav-group-label {
   margin: 0;
-  color: #FFFFFF;
-  font-weight: 500;
+  padding-top: 8px;
+  padding-bottom: 10px;
+  color: #8A8A8A;
+  font-weight: 400;
   cursor: default;
 }
 html.light .site-sidebar .nav-group-label {
-  color: #0A0A0A;
+  color: #737373;
 }
 
 /* Copy confirmation. Same move as the icon plate: 160ms, scale 0.9 to 1. */
@@ -287,13 +342,13 @@ html.light .site-docs .bg-\[\#1a1a1a\] .text-white\/20,
 html.light .site-docs [style*="background-color"] .text-white\/20 { color: rgba(255, 255, 255, 0.20); }
 
 
-/* Catalog landing: white in dark mode (designed), #EFEFEF in light mode. */
+/* Catalog landing follows the light page ground, #FFFFFF. */
 html.light .fixed.inset-0.z-\[200\].bg-white,
 html.light .h-screen.bg-white.text-black {
-  background-color: #EFEFEF !important;
+  background-color: #FFFFFF !important;
 }
 
-/* Light-mode contrast on the page canvas (#EFEFEF). Do not retune .stage / product recipes.
+/* Light-mode contrast on the page canvas (#FFFFFF). Do not retune .stage / product recipes.
    Ink follows the existing light mapping (#111 / rgba(17,17,17,α)); strokes use existing black/α borders. */
 html.light .foundationsSpecimens .space-token {
   color: rgba(17, 17, 17, 0.70);
@@ -329,12 +384,20 @@ html.light .foundationsSpecimens .space-source {
 html.light .foundationsSpecimens .space-swatch {
   outline: 1px solid rgba(17, 17, 17, 0.25);
 }
+html.light .foundationsSpecimens .space-swatch.radius-swatch {
+  outline: none;
+  background: #FFFFFF;
+  border-color: #171717;
+}
+html.light .foundationsSpecimens .radius-swatch-size {
+  color: #0A0A0A;
+}
 html.light .site-docs .badge {
   background: rgba(17, 17, 17, 0.07);
   color: rgba(17, 17, 17, 0.70);
   border-color: rgba(17, 17, 17, 0.13);
 }
-/* Glass brand badge: keep #731DFB, use it as ink so it reads on #EFEFEF. */
+/* Glass brand badge: keep #731DFB, use it as ink so it reads on #FFFFFF. */
 html.light .glassSpecimens .badge {
   background: #731DFB22;
   color: #731DFB;
@@ -419,21 +482,21 @@ html.light { --site-heading-color: #111111; }
   .site-h1 { font-size: 112px; }
 }
 
-/* Dark-mode specimen boards use the surface token #131313 (page is #101010). Fill only; stroke and contents unchanged. */
+/* Dark-mode specimen boards use #101010 so they sit darker than the #131313 panel. Fill only; stroke and contents unchanged. */
 html.dark .site-docs .stage,
 html.dark .site-docs .product-toast-stage {
-  background-color: var(--surface);
+  background-color: #101010;
 }
 
 
-/* Docs page title left, intro on the right — same row as the online layout. */
+/* Page title, then the description underneath. Both stay left. */
 .docs-page-head {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-start;
   text-align: left;
-  gap: var(--spacing-07);
+  gap: var(--spacing-05);
   width: 100%;
   margin-bottom: 5rem;
 }
@@ -444,16 +507,6 @@ html.dark .site-docs .product-toast-stage {
   line-height: 26px;
   font-weight: 400;
 }
-@media (min-width: 768px) {
-  .docs-page-head {
-    flex-direction: row;
-    align-items: flex-start;
-  }
-  .docs-page-head .docs-page-line {
-    margin-top: 2.5rem;
-    text-align: left;
-  }
-}
 
 /* Sidebar directory + page titles: Instrument Serif. Body stays Instrument Sans. */
 .site-sidebar .nav-page,
@@ -461,4 +514,39 @@ html.dark .site-docs .product-toast-stage {
 h1.site-h1,
 h1.overview-title {
   font-family: 'Instrument Serif', ui-serif, serif !important;
+}
+
+.site-header-product {
+  font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: 24px;
+  margin-left: -4px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+html.light .site-header-product {
+  color: #111111;
+}
+
+.site-header-status {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #ffffff22;
+  background: #ffffff12;
+  color: #ffffffb0;
+  font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+html.light .site-header-status {
+  border-color: rgba(17, 17, 17, 0.13);
+  background: rgba(17, 17, 17, 0.07);
+  color: rgba(17, 17, 17, 0.70);
 }

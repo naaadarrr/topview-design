@@ -112,3 +112,6 @@ export const GRAY_ROLES: GrayRoleRow[] = [
 ];
 
 export const COLOR_ROLE_PRIMARY = '#731DFB';
+
+/** Solid black. Not background, not the translucent overlay. */
+export const COLOR_BLACK = '#000000';

@@ -31,6 +31,7 @@ export const RADIUS_SCALE = [
   { token: '--radius-03', px: 10 },
   { token: '--radius-04', px: 12 },
   { token: '--radius-05', px: 16 },
+  { token: '--radius-06', px: 20 },
   { token: '--radius-pill', px: 9999 },
 ] as const;
 

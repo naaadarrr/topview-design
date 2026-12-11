@@ -5,6 +5,7 @@ import {
   TOPVIEW_SUPPORTING_COLORS,
 } from '../constants';
 import {
+  COLOR_BLACK,
   COLOR_ROLE_PRIMARY,
   GRAY_ROLES,
   type GrayRoleId,
@@ -216,7 +217,7 @@ const Colors: React.FC<ColorsProps> = ({ language }) => {
         </div>
 
         <div
-          className="group relative w-full aspect-[16/9] md:aspect-[21/9] rounded-[10px] p-4 flex flex-col justify-end overflow-hidden cursor-none"
+          className="group relative w-full aspect-[16/9] md:aspect-[21/9] rounded-[10px] p-4 flex flex-col justify-end overflow-hidden cursor-pointer"
           style={{ backgroundColor: 'var(--topview-purple)' }}
           onMouseMove={(e) => {
             const rect = e.currentTarget.getBoundingClientRect();
@@ -229,7 +230,7 @@ const Colors: React.FC<ColorsProps> = ({ language }) => {
             style={{
               left: mousePos.x,
               top: mousePos.y,
-              transform: 'translate(-50%, -50%)',
+              transform: 'translate(16px, 20px)',
             }}
           >
             {copied === primaryColor.hex ? 'Copied' : 'Copy hex'}
@@ -404,6 +405,28 @@ const Colors: React.FC<ColorsProps> = ({ language }) => {
             </ul>
           </div>
         </details>
+
+        <div className="mt-10">
+          <h3 className="site-h3 mb-6">{t.blackTitle}</h3>
+          <button
+            type="button"
+            onClick={() => copyToClipboard(COLOR_BLACK)}
+            aria-label={copied === COLOR_BLACK ? `Copied ${COLOR_BLACK}` : `Copy ${COLOR_BLACK}`}
+            className="group flex w-full max-w-[280px] flex-col items-stretch bg-transparent p-0 text-left"
+          >
+            <div
+              className="swatch-edge h-20 rounded-[20px] border border-white/10"
+              style={{ background: 'var(--black)' }}
+            />
+            <div className="mt-2 min-w-0">
+              <div className="font-sans text-[15px] leading-[20px] font-medium text-white">{t.blackTitle}</div>
+              <div className="mt-0.5 font-sans text-[13px] leading-[18px] text-white/55">{t.blackUsage}</div>
+              <div className="mt-1 font-sans text-[13px] font-medium tabular-nums text-white/80">
+                {copied === COLOR_BLACK ? 'Copied' : COLOR_BLACK}
+              </div>
+            </div>
+          </button>
+        </div>
       </section>
 
       <section id="colors-gradients" className="fade-in scroll-mt-8" style={{ animationDelay: '0.15s' }}>

@@ -52,7 +52,7 @@ html.light .site-docs .prompt-copy:hover {
   padding: 64px 48px;
   overflow: hidden;
   background: var(--background);
-  border: 1px solid #ffffff10;
+  border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   align-items: center;

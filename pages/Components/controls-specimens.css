@@ -53,7 +53,7 @@
   padding: 64px 48px;
   overflow: hidden;
   background: var(--background);
-  border: 1px solid #ffffff10;
+  border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -814,14 +814,6 @@
   display: inline;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.55);
-}
-
-/* --- Board MainToolbar right group (MainToolbar/index.tsx + components, origin/develop b0c5a29) --- */
-.controlsSpecimens .board-toolbar-right {
-  display: flex;
-  height: 32px;
-  align-items: center;
-  gap: 6px;
 }
 
 /* ToolbarIconButton: frame 32px, hover surface 28px #3a3a3a r8, diffuse scale 0.9 -> 1 */

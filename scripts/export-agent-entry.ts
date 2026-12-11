@@ -140,7 +140,7 @@ Space grows from inside an element out to page modules.
 
 ### Radius
 
-[Radius](${chapter('radius')}) sets \`--radius-00\` through \`--radius-05\` and \`--radius-pill\`.
+[Radius](${chapter('radius')}) sets \`--radius-00\` through \`--radius-06\` and \`--radius-pill\`.
 Menu item, pill, toast, and sheet stay pending.
 
 ### Typography

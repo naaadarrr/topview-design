@@ -9,19 +9,10 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-start;
   text-align: left;
-  gap: var(--spacing-07);
+  gap: var(--spacing-05);
   margin-bottom: 2rem;
-}
-@media (min-width: 768px) {
-  .workingWithAi-head {
-    flex-direction: row;
-    align-items: flex-start;
-  }
-  .workingWithAi-head .workingWithAi-line {
-    margin-top: 2.5rem;
-  }
 }
 
 .workingWithAi h1 {
