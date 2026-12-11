@@ -9,19 +9,10 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-start;
   text-align: left;
-  gap: var(--spacing-07);
-  margin-bottom: 2rem;
-}
-@media (min-width: 768px) {
-  .workingWithAi-head {
-    flex-direction: row;
-    align-items: flex-start;
-  }
-  .workingWithAi-head .workingWithAi-line {
-    margin-top: 2.5rem;
-  }
+  gap: 8px;
+  margin-bottom: 0;
 }
 
 .workingWithAi h1 {
@@ -31,11 +22,15 @@
 .workingWithAi-line {
   margin: 0;
   max-width: 36rem;
-  font-size: 20px;
-  line-height: 26px;
+  font-size: 15px;
+  line-height: 22px;
   font-weight: 400;
   text-wrap: pretty;
   text-align: left;
+  color: rgba(255, 255, 255, 0.62);
+}
+html.light .site-docs .workingWithAi-line {
+  color: rgba(17, 17, 17, 0.62);
 }
 
 .workingWithAi-section {

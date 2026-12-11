@@ -140,7 +140,6 @@ const Colors: React.FC<ColorsProps> = ({ language }) => {
 
   const t = translations[language].colors;
   const [copied, setCopied] = useState<string | null>(null);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   const copyToClipboard = (value: string) => {
     navigator.clipboard.writeText(value);
@@ -206,7 +205,7 @@ const Colors: React.FC<ColorsProps> = ({ language }) => {
       </div>
 
       <section id="colors-purple" className="scroll-mt-8">
-        <div className="flex flex-col gap-4 mb-16">
+        <div className="flex flex-col gap-4 mb-8">
           <h2 className="site-h2">
             {t.purple}
           </h2>
@@ -215,45 +214,21 @@ const Colors: React.FC<ColorsProps> = ({ language }) => {
           </p>
         </div>
 
-        <div
-          className="group relative w-full aspect-[16/9] md:aspect-[21/9] rounded-[10px] p-4 flex flex-col justify-end overflow-hidden cursor-none"
-          style={{ backgroundColor: 'var(--topview-purple)' }}
-          onMouseMove={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect();
-            setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-          }}
-          onClick={() => copyToClipboard(primaryColor.hex)}
-        >
-          <div
-            className="copy-chip absolute bg-white text-black px-6 py-3 rounded-full text-sm font-bold uppercase tracking-wider shadow-2xl opacity-0 group-hover:opacity-100 pointer-events-none z-50 whitespace-nowrap"
-            style={{
-              left: mousePos.x,
-              top: mousePos.y,
-              transform: 'translate(-50%, -50%)',
-            }}
+        <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+          <button
+            type="button"
+            onClick={() => copyToClipboard(primaryColor.hex)}
+            aria-label={copied === primaryColor.hex ? `Copied ${primaryColor.name} ${primaryColor.hex}` : `Copy ${primaryColor.name} ${primaryColor.hex}`}
+            className="group flex w-full flex-col items-stretch bg-transparent p-0 text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white/70"
           >
-            {copied === primaryColor.hex ? 'Copied' : 'Copy hex'}
-          </div>
-
-          <div className="flex flex-col items-start gap-12">
-            <div className="text-white font-sans text-[10px] leading-loose uppercase tracking-[0.15em] font-medium space-y-1">
-              <div className="flex gap-8">
-                <span className="w-20 inline-block text-white/50">NAME:</span> <span className="font-bold">{primaryColor.name}</span>
-              </div>
-              <div className="flex gap-8">
-                <span className="w-20 inline-block text-white/50">CMYK:</span> <span className="font-bold">{primaryColor.cmyk}</span>
-              </div>
-              <div className="flex gap-8">
-                <span className="w-20 inline-block text-white/50">RGB:</span> <span className="font-bold">{primaryColor.rgb}</span>
-              </div>
-              <div className="flex gap-8">
-                <span className="w-20 inline-block text-white/50">TOKEN:</span> <span className="font-bold normal-case tracking-normal">--topview-purple</span>
-              </div>
-              <div className="flex gap-8">
-                <span className="w-20 inline-block text-white/50">HEX:</span> <span className="font-bold">{primaryColor.hex}</span>
-              </div>
-            </div>
-          </div>
+            <span className="swatch-edge block h-20 rounded-[20px] border border-white/10" style={{ backgroundColor: primaryColor.hex }} />
+            <span className="mt-2 font-sans text-[15px] leading-5 font-medium text-white">{primaryColor.name}</span>
+            <span className="mt-0.5 font-sans text-[13px] leading-[18px] text-white/55">Brand Primary · --topview-purple</span>
+            <span className="mt-1 font-sans text-[13px] font-medium tabular-nums text-white/80">{copied === primaryColor.hex ? 'Copied' : primaryColor.hex}</span>
+            <span className="mt-1 font-sans text-[12px] leading-4 text-white/45">RGB {primaryColor.rgb}</span>
+            <span className="font-sans text-[12px] leading-4 text-white/45">CMYK {primaryColor.cmyk}</span>
+            <span className="font-sans text-[12px] leading-4 text-white/45">PMS {primaryColor.pms}</span>
+          </button>
         </div>
 
         <div className="mt-12">{renderScale(TOPVIEW_PURPLE_SCALE)}</div>

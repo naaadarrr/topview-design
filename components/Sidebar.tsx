@@ -50,13 +50,13 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <nav className="site-side-nav w-full h-full px-3 pt-[35px] pb-6 overflow-y-auto overflow-x-hidden overscroll-contain" aria-label="Pages">
+    <nav className="site-side-nav w-full h-full px-3 pt-4 pb-6 overflow-y-auto overflow-x-hidden overscroll-contain" aria-label="Pages">
       <div className="nav-rail flex flex-col gap-0.5">
         {navItems.map((item) => {
           if (item.group) {
             return (
               <div key={item.id} className="nav-group flex flex-col">
-                <p className="nav-group-label font-sans px-3 py-2 text-[24px] leading-[32px]">
+                <p className="nav-group-label font-sans px-2 pt-3 pb-1 text-[12px] leading-4">
                   {getLabel(item.id, item.label)}
                 </p>
                 {(item.children ?? []).map((page) => {
@@ -67,7 +67,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                       type="button"
                       onClick={() => onNavigate(page.id)}
                       data-nav-id={page.id}
-                      className={`nav-page font-sans w-full text-left px-3 py-1 text-[20px] leading-[28px] transition-colors ${
+                      className={`nav-page font-sans w-full text-left px-2 py-[5px] text-[13px] leading-[18px] transition-colors ${
                         isActive ? 'is-active' : ''
                       }`}
                     >
@@ -86,7 +86,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               type="button"
               onClick={() => onNavigate(item.id)}
               data-nav-id={item.id}
-              className={`nav-page font-sans w-full text-left px-3 py-2 text-[24px] leading-[32px] transition-colors ${
+              className={`nav-page font-sans w-full text-left px-2 py-[5px] text-[13px] leading-[18px] transition-colors ${
                 isActive ? 'is-active' : ''
               }`}
             >

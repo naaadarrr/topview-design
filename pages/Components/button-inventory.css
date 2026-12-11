@@ -15,30 +15,33 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  padding: 6px var(--spacing-04);
-  border: 0;
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-pill);
-  background: #242424;
-  color: rgba(255, 255, 255, 0.92);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.58);
   font: inherit;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: 12px;
+  line-height: 18px;
   cursor: pointer;
 }
 .prompt-copy:hover {
-  background: #2f2f2f;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.88);
 }
 .prompt-copy:focus-visible {
   outline: 2px solid #9452FF;
   outline-offset: 2px;
 }
 html.light .site-docs .prompt-copy {
-  background: #fff;
-  color: #181818;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  background: transparent;
+  color: rgba(17, 17, 17, 0.58);
+  border-color: rgba(0, 0, 0, 0.14);
+  box-shadow: none;
 }
 html.light .site-docs .prompt-copy:hover {
-  background: #f4f4f4;
+  background: rgba(0, 0, 0, 0.04);
+  color: #181818;
 }
 
 .buttonInventory {
@@ -49,7 +52,7 @@ html.light .site-docs .prompt-copy:hover {
   position: relative;
   isolation: isolate;
   border-radius: var(--radius-05);
-  padding: 64px 48px;
+  padding: 16px 20px;
   overflow: hidden;
   background: var(--background);
   border: 1px solid #ffffff10;
@@ -310,7 +313,7 @@ html.light .site-docs .prompt-copy:hover {
   grid-column: 1 / -1;
   align-items: center;
   column-gap: var(--spacing-05);
-  padding: var(--spacing-08) 48px;
+  padding: 16px 24px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .buttonInventory .size-row:last-child {

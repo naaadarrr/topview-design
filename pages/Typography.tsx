@@ -152,7 +152,7 @@ const Typography: React.FC<TypographyProps> = ({ language }) => {
   ];
 
   return (
-    <div className="max-w-full text-white space-y-48 pb-32 overflow-x-visible">
+    <div className="max-w-full text-white space-y-24 pb-32 overflow-x-visible">
       {/* 1. Header */}
       <div className="docs-page-head fade-in">
         <h1 className="site-h1">{t.title}</h1>
@@ -160,20 +160,20 @@ const Typography: React.FC<TypographyProps> = ({ language }) => {
       </div>
 
       {/* 2. Fonts Section — Current */}
-      <div id="typography-families" className="space-y-24 fade-in scroll-mt-8" style={{ animationDelay: '0.1s' }}>
+      <div id="typography-families" className="space-y-16 fade-in scroll-mt-8" style={{ animationDelay: '0.1s' }}>
         <div>
-          <h2 className="site-h2 mb-12">{t.siteTitle}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div className="p-12 rounded-[10px] bg-[#222222] border border-white/5 h-[400px] flex flex-col justify-between">
+          <h2 className="site-h2 mb-6">{t.siteTitle}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="p-6 rounded-[10px] bg-[#222222] border border-white/5 min-h-[168px] flex flex-col justify-between gap-6">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-white mb-8 block font-sans">{t.brandMarketing}</span>
-              <p className="text-6xl md:text-7xl font-darker font-bold tracking-tighter leading-[0.95]">Darker Grotesque</p>
+              <span className="text-[11px] font-bold uppercase tracking-widest text-white mb-3 block font-sans">{t.brandMarketing}</span>
+              <p className="text-3xl md:text-4xl font-darker font-bold tracking-tighter leading-[0.95]">Darker Grotesque</p>
             </div>
             <div>
-              <p className="font-sans font-bold text-white/40 text-sm mb-8 uppercase tracking-widest">{t.weights}: 300–900</p>
+              <p className="font-sans font-bold text-white/40 text-xs mb-3 uppercase tracking-widest">{t.weights}: 300–900</p>
               <button 
                 onClick={() => window.open('https://fonts.google.com/specimen/Darker+Grotesque', '_blank')}
-                className="group relative flex items-center gap-3 px-8 py-4 bg-white text-black rounded-full font-sans font-bold text-sm hover:bg-[#731DFB] hover:text-white transition-all duration-300"
+                className="group relative flex items-center gap-2 px-4 py-2 bg-white text-black rounded-full font-sans font-bold text-xs hover:bg-[#731DFB] hover:text-white transition-all duration-300"
               >
                 {t.downloadGoogleFonts}
                 <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
@@ -181,16 +181,16 @@ const Typography: React.FC<TypographyProps> = ({ language }) => {
             </div>
           </div>
 
-          <div className="p-12 rounded-[10px] bg-[#222222] border border-white/5 h-[400px] flex flex-col justify-between">
+          <div className="p-6 rounded-[10px] bg-[#222222] border border-white/5 min-h-[168px] flex flex-col justify-between gap-6">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-white mb-8 block font-sans">{t.productUI}</span>
-              <p className="text-5xl md:text-6xl font-sans font-semibold tracking-tight leading-[0.95]">Instrument Sans</p>
+              <span className="text-[11px] font-bold uppercase tracking-widest text-white mb-3 block font-sans">{t.productUI}</span>
+              <p className="text-3xl md:text-4xl font-sans font-semibold tracking-tight leading-[0.95]">Instrument Sans</p>
             </div>
             <div>
-              <p className="font-sans font-bold text-white/40 text-sm mb-8 uppercase tracking-widest">{t.weights}: 400, 500, 600, 700</p>
+              <p className="font-sans font-bold text-white/40 text-xs mb-3 uppercase tracking-widest">{t.weights}: 400, 500, 600, 700</p>
               <button 
                 onClick={() => window.open('https://fonts.google.com/specimen/Instrument+Sans', '_blank')}
-                className="group relative flex items-center gap-3 px-8 py-4 bg-white text-black rounded-full font-sans font-bold text-sm hover:bg-[#731DFB] hover:text-white transition-all duration-300"
+                className="group relative flex items-center gap-2 px-4 py-2 bg-white text-black rounded-full font-sans font-bold text-xs hover:bg-[#731DFB] hover:text-white transition-all duration-300"
               >
                 {t.downloadGoogleFonts}
                 <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
@@ -229,20 +229,21 @@ const Typography: React.FC<TypographyProps> = ({ language }) => {
 
       </div>
 
-      <section id="typography-text-styles" className="fade-in pt-12 scroll-mt-8" style={{ animationDelay: '0.15s' }}>
-        <h2 className="site-h2 mb-12">{t.textStylesTitle}</h2>
-        <div className="flex flex-col gap-10">
+      <section id="typography-text-styles" className="fade-in scroll-mt-8" style={{ animationDelay: '0.15s' }}>
+        <h2 className="site-h2 mb-6">{t.textStylesTitle}</h2>
+        <div className="flex flex-col gap-5">
           {typeRoles.map((role) => (
-            <div key={role.id} className="grid grid-cols-1 items-baseline gap-3 md:grid-cols-[240px_minmax(0,1fr)] md:gap-12">
-              <div>
-                <p className="font-sans text-sm font-medium leading-5 text-white">{role.name}</p>
-                <p className="mt-1 font-sans text-sm leading-5 text-white/60">{role.meta}</p>
-              </div>
+            <div key={role.id} className="grid grid-cols-1 items-baseline gap-1 md:grid-cols-[minmax(280px,1.35fr)_minmax(180px,1fr)] md:gap-8">
+              <p className="m-0 font-sans text-[12px] font-normal leading-4 text-white/55">
+                {role.name}
+                <span aria-hidden="true"> · </span>
+                {role.meta}
+              </p>
               <p className={role.className}>{role.sample}</p>
             </div>
           ))}
         </div>
-        <p className="mt-10 max-w-xl font-sans text-sm leading-5 text-white/60">{t.rolePending}</p>
+        <p className="mt-6 max-w-xl font-sans text-sm leading-5 text-white/60">{t.rolePending}</p>
         <p className="mt-2 max-w-xl font-sans text-sm leading-5 text-white/60">{t.roleFaceNote}</p>
       </section>
 
