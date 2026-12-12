@@ -8,6 +8,17 @@ Use only the roles, sizes, and components named here and in the chapter files.
 If a value is missing, mark it pending and stop.
 Do not invent a color, size, or control.
 
+## Application workflow
+
+When asked to optimize or audit an existing page, read first. Change the page only when explicitly asked.
+
+1. Inventory what the existing page actually uses: components, colors, spacing, typography, and radius.
+2. Map each item to a role or component already named here and in the chapter files.
+3. Flag deviations: self-invented colors, sizes, or controls that are not in the spec.
+4. Propose minimal changes.
+5. If a value is missing, mark it pending and stop.
+6. Do not modify the page until explicitly asked.
+
 ## Foundations
 
 ### Logo
