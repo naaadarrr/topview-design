@@ -1,0 +1,80 @@
+/* Skeleton. Wrap the real content: while loading it is laid out unseen and a bar is drawn for every line
+   of text and a block for every image, icon and control, so the skeleton takes exactly the space the
+   content will. Foundation tokens only. Variables fall back to the Foundation values so a product repo
+   can render the skeleton before it defines the tokens.
+
+   Set --tv-skeleton-base, --tv-skeleton-highlight, --tv-skeleton-radius and --tv-skeleton-duration on the
+   skeleton or any ancestor to retune it. Defaults: base white 4.5%, highlight white 9%, radius
+   --radius-03, duration 2.4s. */
+
+@property --tv-skeleton-sweep {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+.tv-skeleton {
+  position: relative;
+  display: block;
+  color-scheme: dark;
+}
+
+/* The content keeps its layout and paints nothing; the bars are drawn from what it measures. */
+.tv-skeleton[data-tv-skeleton-state="loading"] .tv-skeleton-content {
+  visibility: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+.tv-skeleton-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  animation: tv-skeleton-sweep var(--tv-skeleton-duration, 2.4s) linear infinite;
+}
+
+/* No border. A bar is a solid fill with one highlight band; every bar reads the same sweep position, so
+   the band travels across the whole skeleton as one. */
+.tv-skeleton-bar {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--tv-skeleton-radius, var(--radius-03, 10px));
+  background-color: var(--tv-skeleton-base, rgb(255 255 255 / 0.045));
+  background-image: linear-gradient(
+    100deg,
+    transparent,
+    var(--tv-skeleton-highlight, rgb(255 255 255 / 0.09)),
+    transparent
+  );
+  background-repeat: no-repeat;
+  background-size: calc(var(--tv-skeleton-span, 0px) * 0.5) 100%;
+  background-position-x: calc(var(--tv-skeleton-sweep) - var(--tv-skeleton-left, 0px));
+}
+
+/* Read by screen readers in the skeleton's place, never seen. */
+.tv-skeleton-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes tv-skeleton-sweep {
+  from { --tv-skeleton-sweep: calc(var(--tv-skeleton-span, 0px) * -0.5); }
+  to { --tv-skeleton-sweep: var(--tv-skeleton-span, 0px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-skeleton-layer {
+    animation: none;
+  }
+  .tv-skeleton-bar {
+    background-image: none;
+  }
+}

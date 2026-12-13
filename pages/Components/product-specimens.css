@@ -27,8 +27,8 @@
   max-width: 100%;
   padding: 12px;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-06, 20px);
-  background: var(--tv-color-surface, #131313);
+  border-radius: var(--radius-06);
+  background: var(--surface);
   box-shadow: 0 16px 46px rgba(0, 0, 0, 0.4);
 }
 .displaySpecimens .credits-row,
@@ -63,7 +63,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--tv-color-text-muted, #8a8a8a);
+  color: var(--text-muted);
   font-size: 13px;
 }
 .displaySpecimens .credits-amount {
@@ -78,11 +78,11 @@
   align-items: center;
   gap: 6px;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.06);
 }
 .displaySpecimens .account-chevron {
-  color: var(--tv-color-text-muted, #8a8a8a);
+  color: var(--text-muted);
   font-size: 16px;
 }
 
@@ -105,19 +105,40 @@
   overflow: hidden;
   isolation: isolate;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-05, 16px);
-  background: var(--tv-color-surface, #131313);
+  border-radius: var(--radius-05);
+  background: var(--surface);
   color: #fff;
   font: inherit;
   text-align: start;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  transition: background-color var(--dur-base), border-color var(--dur-base), transform var(--dur-base), box-shadow var(--dur-base);
 }
-.displaySpecimens .hero-card:hover {
-  background: #1a1a1a;
-  border-color: color-mix(in srgb, var(--topview-purple, #731dfb) 55%, transparent);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
-  transform: translateY(-2px);
+.displaySpecimens .hero-card::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(217, 237, 254, 0.12),
+    inset 0 1px 0 rgba(217, 237, 254, 0.14);
+  transition: box-shadow var(--dur-base) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .displaySpecimens .hero-card:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.72),
+      0 14px 30px rgba(0, 0, 0, 0.3);
+  }
+  .displaySpecimens .hero-card:hover::after {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.25),
+      inset 0 -1px 0 rgba(217, 237, 254, 0.24),
+      inset 0 1px 0 rgba(217, 237, 254, 0.3);
+  }
 }
 .displaySpecimens .hero-card-copy {
   position: relative;
@@ -149,7 +170,7 @@
 }
 .displaySpecimens .hero-card-subtitle {
   margin: 0;
-  color: var(--tv-color-text-muted, #8a8a8a);
+  color: var(--text-muted);
   font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
@@ -162,14 +183,12 @@
   gap: 4px;
   margin-top: auto;
   padding: 6px 0;
-  color: var(--tv-color-text-muted, #8a8a8a);
+  color: var(--text-muted);
   font-size: 12px;
   font-weight: 500;
   line-height: 1.2;
 }
-.displaySpecimens .hero-card:hover .hero-card-cta {
-  color: var(--topview-purple, #731dfb);
-}
+
 .displaySpecimens .hero-card-art {
   position: absolute;
   inset: 12px 8px 8px auto;
@@ -237,7 +256,7 @@
   outline: none;
 }
 .displaySpecimens .projects-search input::placeholder {
-  color: var(--tv-color-text-muted, #8a8a8a);
+  color: var(--text-muted);
 }
 .displaySpecimens .projects-sort,
 .displaySpecimens .projects-search-btn {
@@ -246,7 +265,7 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: var(--tv-color-text-muted, #8a8a8a);
+  color: var(--text-muted);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
@@ -265,14 +284,14 @@
   overflow: hidden;
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #101010;
+  background: var(--background);
   padding: 4px;
   text-align: start;
   color: #fff;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
   font: inherit;
   cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  transition: border-color var(--dur-base), background-color var(--dur-base), transform var(--dur-base), box-shadow var(--dur-base);
 }
 .displaySpecimens .project-card:hover {
   border-color: color-mix(in srgb, var(--topview-purple, #731dfb) 45%, transparent);
@@ -288,12 +307,12 @@
   gap: 2px;
   border-radius: 10px;
   overflow: hidden;
-  background: #101010;
+  background: var(--background);
 }
 .displaySpecimens .project-cover {
   min-width: 0;
   min-height: 0;
-  background: linear-gradient(155deg, #292929, #191919 60%, #101010);
+  background: linear-gradient(155deg, #292929, #191919 60%, var(--background));
 }
 .displaySpecimens .project-cover-0 { grid-row: 1 / 3; }
 .displaySpecimens .project-cover-1 { background: linear-gradient(155deg, #252525, #171717); }
@@ -312,7 +331,7 @@
   margin: 2px 0 0;
   font-size: 10.5px;
   line-height: 1.4;
-  color: var(--tv-color-text-muted, #8a8a8a);
+  color: var(--text-muted);
 }
 .displaySpecimens .project-card.is-skeleton { cursor: default; pointer-events: none; }
 .displaySpecimens .project-card.is-skeleton .project-cover {
@@ -352,7 +371,7 @@
   margin: 0;
   font-size: 12px;
   line-height: 1.7;
-  color: var(--tv-color-text-muted, #8a8a8a);
+  color: var(--text-muted);
 }
 .displaySpecimens .projects-retry {
   margin-top: 8px;
@@ -376,8 +395,8 @@
 .displaySpecimens .mcp-batch-head,
 .displaySpecimens .mcp-result-card {
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-05, 16px);
-  background: var(--tv-color-surface, #131313);
+  border-radius: var(--radius-05);
+  background: var(--surface);
   padding: 16px;
   min-width: 0;
 }
@@ -413,7 +432,7 @@
 .displaySpecimens .mcp-batch-meta {
   margin: 4px 0 0;
   font-size: 13px;
-  color: var(--tv-color-text-muted, #8a8a8a);
+  color: var(--text-muted);
 }
 .displaySpecimens .mcp-refresh {
   font: inherit;
@@ -442,9 +461,9 @@
   font-size: 12px;
   font-weight: 550;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: #1f1f1f;
-  color: var(--tv-color-text-secondary, #d4d4d4);
+  color: var(--text-secondary);
 }
 .displaySpecimens .mcp-card-head {
   display: flex;
@@ -459,7 +478,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--tv-color-text-muted, #8a8a8a);
+  color: var(--text-muted);
   font: inherit;
   font-size: 13px;
   cursor: pointer;
@@ -467,7 +486,7 @@
 .displaySpecimens .mcp-spec {
   margin: 8px 0 0;
   font-size: 13px;
-  color: var(--tv-color-text-muted, #8a8a8a);
+  color: var(--text-muted);
 }
 .displaySpecimens .mcp-actions {
   display: flex;
@@ -547,7 +566,7 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: var(--tv-color-text-muted, #8a8a8a);
+  color: var(--text-muted);
   cursor: pointer;
 }
 .displaySpecimens .plugin-banner-dismiss:hover {
@@ -565,7 +584,7 @@
   padding: 5px 8px 5px 12px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 10px;
-  background: #101010;
+  background: var(--background);
 }
 .displaySpecimens .canvas-toolbar-title {
   flex: 0 0 auto;
@@ -649,8 +668,8 @@
   margin-inline: auto;
   padding: 3px;
   border: 1px solid var(--border-subtle);
-  border-radius: 999px;
-  background: var(--tv-color-surface, #131313);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
 }
 .controlsSpecimens .motion-agents button {
   display: inline-flex;
@@ -659,9 +678,9 @@
   height: 28px;
   padding: 0 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--tv-color-text-muted, #8a8a8a);
+  color: var(--text-muted);
   font: inherit;
   font-size: 12px;
   font-weight: 500;
@@ -679,7 +698,7 @@
   column-gap: 12px;
   min-height: 104px;
   padding: 12px;
-  border-radius: var(--radius-06, 20px);
+  border-radius: var(--radius-06);
   background: #1b1b1b;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.2), 0 0 24px rgba(255, 255, 255, 0.03), inset 0 -1px 0 0 rgba(0, 0, 0, 0.85);
 }
@@ -736,7 +755,7 @@
   align-items: center;
   height: 32px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: #2b2b2b;
   color: #ddd;
   font: inherit;
@@ -851,7 +870,7 @@
   width: 40px;
   height: 40px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(0, 0, 0, 0.5);
   color: #fff;
   cursor: pointer;
@@ -882,7 +901,7 @@
   padding: 0 20px;
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
-  background: #101010;
+  background: var(--background);
   overflow-x: auto;
 }
 .glassSpecimens .drama-progress-step {
@@ -905,13 +924,13 @@
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   white-space: nowrap;
 }
 .glassSpecimens .drama-progress-dot {
   width: 8px;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   flex: none;
   background: transparent;
   border: 1.5px solid rgba(255, 255, 255, 0.25);
@@ -928,115 +947,17 @@
   font-size: 12px;
   font-weight: 500;
   line-height: 1;
-  color: var(--tv-color-text-muted, #8a8a8a);
+  color: var(--text-muted);
 }
 .glassSpecimens .drama-progress-step.is-done .drama-progress-label,
 .glassSpecimens .drama-progress-step.is-current .drama-progress-label {
   color: #fff;
 }
 
-/* --- Drama confirm dialogs --- */
-.overlaySpecimens .drama-confirm-stage {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  width: 100%;
-}
-.overlaySpecimens .drama-confirm {
-  width: 100%;
-  border-radius: 14px;
-  background: rgba(38, 38, 38, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
-  overflow: hidden;
-}
-.overlaySpecimens .drama-confirm-body {
-  padding: 24px 24px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.overlaySpecimens .drama-confirm-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 15px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.92);
-  line-height: 1.4;
-}
-.overlaySpecimens .drama-confirm-title svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  color: #f0a030;
-}
-.overlaySpecimens .drama-confirm.is-cost .drama-confirm-title svg {
-  color: #6c8cff;
-}
-.overlaySpecimens .drama-confirm-msg {
-  margin: 0;
-  padding-left: 30px;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.52);
-  line-height: 1.6;
-}
-.overlaySpecimens .drama-confirm-cost-box {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px 14px;
-  background: rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 10px;
-  font-size: 13px;
-}
-.overlaySpecimens .drama-confirm-cost-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.overlaySpecimens .drama-confirm-cost-row span:first-child {
-  color: rgba(255, 255, 255, 0.5);
-}
-.overlaySpecimens .drama-confirm-cost-row span:last-child {
-  color: rgba(255, 255, 255, 0.85);
-}
-.overlaySpecimens .drama-confirm-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  padding: 12px 20px 16px;
-}
-.overlaySpecimens .drama-confirm-actions button {
-  height: 32px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 8px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.overlaySpecimens .drama-confirm-cancel {
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.65);
-}
-.overlaySpecimens .drama-confirm-ok {
-  background: rgba(234, 88, 64, 0.18);
-  color: #f07050;
-}
-.overlaySpecimens .drama-confirm.is-cost .drama-confirm-ok {
-  background: rgba(108, 140, 255, 0.2);
-  color: #9db4ff;
-}
-
 @media (max-width: 900px) {
   .displaySpecimens .hero-cards,
   .displaySpecimens .projects-grid,
   .displaySpecimens .mcp-result-grid,
-  .overlaySpecimens .drama-confirm-stage,
   .controlsSpecimens .motion-template-grid {
     grid-template-columns: 1fr;
   }
@@ -1094,38 +1015,12 @@
   right: 0;
   top: 47px;
 }
-
-.overlaySpecimens .drama-confirm-triggers {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--spacing-04);
-}
 .overlaySpecimens .dialog-confirm-msg {
   margin: 0;
   font-size: 14px;
   line-height: 20px;
-  color: #8A8A8A;
+  color: var(--text-muted);
 }
-.overlaySpecimens .dialog-confirm-cost {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-03);
-  font-size: 14px;
-  line-height: 20px;
-}
-.overlaySpecimens .dialog-confirm-cost-row {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--spacing-04);
-}
-.overlaySpecimens .dialog-confirm-cost-row span:first-child {
-  color: #8A8A8A;
-}
-.overlaySpecimens .dialog-confirm-cost-row span:last-child {
-  color: #ffffff;
-}
-
 
 /* Language list opens beside the credits menu, as in the plugin account menu. */
 .displaySpecimens .stage.credits-stage {
@@ -1136,19 +1031,25 @@
 .displaySpecimens .account-menu-specimen .credits-card {
   position: absolute;
 }
+/* Language submenu: flush to the Language row, top-aligned with that row (sideOffset 0). */
+.displaySpecimens .language-row-wrap {
+  position: relative;
+  width: 100%;
+}
 .displaySpecimens .language-options {
   position: absolute;
-  inset-block-start: 0;
-  inset-inline-end: calc(100% + 8px);
-  width: 180px;
+  top: 0;
+  right: 100%;
+  left: auto;
+  width: 12rem;
   max-height: min(460px, 70dvh);
-  overflow: auto;
-  padding: 6px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-04, 12px);
-  background: var(--surface);
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-05);
+  background: transparent;
   color: #fff;
-  z-index: 2;
+  z-index: 20;
 }
 .displaySpecimens .language-options button {
   display: flex;
@@ -1199,7 +1100,7 @@
 }
 .displaySpecimens .mcp-prompt {
   margin-top: 8px;
-  color: var(--tv-color-text-muted, #8a8a8a);
+  color: var(--text-muted);
   font-size: 13px;
 }
 .displaySpecimens .mcp-prompt summary {
@@ -1209,7 +1110,6 @@
   font-size: 17px;
   line-height: 1;
 }
-
 
 /* Credits and language menus follow the spec dropdown menu. */
 .displaySpecimens .credits-card,
@@ -1241,7 +1141,87 @@
   color: #fff;
 }
 
-.overlaySpecimens .drama-confirm-spec {
-  width: 100%;
-  max-width: none;
+/* Language list is a Select: checked variant. Panel matches the Select menu. */
+.displaySpecimens .language-options {
+  overflow: hidden;
+  width: 12rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-05);
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    var(--background) 0%,
+    var(--background) 65%,
+    color-mix(in srgb, var(--background) 68%, transparent) 100%
+  );
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+  box-shadow:
+    inset 0px -1px 0px 0px rgba(255, 255, 255, 0.16),
+    0 16px 40px rgba(0, 0, 0, 0.55);
+}
+.displaySpecimens .language-options::before {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: -80%;
+  bottom: -30%;
+  z-index: 1;
+  height: 90%;
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 100%,
+    rgba(255, 255, 255, 0.45),
+    transparent 70%
+  );
+  filter: blur(48px);
+  content: "";
+}
+.displaySpecimens .language-options-edge {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000, #000) content-box,
+    linear-gradient(#000, #000) border-box;
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000, #000) content-box,
+    linear-gradient(#000, #000) border-box;
+  mask-composite: exclude;
+  mask-clip: content-box, border-box;
+}
+.displaySpecimens .language-options-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: var(--spacing-03);
+}
+.displaySpecimens .language-options button {
+  align-items: center;
+  gap: var(--spacing-03);
+  padding: var(--spacing-03);
+  border-radius: var(--radius-02);
+}
+.displaySpecimens .language-options button:hover,
+.displaySpecimens .language-options button[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.displaySpecimens .language-check {
+  width: 16px;
+  height: 16px;
+  flex: none;
 }

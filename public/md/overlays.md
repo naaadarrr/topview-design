@@ -36,11 +36,17 @@ A dropdown menu holds actions. Clicking one runs it, so use a menu to tuck toolb
 
 ### Example
 
-The menu specimen is https://topview-design.vercel.app/#components-overlays/overlays-menu.
+The menu specimens are https://topview-design.vercel.app/#components-overlays/overlays-menu. The page has three stacked modules, 8px apart, each collapsed by default with its trigger centered.
+
+1. **Select.** A control that holds a value. The choice stays on the trigger.
+2. **Project menu (submenus).** A text trigger, "Actions", opens the first level: Duplicate, Export, Move to, a separator, and Delete in the danger tone. Export opens 1080p MP4 and 4K MP4 as radio rows with a check, and More formats, which opens GIF and Audio only. Move to opens Campaigns, Brand kit, and Archive. A submenu opens to the right of its row, top-aligned with it, 12px clear of the parent panel. It opens on hover and also on click, and it closes when the pointer enters a row of the parent level. There is no separate Submenu page: submenus live in the dropdown menu, as in Radix, shadcn/ui, Base UI, and Chakra.
+3. **Dots menu.** An icon button with three horizontal dots (32px frame, aria-label "More actions") opens quick actions for a card or a project row: Rename, Duplicate, Copy link, a separator, and Delete in the danger tone. The menu is right-aligned to the button.
+
+Every panel uses the Board glass panel from the registry (registry/dropdown-menu): 192px wide, radius 16px, 8px body padding, 8px item radius, 16px icons, and Esc or an outside click closes it.
 
 ### Do not
 
-A control that holds a value is a select, not a menu. The choice stays on the trigger.
+A control that holds a value is a select, not a menu. The choice stays on the trigger. Do not open submenus on pointer enter alone with no click path, and do not stack placeholder labels such as "Item" or "Option" in a menu.
 
 ## Popover
 
@@ -64,17 +70,19 @@ The tooltip specimen is https://topview-design.vercel.app/#components-overlays/o
 
 ## Dialog
 
+Generic variants only.
+
 ### Allowed
 
-SharedAssetRenameDialog titles use Instrument Sans at 20px, weight 400, `#ffffff`. The overlay is `bg-black/60`. The panel uses the BoardDialogContent defaults `p-6`, `gap-4`, and `shadow-lg`, with `max-w-md`, rounded-panel 16px, border `#232323`, and background `#141414`. The name field uses `PANEL_INPUT_SURFACE_CLASS` at 16px, with a white/4 border, a white/8 fill, and `h-10`. Save uses `PANEL_PRIMARY_BUTTON_CLASS` at `#731DFB`. The dialog has no X. It closes on Cancel, overlay click, and Escape.
+Dialog titles use Instrument Sans at 16px / 22px / weight 600, `#ffffff`. The scrim is `bg-black/60`. The panel uses padding 24px on all sides, radius 16px, and 24px between content and footer actions. Footer buttons are 32px tall. Confirmation variants have no top-right close control. The form variant closes on Cancel, overlay click, and Escape.
 
-Other dialogs differ, and those values stay 待定. `dialog.tsx` uses max-w-lg and 8px. QuickStartDialogShell uses `bg-black/80` with a 24px radius. Other overlays use black/50 to black/80.
+Specimens: footer actions, destructive confirmation, and form.
 
 ### Example
 
 The dialog specimen is https://topview-design.vercel.app/#components-overlays/overlays-dialog.
 
-## Bot memory tour
+## Tour
 
 ### Allowed
 

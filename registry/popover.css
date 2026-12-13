@@ -1,0 +1,118 @@
+/* Popover. Trigger plus the Board glass panel: BoardPopoverContent with PANEL_OVERLAY_SURFACE_CLASS,
+   PANEL_OVERLAY_EDGE_CLASS and PANEL_OVERLAY_MOTION_CLASS (aigc-web-turbo). Foundation tokens only.
+   Variables fall back to the Foundation values so a product repo can render it before it defines the tokens. */
+
+.tv-popover {
+  position: relative;
+  display: inline-flex;
+}
+
+.tv-popover-panel {
+  position: absolute;
+  top: calc(100% + var(--tv-popover-offset, var(--spacing-03, 8px)));
+  right: 0;
+  z-index: 50;
+  box-sizing: border-box;
+  width: var(--tv-popover-width, 18rem);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-05, 16px);
+  padding: 0;
+  color: var(--text, #FFFFFF);
+  outline: none;
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    var(--background, #101010) 0%,
+    var(--background, #101010) 65%,
+    color-mix(in srgb, var(--background, #101010) 68%, transparent) 100%
+  );
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+  box-shadow:
+    inset 0px -1px 0px 0px rgba(255, 255, 255, 0.16),
+    0 16px 40px rgba(0, 0, 0, 0.55);
+  transform-origin: top right;
+  animation: tv-popover-in var(--dur-slow, 250ms) var(--ease-enter, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.tv-popover-panel[data-align="start"] {
+  right: auto;
+  left: 0;
+  transform-origin: top left;
+}
+.tv-popover-panel[data-align="center"] {
+  right: auto;
+  left: 50%;
+  translate: -50% 0;
+  transform-origin: top center;
+}
+
+/* Bottom glow. */
+.tv-popover-panel::before {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: -80%;
+  bottom: -30%;
+  z-index: 1;
+  height: 90%;
+  background: radial-gradient(ellipse 70% 55% at 50% 100%, rgba(255, 255, 255, 0.45), transparent 70%);
+  filter: blur(48px);
+  content: '';
+}
+
+/* 1px masked edge, white 6% / 4% / 20% top to bottom. */
+.tv-popover-edge {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.2) 100%);
+  -webkit-mask:
+    linear-gradient(#000, #000) content-box,
+    linear-gradient(#000, #000) border-box;
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000, #000) content-box,
+    linear-gradient(#000, #000) border-box;
+  mask-composite: exclude;
+  mask-clip: content-box, border-box;
+}
+
+.tv-popover-body {
+  position: relative;
+  z-index: 2;
+  max-height: 480px;
+  overflow-y: auto;
+  padding: var(--spacing-03, 8px);
+}
+
+@keyframes tv-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+}
+
+@media (max-width: 720px) {
+  .tv-popover {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  .tv-popover-panel,
+  .tv-popover-panel[data-align] {
+    left: 50%;
+    right: auto;
+    translate: none;
+    width: min(var(--tv-popover-width, 18rem), 100%);
+    margin-left: calc(min(var(--tv-popover-width, 18rem), 100%) / -2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-popover-panel {
+    animation: none;
+  }
+}

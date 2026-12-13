@@ -48,8 +48,8 @@
   line-height: 16px;
   font-weight: 600;
   padding: 1px 7px;
-  border-radius: 999px;
-  background: #ffffff12;
+  border-radius: var(--radius-pill);
+  background: var(--border-subtle);
   color: #ffffffb0;
   border: 1px solid #ffffff22;
   margin-left: var(--spacing-03);

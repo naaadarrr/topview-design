@@ -130,7 +130,7 @@ export const AGENT_SECTIONS: readonly AgentSection[] = [
     id: 'toast',
     title: 'Toast',
     summary:
-      'Toast places feedback at the top of the page and keeps the two skeleton fills separate.',
+      'Toast places feedback at the top of the page. Skeleton is drawn from the content\'s own layout with a white 4.5% fill and a slow shimmer.',
     hash: '#components-feedback',
     pageId: 'components-feedback',
     file: 'toast.md',

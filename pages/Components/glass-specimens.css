@@ -37,7 +37,7 @@
   line-height: 16px;
   font-weight: 600;
   padding: 1px 7px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: #731DFB33;
   color: #d7c2ff;
   border: 1px solid #731DFB55;
@@ -46,7 +46,7 @@
 }
 
 .glassSpecimens .badge.wip {
-  background: #ffffff12;
+  background: var(--border-subtle);
   color: #ffffffb0;
   border-color: #ffffff22;
 }
@@ -139,7 +139,7 @@
     inset 0 -2.5px 0 -1.5px rgba(255, 255, 255, 0.4),
     inset 0 -1px 4px 0 rgba(0, 0, 0, 0.24),
     0 4px 12px -3px rgba(0, 0, 0, 0.5);
-  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: transform var(--dur-fast) var(--ease-fast), box-shadow var(--dur-fast) var(--ease-fast);
 }
 .glassSpecimens .arrow-final::before {
   content: "";
@@ -152,7 +152,7 @@
     radial-gradient(ellipse 90% 80% at 50% 100%, rgba(255, 255, 255, 0.2), transparent 62%),
     radial-gradient(120% 18% at 50% 100%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 40%, transparent 100%);
   opacity: 0;
-  transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: opacity var(--dur-fast) var(--ease-fast);
 }
 .glassSpecimens .arrow-final > * {
   position: relative;
@@ -236,7 +236,7 @@
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0) scale(1);
-  transition: opacity 150ms ease-out 80ms, transform 150ms ease-out 80ms, visibility 0s linear 80ms;
+  transition: opacity var(--dur-fast) var(--ease-fast) 80ms, transform var(--dur-fast) var(--ease-fast) 80ms, visibility 0s linear 80ms;
 }
 
 .glassSpecimens .stack {
@@ -398,7 +398,7 @@
   cursor: pointer;
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  transition: background-color 150ms var(--ease-fast);
+  transition: background-color var(--dur-fast) var(--ease-fast);
 }
 .glassSpecimens .toast-trigger::before {
   content: "";
@@ -418,7 +418,7 @@
 }
 .glassSpecimens .toast-trigger:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 var(--spacing-01) #8A8A8A;
+  box-shadow: 0 0 0 var(--spacing-01) var(--text-muted);
 }
 @media (prefers-reduced-motion: reduce) {
   .glassSpecimens .toast-pile,
@@ -448,7 +448,7 @@
   position: relative;
   display: inline-flex;
   height: 26px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   isolation: isolate;
   overflow: hidden;
   background: rgba(31, 31, 38, 0.55) linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 50%);
@@ -467,7 +467,7 @@
   left: 2px;
   width: 52px;
   height: 22px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   z-index: 1;
   transition: transform 320ms cubic-bezier(0.34, 1.35, 0.64, 1);
   pointer-events: none;
@@ -733,9 +733,9 @@
     inset 0 -1px 4px 0 rgba(0, 0, 0, 0.24),
     0 4px 12px -3px rgba(0, 0, 0, 0.5);
   transition:
-    opacity 150ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
-    box-shadow 150ms cubic-bezier(0.23, 1, 0.32, 1);
+    opacity var(--dur-fast) var(--ease-fast),
+    transform var(--dur-fast) var(--ease-fast),
+    box-shadow var(--dur-fast) var(--ease-fast);
 }
 .glassSpecimens .module-icon.pos-tr {
   right: 10px;
@@ -756,7 +756,7 @@
     radial-gradient(ellipse 90% 80% at 50% 100%, rgba(255, 255, 255, 0.2), transparent 62%),
     radial-gradient(120% 18% at 50% 100%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 40%, transparent 100%);
   opacity: 0;
-  transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: opacity var(--dur-fast) var(--ease-fast);
 }
 .glassSpecimens .module-icon svg {
   position: relative;
@@ -960,6 +960,63 @@
   color: rgba(0, 0, 0, 0.9);
 }
 
+/* Toast content variants shown in place on the Toast stage.
+   Same docked card and pile item; only the fixed dock placement is undone. */
+.glassSpecimens .toast-variants {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-07);
+  width: min(320px, 100%);
+}
+.glassSpecimens .toast-variant {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-03);
+  width: 100%;
+}
+.glassSpecimens .toast-variant .state-label {
+  margin-bottom: 0;
+}
+.glassSpecimens .toast-variant .toast-trigger-row {
+  margin-top: var(--spacing-02);
+}
+.glassSpecimens .toast-dock.is-specimen {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  z-index: auto;
+  width: 100%;
+}
+.glassSpecimens .toast-dock.is-specimen.is-fit {
+  width: max-content;
+  max-width: 100%;
+}
+
+
+/* A short prompt keeps its own width when a wider toast is already in the pile.
+   The pile item carries the frost, radius, and shadow, so the item is sized, not only the card.
+   translate centers it without replacing the transform used for pile motion. */
+.glassSpecimens .toast-dock .toast-pile-item.is-short {
+  left: 50%;
+  right: auto;
+  width: max-content;
+  translate: -50% 0;
+}
+/* An all-short pile already shrinks the dock to the text, so do not shift it again. */
+.glassSpecimens .toast-dock.is-fit .toast-pile-item.is-short {
+  left: 0;
+  right: 0;
+  width: auto;
+  translate: none;
+}
+.glassSpecimens .toast-dock .toast-pile-item.is-short .glass-toast {
+  width: max-content;
+  align-items: center;
+}
+
 /* Short prompt: same docked success toast, no icon, width follows the text. */
 .glassSpecimens .toast-dock.is-fit {
   width: max-content;
@@ -985,4 +1042,82 @@
 }
 .glassSpecimens .toast-dock.is-fit .glass-toast .pt-twoline {
   width: auto;
+}
+
+/* Three Toast content tiers, each in its own stage. */
+.glassSpecimens .toast-demo.toast-tier {
+  min-height: 0;
+  gap: 0;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+.glassSpecimens .toast-tier .toast-variant {
+  width: min(320px, 100%);
+}
+.glassSpecimens .toast-tier .toast-trigger-row {
+  flex-wrap: nowrap;
+  width: max-content;
+}
+.glassSpecimens .toast-tier .toast-trigger {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Tooltip icon triggers, shown on hover. Top stays the existing placement. */
+.glassSpecimens .stage.is-tooltip {
+  overflow: visible;
+}
+.glassSpecimens .tt-places {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 120px;
+  padding: 48px 72px;
+}
+.glassSpecimens .tt-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+.glassSpecimens button.tt-icon {
+  padding: 0;
+}
+.glassSpecimens .tt-icon svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.glassSpecimens .tt-wrap[data-side="bottom"] .tt {
+  top: calc(100% + 8px);
+  bottom: auto;
+  transform: translateX(-50%) translateY(-4px) scale(0.96);
+}
+.glassSpecimens .tt-wrap[data-side="bottom"]:hover .tt,
+.glassSpecimens .tt-wrap[data-side="bottom"]:focus-within .tt {
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+.glassSpecimens .tt-wrap[data-side="left"] .tt,
+.glassSpecimens .tt-wrap[data-side="right"] .tt {
+  top: 50%;
+  bottom: auto;
+}
+.glassSpecimens .tt-wrap[data-side="left"] .tt {
+  left: auto;
+  right: calc(100% + 8px);
+  transform: translateY(-50%) translateX(4px) scale(0.96);
+}
+.glassSpecimens .tt-wrap[data-side="left"]:hover .tt,
+.glassSpecimens .tt-wrap[data-side="left"]:focus-within .tt {
+  transform: translateY(-50%) translateX(0) scale(1);
+}
+.glassSpecimens .tt-wrap[data-side="right"] .tt {
+  left: calc(100% + 8px);
+  transform: translateY(-50%) translateX(-4px) scale(0.96);
+}
+.glassSpecimens .tt-wrap[data-side="right"]:hover .tt,
+.glassSpecimens .tt-wrap[data-side="right"]:focus-within .tt {
+  transform: translateY(-50%) translateX(0) scale(1);
 }

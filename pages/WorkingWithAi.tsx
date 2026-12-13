@@ -45,12 +45,20 @@ const WorkingWithAi: React.FC<{ language: Language }> = ({ language }) => {
     }
   };
 
-  const copyButton = (target: Exclude<CopiedTarget, null>, text: string, idle: string) => (
-    <button type="button" className="prompt-copy" onClick={() => copyText(target, text)}>
-      {copied === target ? <Check size={14} strokeWidth={2} /> : <Copy size={14} strokeWidth={2} />}
-      {copied === target ? copyLabel.copiedCommand : idle}
-    </button>
-  );
+  const iconCopy = (target: 'skill' | 'mcp', text: string, name: string) => {
+    const label = copied === target ? copyLabel.copiedCommand : name;
+    return (
+      <button
+        type="button"
+        className="workingWithAi-icon-copy"
+        aria-label={label}
+        title={label}
+        onClick={() => copyText(target, text)}
+      >
+        {copied === target ? <Check size={14} strokeWidth={2} /> : <Copy size={14} strokeWidth={2} />}
+      </button>
+    );
+  };
 
   return (
     <div className="workingWithAi">
@@ -59,35 +67,40 @@ const WorkingWithAi: React.FC<{ language: Language }> = ({ language }) => {
         <p className="workingWithAi-line text-white">{t.line}</p>
       </header>
 
-      <section className="workingWithAi-section">
-        <div className="workingWithAi-row">
-          <h2 className="site-h3">{t.promptTitle}</h2>
-          {copyButton('prompt', prompt, copyLabel.copyCommand)}
+      <section className="workingWithAi-section workingWithAi-primary">
+        <p className="workingWithAi-label workingWithAi-label-primary">{t.promptTitle}</p>
+        <div className="workingWithAi-code">
+          <pre className="workingWithAi-prompt"><code>{prompt}</code></pre>
+          <button type="button" className="prompt-copy workingWithAi-prompt-copy" onClick={() => copyText('prompt', prompt)}>
+            {copied === 'prompt' ? <Check size={14} strokeWidth={2} /> : <Copy size={14} strokeWidth={2} />}
+            {copied === 'prompt' ? copyLabel.copiedCommand : copyLabel.copyCommand}
+          </button>
         </div>
-        <pre className="workingWithAi-prompt"><code>{prompt}</code></pre>
-        <div className="workingWithAi-row">
+        <div className="workingWithAi-row workingWithAi-files">
           <a className="workingWithAi-file" href={LLMS_PATH} target="_blank" rel="noreferrer">{t.openLlms}</a>
           <a className="workingWithAi-file" href={RULES_PATH} target="_blank" rel="noreferrer">{t.openTopview}</a>
         </div>
       </section>
 
-      <section className="workingWithAi-section">
-        <div className="workingWithAi-row">
-          <h2 className="site-h3">{t.skillTitle}</h2>
-          {copyButton('skill', SKILL_COMMAND, t.copySkill)}
-        </div>
-        <p className="workingWithAi-body">{t.skillBody}</p>
-        <pre className="workingWithAi-prompt"><code>{SKILL_COMMAND}</code></pre>
-      </section>
+      <div className="workingWithAi-later">
+        <section className="workingWithAi-section">
+          <p className="workingWithAi-label">{t.skillTitle}</p>
+          <p className="workingWithAi-body">{t.skillBody}</p>
+          <div className="workingWithAi-command">
+            <code>{SKILL_COMMAND}</code>
+            {iconCopy('skill', SKILL_COMMAND, t.copySkill)}
+          </div>
+        </section>
 
-      <section className="workingWithAi-section">
-        <div className="workingWithAi-row">
-          <h2 className="site-h3">{t.mcpTitle}</h2>
-          {copyButton('mcp', MCP_CLIENT_CONFIG, t.copyMcp)}
-        </div>
-        <p className="workingWithAi-body">{t.mcpBody}</p>
-        <pre className="workingWithAi-prompt"><code>{MCP_CLIENT_CONFIG}</code></pre>
-      </section>
+        <section className="workingWithAi-section">
+          <p className="workingWithAi-label">{t.mcpTitle}</p>
+          <p className="workingWithAi-body">{t.mcpBody}</p>
+          <div className="workingWithAi-code">
+            <pre className="workingWithAi-prompt workingWithAi-prompt-light"><code>{MCP_CLIENT_CONFIG}</code></pre>
+            {iconCopy('mcp', MCP_CLIENT_CONFIG, t.copyMcp)}
+          </div>
+        </section>
+      </div>
     </div>
   );
 };

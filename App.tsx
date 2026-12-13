@@ -46,9 +46,16 @@ const HASH_ALIASES: Record<string, { section: string; subId: string | null }> = 
   'foundations/foundations-spacing': { section: 'spacing', subId: null },
   'foundations/foundations-radius': { section: 'radius', subId: null },
   // Hover moved into Overlays > Hover card (mem640).
-  'components/components-hover': { section: 'components-overlays', subId: 'overlays-hover-card' },
+  'components/components-hover': { section: 'components-display', subId: 'display-card' },
+  'components-overlays/overlays-hover-card': { section: 'components-display', subId: 'display-card' },
+  'components/overlays-hover-card': { section: 'components-display', subId: 'display-card' },
+  'overlays-hover-card': { section: 'components-display', subId: 'display-card' },
   'components/components-menu': { section: 'components-overlays', subId: 'overlays-menu' },
   'components/overlays-menu': { section: 'components-overlays', subId: 'overlays-menu' },
+  // Submenu merged into Dropdown menu.
+  'components-overlays/overlays-submenu': { section: 'components-overlays', subId: 'overlays-menu' },
+  'components/overlays-submenu': { section: 'components-overlays', subId: 'overlays-menu' },
+  'overlays-submenu': { section: 'components-overlays', subId: 'overlays-menu' },
   'components/components-glass': { section: 'glass', subId: null },
   'components/glass-banner-arrow': { section: 'glass', subId: 'glass-banner-arrow' },
   'components/components-glass/glass-banner-arrow': { section: 'glass', subId: 'glass-banner-arrow' },
@@ -56,6 +63,17 @@ const HASH_ALIASES: Record<string, { section: string; subId: string | null }> = 
   'components/components-glass/glass-tooltip': { section: 'glass', subId: null },
   'components/glass-purple-white': { section: 'glass', subId: null },
   'components/components-glass/glass-purple-white': { section: 'glass', subId: null },
+  // Breadcrumb / Upload / Empty folded into Display, Forms, Feedback.
+  'components-breadcrumb': { section: 'components-display', subId: 'display-breadcrumb' },
+  'components/components-breadcrumb': { section: 'components-display', subId: 'display-breadcrumb' },
+  'components-upload': { section: 'components-controls', subId: 'controls-upload' },
+  'components/components-upload': { section: 'components-controls', subId: 'controls-upload' },
+  'components-empty': { section: 'components-feedback', subId: 'feedback-empty' },
+  // Short prompt merged into Toast as a content variant.
+  'components-feedback/feedback-short': { section: 'components-feedback', subId: 'glass-alert' },
+  // Select with search is a variant on the Select page.
+  'components-controls/controls-search-select': { section: 'components-controls', subId: 'controls-select' },
+  'components/components-empty': { section: 'components-feedback', subId: 'feedback-empty' },
 };
 
 type HashTarget = { section: string; subId: string | null; canonical?: string };
@@ -122,6 +140,13 @@ const resolveHiddenTarget = (section: string, subId: string | null): HashTarget 
   return { section, subId: first, canonical: first ? `${section}/${first}` : section };
 };
 
+const CHAPTER_FIRST_COMPONENT: Record<string, string> = {
+  'components-controls': 'controls-field',
+  'components-overlays': 'overlays-popover',
+  'components-display': 'display-badge',
+  'components-feedback': 'glass-alert',
+};
+
 const readLocationHash = (): HashTarget | 'catalog' | null => {
   const raw = window.location.hash.replace(/^#/, '');
   if (!raw) return null;
@@ -135,6 +160,12 @@ const readLocationHash = (): HashTarget | 'catalog' | null => {
   const hidden = section ? resolveHiddenTarget(section, subId) : null;
   if (hidden) return hidden;
   if (!section || !KNOWN_SECTIONS.has(section)) return null;
+  // A chapter hash with no component opens that chapter's first directory page,
+  // so the left highlight matches the component shown on the right.
+  if (!subId) {
+    const first = CHAPTER_FIRST_COMPONENT[section];
+    if (first) return { section, subId: first, canonical: `${section}/${first}` };
+  }
   return { section, subId };
 };
 
@@ -214,6 +245,11 @@ const App: React.FC = () => {
   useEffect(() => {
     if (view !== 'content' || !activeSubId || !mainRef.current) return;
     if (activeSubId.includes('/')) return;
+    // Each component is its own page now, so keep the title and the arrows in view.
+    if (activeSection.startsWith('components-')) {
+      mainRef.current.scrollTop = 0;
+      return;
+    }
     const target = mainRef.current.querySelector<HTMLElement>(`#${CSS.escape(activeSubId)}`);
     if (!target) return;
     const frame = requestAnimationFrame(() => {
@@ -281,9 +317,6 @@ const App: React.FC = () => {
       case 'components-overlays':
       case 'components-display':
       case 'components-feedback':
-      case 'components-breadcrumb':
-      case 'components-upload':
-      case 'components-empty':
         return (
           <ComponentsPage
             language={language}

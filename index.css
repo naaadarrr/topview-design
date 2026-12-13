@@ -8,6 +8,11 @@
   --fill: #2F2F2F;
   --border-subtle: #FFFFFF12;
   --border-strong: #232323;
+  --surface-raised: #242424;
+  --overlay: #00000099;
+  --text: #FFFFFF;
+  --text-secondary: #D4D4D4;
+  --text-muted: #8A8A8A;
 
   --spacing-01: 2px;
   --spacing-02: 4px;
@@ -194,6 +199,18 @@ html.light .site-sidebar .nav-page.is-active {
   color: #8A8A8A;
   font-weight: 400;
   cursor: default;
+}
+.site-sidebar .nav-category-label {
+  margin: 14px 0 2px;
+  padding-top: 4px;
+  padding-bottom: 2px;
+  color: #6E6E6E;
+  font-weight: 400;
+  cursor: default;
+  pointer-events: none;
+}
+html.light .site-sidebar .nav-category-label {
+  color: #8A8A8A;
 }
 html.light .site-sidebar .nav-group-label {
   color: #737373;
@@ -511,6 +528,7 @@ html.dark .site-docs .product-toast-stage {
 /* Sidebar directory + page titles: Instrument Serif. Body stays Instrument Sans. */
 .site-sidebar .nav-page,
 .site-sidebar .nav-group-label,
+.site-sidebar .nav-category-label,
 h1.site-h1,
 h1.overview-title {
   font-family: 'Instrument Serif', ui-serif, serif !important;
@@ -550,3 +568,158 @@ html.light .site-header-status {
   background: rgba(17, 17, 17, 0.07);
   color: rgba(17, 17, 17, 0.70);
 }
+
+.product-cta.cta-white.logo-download-all {
+  height: 40px;
+  padding: 0 var(--spacing-05);
+  border-radius: var(--radius-pill);
+}
+.logo-download-all:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.product-cta.cta-white.logo-hover-download {
+  height: auto;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  transition:
+    transform 300ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Sibling component arrows, at the right of the page title row. */
+.docs-page-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-06);
+  width: 100%;
+}
+.docs-page-toolbar .docs-page-head {
+  flex: 1;
+  min-width: 0;
+}
+.component-siblings {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  flex: none;
+  margin-top: 4px;
+}
+.component-sibling {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: #242424;
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+}
+.component-sibling:hover:not(:disabled) {
+  background: #2f2f2f;
+}
+.component-sibling:focus-visible {
+  outline: 2px solid #9452FF;
+  outline-offset: 2px;
+}
+.component-sibling:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+html.light .site-docs .component-sibling {
+  background: #fff;
+  color: #181818;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+/* One component per page. The left directory lists each component, so the right page shows only that component. */
+.component-solo[data-only] h2.site-h2 {
+  display: none;
+}
+.component-solo[data-only] section[id] {
+  display: none;
+}
+.component-solo[data-only="controls-field"] #controls-field,
+.component-solo[data-only="controls-input"] #controls-input,
+.component-solo[data-only="controls-search"] #controls-search,
+.component-solo[data-only="controls-select"] #controls-select,
+.component-solo[data-only="controls-upload"] #controls-upload,
+.component-solo[data-only="controls-segment"] #controls-segment,
+.component-solo[data-only="controls-checkbox"] #controls-checkbox,
+.component-solo[data-only="controls-switch"] #controls-switch,
+.component-solo[data-only="controls-radio"] #controls-radio,
+.component-solo[data-only="controls-slider"] #controls-slider,
+.component-solo[data-only="display-badge"] #display-badge,
+.component-solo[data-only="display-tag"] #display-tag,
+.component-solo[data-only="display-avatar"] #display-avatar,
+.component-solo[data-only="display-card"] #display-card,
+.component-solo[data-only="display-tabs"] #display-tabs,
+.component-solo[data-only="display-breadcrumb"] #display-breadcrumb,
+.component-solo[data-only="display-product-examples"] #display-product-examples,
+.component-solo[data-only="overlays-popover"] #overlays-popover,
+.component-solo[data-only="overlays-tooltip"] #overlays-tooltip,
+.component-solo[data-only="overlays-tour"] #overlays-tour,
+.component-solo[data-only="overlays-dialog"] #overlays-dialog,
+.component-solo[data-only="overlays-modal"] #overlays-modal,
+.component-solo[data-only="overlays-menu"] #overlays-menu,
+.component-solo[data-only="glass-alert"] #glass-alert,
+.component-solo[data-only="feedback-skeleton"] #feedback-skeleton,
+.component-solo[data-only="feedback-empty"] #feedback-empty {
+  display: block;
+}
+
+/* Gap between stacked component modules inside the right-hand docs page uses --spacing-03 (8px). */
+.component-module-gap {
+  margin-top: var(--spacing-03);
+}
+
+/* Component pages already have the big title. Drop the repeated section title. */
+.component-solo[data-only] section[id] > h3.site-h3 {
+  display: none;
+}
+
+/* Light mode (batch 1 and batch 2: every component page).
+   Opt-in: a component root marked [data-light-ready] (ComponentsPage body, plus portals such as the toast pile) takes the GRAY_ROLES light values
+   (constants/colorRoles.ts) under html.light. Stages inside it read var(--background), so they turn
+   #FFFFFF with a 1px #E5E5E5 edge. Unmarked stages keep the dark :root tokens and stay #101010.
+   Dark mode is untouched: every rule here needs html.light. */
+html.light [data-light-ready] {
+  --background: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-raised: #FAFAFA;
+  --fill: #F5F5F5;
+  --text: #0A0A0A;
+  --text-secondary: #171717;
+  --text-muted: #737373;
+  --border-subtle: #E5E5E5;
+  --border-strong: #D1D5DC;
+  --overlay: #00000099;
+  --tv-danger-ink: #DC2626;
+}
+html.light .site-docs [data-light-ready] .stage,
+html.light .site-docs [data-light-ready] .product-toast-stage {
+  background-color: var(--surface-raised); /* #F5F5F5 frame -> #FAFAFA stage -> #FFFFFF component */
+  border: 1px solid var(--border-subtle);
+  color: var(--text);
+}
+html.light .site-docs [data-light-ready] .stage .text-white,
+html.light .site-docs [data-light-ready] .product-toast-stage .text-white {
+  color: var(--text);
+}
+html.light .site-docs [data-light-ready] .stage [class*="text-white/"],
+html.light .site-docs [data-light-ready] .product-toast-stage [class*="text-white/"] {
+  color: rgba(10, 10, 10, 0.7);
+}
+html.light .site-docs [data-light-ready] .stage .note,
+html.light .site-docs [data-light-ready] .stage .caption {
+  color: var(--text-muted);
+}
+

@@ -296,9 +296,6 @@ export const ALL_NAV_ITEMS: NavItem[] = [
       { id: 'components-overlays', label: 'Overlays', path: '/components/overlays' },
       { id: 'components-display', label: 'Display', path: '/components/display' },
       { id: 'components-feedback', label: 'Feedback', path: '/components/feedback' },
-      { id: 'components-breadcrumb', label: 'Breadcrumb', path: '/components/breadcrumb' },
-      { id: 'components-upload', label: 'Upload', path: '/components/upload' },
-      { id: 'components-empty', label: 'Empty', path: '/components/empty' },
     ],
   },
   {
@@ -310,13 +307,75 @@ export const ALL_NAV_ITEMS: NavItem[] = [
 
 export const NAV_ITEMS: NavItem[] = withoutHidden(ALL_NAV_ITEMS);
 
-/** Left rail: page links, plus Foundations / Components as group headings. No in-page anchors. Working with AI sits under Overview. */
+const componentEntry = (
+  id: string,
+  label: string,
+  section: string,
+  subId?: string,
+): NavItem => ({
+  id,
+  label,
+  path: subId ? `/${section}/${subId}` : `/${section}`,
+  section,
+  ...(subId ? { subId } : {}),
+});
+
+const componentHeading = (id: string, label: string): NavItem => ({
+  id,
+  label,
+  path: '',
+  heading: true,
+});
+
+/** Sidebar entries under Components. Page ids stay on ALL_NAV_ITEMS so old hashes keep working. */
+export const COMPONENT_SIDEBAR_ENTRIES: NavItem[] = [
+  componentEntry('nav-components-button', 'Button', 'components-button'),
+  componentHeading('nav-components-inputs', 'Inputs'),
+  componentEntry('nav-controls-field', 'Field', 'components-controls', 'controls-field'),
+  componentEntry('nav-controls-input', 'Input area', 'components-controls', 'controls-input'),
+  componentEntry('nav-controls-search', 'Search', 'components-controls', 'controls-search'),
+  componentEntry('nav-controls-select', 'Select', 'components-controls', 'controls-select'),
+  componentEntry('nav-controls-upload', 'Upload', 'components-controls', 'controls-upload'),
+  componentHeading('nav-components-selection', 'Selection'),
+  componentEntry('nav-controls-segment', 'Segment', 'components-controls', 'controls-segment'),
+  componentEntry('nav-controls-checkbox', 'Checkbox', 'components-controls', 'controls-checkbox'),
+  componentEntry('nav-controls-switch', 'Switch', 'components-controls', 'controls-switch'),
+  componentEntry('nav-controls-radio', 'Radio', 'components-controls', 'controls-radio'),
+  componentEntry('nav-controls-slider', 'Slider', 'components-controls', 'controls-slider'),
+  componentHeading('nav-components-display', 'Display'),
+  componentEntry('nav-display-badge', 'Badge', 'components-display', 'display-badge'),
+  componentEntry('nav-display-tag', 'Tag', 'components-display', 'display-tag'),
+  componentEntry('nav-display-avatar', 'Avatar', 'components-display', 'display-avatar'),
+  componentEntry('nav-display-card', 'Card', 'components-display', 'display-card'),
+  componentHeading('nav-components-navigation', 'Navigation'),
+  componentEntry('nav-display-tabs', 'Tabs', 'components-display', 'display-tabs'),
+  componentEntry('nav-display-breadcrumb', 'Breadcrumb', 'components-display', 'display-breadcrumb'),
+  componentHeading('nav-components-overlays', 'Overlays'),
+  componentEntry('nav-overlays-popover', 'Popover', 'components-overlays', 'overlays-popover'),
+  componentEntry('nav-overlays-tooltip', 'Tooltip', 'components-overlays', 'overlays-tooltip'),
+  componentEntry('nav-overlays-tour', 'Tour', 'components-overlays', 'overlays-tour'),
+  componentEntry('nav-overlays-dialog', 'Dialog', 'components-overlays', 'overlays-dialog'),
+  componentEntry('nav-overlays-modal', 'Modal', 'components-overlays', 'overlays-modal'),
+  componentEntry('nav-overlays-menu', 'Dropdown menu', 'components-overlays', 'overlays-menu'),
+  componentHeading('nav-components-feedback', 'Feedback'),
+  componentEntry('nav-feedback-toast', 'Toast', 'components-feedback', 'glass-alert'),
+  componentEntry('nav-feedback-skeleton', 'Skeleton', 'components-feedback', 'feedback-skeleton'),
+  componentEntry('nav-feedback-empty', 'Empty', 'components-feedback', 'feedback-empty'),
+];
+
+const componentSidebarChildren = (pages: NavItem[]): NavItem[] => {
+  const rules = pages.find((page) => page.id === 'components-rules');
+  return rules ? [rules, ...COMPONENT_SIDEBAR_ENTRIES] : COMPONENT_SIDEBAR_ENTRIES;
+};
+
+/** Left rail: page links, plus Foundations / Components as group headings. Components lists each component. Working with AI sits under Overview. */
 export const FLAT_NAV_PAGES: NavItem[] = (() => {
   const pages = NAV_ITEMS.flatMap((item) => {
     if (item.group) {
+      const children = (item.children ?? []).map(({ children: _anchors, ...page }) => page);
       return [{
         ...item,
-        children: (item.children ?? []).map(({ children: _anchors, ...page }) => page),
+        children: item.id === 'components' ? componentSidebarChildren(children) : children,
       }];
     }
     const { children: _anchors, ...page } = item;

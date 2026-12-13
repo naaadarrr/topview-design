@@ -22,8 +22,8 @@
 .workingWithAi-line {
   margin: 0;
   max-width: 36rem;
-  font-size: 20px;
-  line-height: 26px;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 400;
   text-wrap: pretty;
   text-align: left;
@@ -36,8 +36,16 @@
   gap: var(--spacing-04);
 }
 
-.workingWithAi-section h2 {
+.workingWithAi-label {
   margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.workingWithAi-label-primary {
+  color: #ffffff;
 }
 
 .workingWithAi-body {
@@ -55,10 +63,16 @@
   gap: var(--spacing-04);
 }
 
+.workingWithAi-code {
+  position: relative;
+  width: 100%;
+}
+
 .workingWithAi-prompt {
   width: 100%;
   margin: 0;
   padding: var(--spacing-05);
+  padding-right: 8.5rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-03);
   background: var(--surface);
@@ -70,20 +84,84 @@
   overflow-wrap: break-word;
 }
 
+.workingWithAi-prompt-copy {
+  position: absolute;
+  top: var(--spacing-03);
+  right: var(--spacing-03);
+}
+
+.workingWithAi-prompt-light {
+  padding: var(--spacing-04);
+  padding-right: 2.75rem;
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.workingWithAi-later {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-06);
+  margin-top: var(--spacing-06);
+}
+
+.workingWithAi-command {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-03);
+  max-width: 100%;
+}
+
+.workingWithAi-command code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 22px;
+  color: rgba(255, 255, 255, 0.86);
+  overflow-wrap: anywhere;
+}
+
+.workingWithAi-icon-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-02);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+}
+
+.workingWithAi-icon-copy:hover {
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.workingWithAi-code .workingWithAi-icon-copy {
+  position: absolute;
+  top: var(--spacing-03);
+  right: var(--spacing-03);
+}
+
 .workingWithAi-file {
-  color: inherit;
+  color: rgba(255, 255, 255, 0.7);
   font-size: 14px;
   line-height: 20px;
   text-decoration: none;
 }
 
 .workingWithAi-file:hover {
+  color: #ffffff;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
 .workingWithAi-file:focus-visible,
-.workingWithAi .prompt-copy:focus-visible {
+.workingWithAi .prompt-copy:focus-visible,
+.workingWithAi-icon-copy:focus-visible {
   outline: 2px solid #9452ff;
   outline-offset: 2px;
 }
@@ -92,4 +170,38 @@ html.light .site-docs .workingWithAi-prompt {
   border-color: rgba(0, 0, 0, 0.12);
   background: #fff;
   color: #181818;
+}
+
+html.light .site-docs .workingWithAi-prompt-light {
+  border-color: transparent;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+html.light .site-docs .workingWithAi-label {
+  color: rgba(17, 17, 17, 0.5);
+}
+
+html.light .site-docs .workingWithAi-label-primary {
+  color: #111111;
+}
+
+html.light .site-docs .workingWithAi-command code {
+  color: #181818;
+}
+
+html.light .site-docs .workingWithAi-file {
+  color: rgba(17, 17, 17, 0.7);
+}
+
+html.light .site-docs .workingWithAi-file:hover {
+  color: #111111;
+}
+
+html.light .site-docs .workingWithAi-icon-copy {
+  color: rgba(17, 17, 17, 0.55);
+}
+
+html.light .site-docs .workingWithAi-icon-copy:hover {
+  color: #111111;
+  background: rgba(0, 0, 0, 0.05);
 }

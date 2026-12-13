@@ -1,6 +1,7 @@
 /* Decided foundation tokens. The same names and values are in index.css :root.
-   Pending roles (surface-raised, overlay, text) and pending radius duties
-   (menu item, pill, toast, sheet) are not variables. */
+   Color roles surface-raised, overlay, text, text-secondary and text-muted are
+   CSS variables in index.css :root. Pending radius duties (menu item, toast,
+   sheet) are not variables. */
 
 export const SPACING_SCALE = [
   { token: '--spacing-01', px: 2 },

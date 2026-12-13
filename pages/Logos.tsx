@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import lottie, { AnimationItem } from 'lottie-web';
 import JSZip from 'jszip';
 import { Language, translations } from '../translations';
+import '../registry/button.css';
 
 interface LogosProps {
   language: Language;
@@ -173,7 +174,7 @@ const Logos: React.FC<LogosProps> = ({ language }) => {
         <div className="absolute inset-x-0 bottom-0 opacity-0 group-hover:opacity-100 transition-[opacity,transform] duration-300 flex items-end justify-start p-3 md:p-4 z-20">
           <button
             onClick={() => handleDownload(src, downloadName)}
-            className="bg-white text-black px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide transform translate-y-2 group-hover:translate-y-0 transition-[transform,background-color,color] duration-300 hover:bg-[#731DFB] hover:text-white shadow-lg whitespace-nowrap"
+            className="product-cta cta-white logo-hover-download transform translate-y-2 group-hover:translate-y-0"
           >
             Download Lottie JSON
           </button>
@@ -195,13 +196,13 @@ const Logos: React.FC<LogosProps> = ({ language }) => {
         <div className="absolute inset-x-0 bottom-0 opacity-0 group-hover:opacity-100 transition-[opacity,transform] duration-300 flex flex-wrap items-end justify-start gap-2 p-3 md:p-4 z-20">
           <button
             onClick={() => handleDownload(path, nameSvg)}
-            className="bg-white text-black px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide transform translate-y-2 group-hover:translate-y-0 transition-[transform,background-color,color] duration-300 hover:bg-[#731DFB] hover:text-white shadow-lg whitespace-nowrap"
+            className="product-cta cta-white logo-hover-download transform translate-y-2 group-hover:translate-y-0"
           >
             Download SVG
           </button>
           <button
             onClick={() => handleDownload(pngPath, namePng)}
-            className="bg-white text-black px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide transform translate-y-2 group-hover:translate-y-0 transition-[transform,background-color,color] duration-300 hover:bg-[#731DFB] hover:text-white shadow-lg whitespace-nowrap"
+            className="product-cta cta-white logo-hover-download transform translate-y-2 group-hover:translate-y-0"
           >
             Download PNG
           </button>
@@ -221,7 +222,7 @@ const Logos: React.FC<LogosProps> = ({ language }) => {
           <button
             onClick={handleDownloadAll}
             disabled={isZipping}
-            className="px-12 py-4 bg-white text-black text-sm font-bold rounded-full hover:bg-[#731DFB] hover:text-white transition-colors disabled:opacity-50 disabled:cursor-wait"
+            className="product-cta cta-white logo-download-all"
           >
             {isZipping ? 'Preparing ZIP…' : t.downloadAll}
           </button>
@@ -294,7 +295,7 @@ const Logos: React.FC<LogosProps> = ({ language }) => {
                   <div className="absolute inset-x-0 bottom-0 opacity-0 group-hover:opacity-100 transition-[opacity,transform] duration-300 flex items-end justify-center p-3 z-20">
                     <button
                       onClick={() => handleDownload(path, file)}
-                      className="bg-white text-black px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide transform translate-y-2 group-hover:translate-y-0 transition-[transform,background-color,color] duration-300 hover:bg-[#731DFB] hover:text-white shadow-lg whitespace-nowrap"
+                      className="product-cta cta-white logo-hover-download transform translate-y-2 group-hover:translate-y-0"
                     >
                       Download
                     </button>
@@ -319,7 +320,7 @@ const Logos: React.FC<LogosProps> = ({ language }) => {
                   '/logo/Topview_Logo_New_RGB/Topview%20Japan%20logo/TopviewJapan_new_logo.png',
                   'TopView-Japan-Logo.png'
                 )}
-                className="bg-white text-black px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide transform translate-y-2 group-hover:translate-y-0 transition-[transform,background-color,color] duration-300 hover:bg-[#731DFB] hover:text-white shadow-lg whitespace-nowrap"
+                className="product-cta cta-white logo-hover-download transform translate-y-2 group-hover:translate-y-0"
               >
                 Download PNG
               </button>

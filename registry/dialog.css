@@ -1,0 +1,176 @@
+/* Dialog. 448px narrow overlay for a confirm message or a short form: title, optional description,
+   content, and Cancel / Confirm actions. Foundation tokens only. Variables fall back to the Foundation
+   values so a product repo can render the dialog before it defines the tokens.
+   Source: SharedAssetRenameDialog.tsx on BoardDialogContent (aigc-web-turbo). */
+
+.tv-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  box-sizing: border-box;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text, #FFFFFF);
+}
+.tv-dialog[data-position="absolute"] {
+  position: absolute;
+  z-index: 2;
+}
+.tv-dialog[data-position="static"] {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  width: 100%;
+}
+
+.tv-dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--overlay, #00000099);
+  cursor: default;
+}
+
+.tv-dialog-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 48px;
+  pointer-events: none;
+}
+.tv-dialog-layer > .tv-dialog-panel {
+  pointer-events: auto;
+}
+
+.tv-dialog-panel {
+  position: relative;
+  isolation: isolate;
+  z-index: 2;
+  box-sizing: border-box;
+  display: grid;
+  width: min(var(--tv-dialog-width, 28rem), 100%);
+  max-width: var(--tv-dialog-width, 28rem);
+  gap: var(--spacing-04, 12px);
+  margin: 0;
+  border: 0;
+  --rim-top: 0.10;
+  --rim-bot: 0.04;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 50%), rgba(23, 23, 23, 0.92);
+  color: var(--text, #FFFFFF);
+  padding: var(--spacing-06, 24px);
+  border-radius: var(--radius-05, 16px);
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(3px) saturate(1.1);
+  -webkit-backdrop-filter: blur(3px) saturate(1.1);
+}
+.tv-dialog-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, var(--rim-top)), rgba(255, 255, 255, var(--rim-bot)) 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.tv-dialog-title {
+  margin: 0;
+  font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text, #FFFFFF);
+}
+.tv-dialog-description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-muted, #8A8A8A);
+}
+
+/* Form field: label above a 40px input. */
+.tv-dialog-field {
+  display: grid;
+  gap: var(--spacing-03, 8px);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-muted, #8A8A8A);
+}
+.tv-dialog-input {
+  box-sizing: border-box;
+  height: 40px;
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--spacing-04, 12px);
+  border: 0;
+  border-radius: var(--radius-02, 8px);
+  background: var(--surface-raised, #242424);
+  color: var(--text, #FFFFFF);
+  box-shadow: inset 0 -1px 0 #202020;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  caret-color: #9452FF;
+  outline: none;
+}
+.tv-dialog-input:focus {
+  outline: 2px solid #9452ff;
+  outline-offset: 2px;
+}
+
+.tv-dialog-footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  gap: var(--spacing-03, 8px);
+  margin-top: var(--spacing-04, 12px);
+}
+
+/* Footer actions are registry/button variants at 32px with 14px text. */
+.tv-dialog .tv-dialog-footer .tv-dialog-action {
+  height: 32px;
+  padding: 0 var(--spacing-05, 16px);
+  font-size: 14px;
+  line-height: 20px;
+}
+.tv-dialog .tv-dialog-footer .product-cta.tv-dialog-action {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.tv-dialog .tv-dialog-footer .product-button.danger-board.tv-dialog-action {
+  font-family: Inter, -apple-system, system-ui, sans-serif;
+}
+.tv-dialog .tv-dialog-footer .tv-dialog-action:disabled,
+.tv-dialog .tv-dialog-footer .tv-dialog-action:disabled:hover {
+  background-color: rgba(255, 255, 255, 0.86);
+  opacity: 0.4;
+  cursor: default;
+}
+.tv-dialog .tv-dialog-footer .product-button.tv-dialog-action:disabled,
+.tv-dialog .tv-dialog-footer .product-button.tv-dialog-action:disabled:hover {
+  background-color: var(--surface-raised, #242424);
+}
+.tv-dialog .tv-dialog-footer .product-button.danger-board.tv-dialog-action:disabled,
+.tv-dialog .tv-dialog-footer .product-button.danger-board.tv-dialog-action:disabled:hover {
+  background-color: #dc2626;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-dialog .tv-dialog-footer .tv-dialog-action {
+    transition: none;
+  }
+}

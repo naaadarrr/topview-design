@@ -107,6 +107,17 @@ Use only the roles, sizes, and components named here and in the chapter files.
 If a value is missing, mark it pending and stop.
 Do not invent a color, size, or control.
 
+## Application workflow
+
+When asked to optimize or audit an existing page, read first. Change the page only when explicitly asked.
+
+1. Inventory what the existing page actually uses: components, colors, spacing, typography, and radius.
+2. Map each item to a role or component already named here and in the chapter files.
+3. Flag deviations: self-invented colors, sizes, or controls that are not in the spec.
+4. Propose minimal changes.
+5. If a value is missing, mark it pending and stop.
+6. Do not modify the page until explicitly asked.
+
 ## Foundations
 
 ### Logo
@@ -188,7 +199,7 @@ Do not invent a badge, tag, or card.
 
 [Toast](${chapter('toast')}) places feedback at the top of the page.
 Tones are Success, Error, Warning, and Info.
-The two skeleton fills stay separate. Do not average them.
+Skeleton is drawn from the content's own layout: a bar for each line of text, a block for each image or control. Fill white 4.5%, highlight white 9%, slow shimmer that holds still under reduced motion. No border. Radius is --radius-03. On a light stage the fill is black 6% and the highlight black 11%.
 Do not copy the toast dock as glass.
 
 ## Not this round

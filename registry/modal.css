@@ -1,0 +1,169 @@
+/* Modal. Large overlay on a dimmed backdrop: title, close icon, scrolling body, optional footer.
+   Foundation tokens only. Variables fall back to the Foundation values so a product repo can render the
+   modal before it defines the tokens. Text colors are the Gray roles: text, text-secondary, text-muted. */
+
+.tv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-06, 24px);
+  font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text, #FFFFFF);
+}
+.tv-modal[data-position="absolute"] { position: absolute; }
+
+.tv-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--overlay, #00000099);
+  cursor: default;
+  animation: tv-modal-fade var(--dur-slow, 250ms) var(--ease-enter, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+/* Panel: Board glass popover surface at modal size. Background to 65%, then 68% of Background.
+   Blur 40px, bottom glow, and a masked 1px edge, as the popover. */
+.tv-modal-panel {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--tv-modal-width, 540px), 100%);
+  max-height: 100%;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-06, 20px);
+  outline: none;
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    var(--background, #101010) 0%,
+    var(--background, #101010) 65%,
+    color-mix(in srgb, var(--background, #101010) 68%, transparent) 100%
+  );
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+  box-shadow:
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.16),
+    0 16px 40px rgba(0, 0, 0, 0.55);
+  animation: tv-modal-in var(--dur-slow, 250ms) var(--ease-enter, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.tv-modal-panel::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset-inline: -80%;
+  bottom: -30%;
+  z-index: 0;
+  height: 90%;
+  background: radial-gradient(ellipse 70% 55% at 50% 100%, rgba(255, 255, 255, 0.45), transparent 70%);
+  filter: blur(48px);
+}
+.tv-modal-panel::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.2) 100%);
+  -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000) border-box;
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000) border-box;
+  mask-composite: exclude;
+}
+
+.tv-modal-header,
+.tv-modal-body,
+.tv-modal-footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* One 16px padding on every side: header, body, and footer. */
+.tv-modal-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-04, 12px);
+  padding: var(--spacing-05, 16px);
+}
+.tv-modal-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  color: var(--text, #FFFFFF);
+}
+/* Close: matches the product close icon. 28px, 8px radius, no stroke; transparent by default, white 10% on hover. */
+.tv-modal-close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  color: rgb(255 255 255 / 0.4);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast, 160ms) var(--ease-fast, cubic-bezier(0.23, 1, 0.32, 1)),
+    color var(--dur-fast, 160ms) var(--ease-fast, cubic-bezier(0.23, 1, 0.32, 1));
+}
+.tv-modal-close:hover {
+  background: rgb(255 255 255 / 0.1);
+  color: rgb(255 255 255 / 0.7);
+}
+.tv-modal-body {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 var(--spacing-05, 16px) var(--spacing-05, 16px);
+  overflow-y: auto;
+}
+.tv-modal-footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-04, 12px);
+  padding: var(--spacing-05, 16px);
+  border-top: 1px solid var(--border-subtle, #ffffff12);
+}
+
+.tv-modal-close:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
+
+@keyframes tv-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes tv-modal-fade {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv-modal-panel,
+  .tv-modal-backdrop { animation: none; }
+  .tv-modal-close { transition: none; }
+}

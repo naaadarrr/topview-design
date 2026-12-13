@@ -1,6 +1,6 @@
 # Display
 
-Display covers badge, tag, avatar, card, and tab specs already in the product.
+Display covers badge, tag, avatar, card, tabs, and breadcrumb. Plugin entry cards and creation results sit under Product examples.
 
 ## Badge
 
@@ -30,6 +30,8 @@ The tag specimen is https://topview-design.vercel.app/#components-display/displa
 
 Sidebar/UserAvatar.tsx with no photo is a circle with `shadow-sm`. The gradient runs yellow-400, orange-400, red-500, and purple-500. md is 24px, lg is 32px, and the ui/avatar default is 40px with the same gradient. The dock row in AppSidebar is 40px tall, with radius 10px, border `#232323`, padding 8px, and a 24px photo. The name is 14px medium `#e3e3e3`. The plan is 12px medium `#8A8A8A`. Hover fills `#2f2f2f` over 160ms on `cubic-bezier(0.23, 1, 0.32, 1)`, and the hover lengthens to 320ms. Press moves the row down 1px.
 
+Avatar group stacks 32px circles with a 4px overlap. Each circle has a 2px ring in the stage ground `--background`, and later circles sit on top. The overflow chip is last: 32px, `--surface-raised`, 11px semibold `--text-secondary`.
+
 ### Example
 
 The avatar specimen is https://topview-design.vercel.app/#components-display/display-avatar.
@@ -50,9 +52,9 @@ The card specimen is https://topview-design.vercel.app/#components-display/displ
 
 ### Allowed
 
-ui/tabs.tsx in the Board VoiceoverDialog sets the list to h-9, radius 12px, white/5, and padding 4. The trigger uses radius 8px, px 12, py 6, and 14px medium at white/70. The active trigger is white with black text and `shadow-sm`.
+ui/tabs.tsx sets the list to h-9, radius 12px, white/5, and padding 4. The trigger uses radius 8px, px 12, py 6, and 14px medium at white/70. The active trigger is white with black text and `shadow-sm`.
 
-The page also shows a sub-tool switch and Home tabs for Cinematic Suite and Film Skills.
+The page also shows a sub-tool switch and Home tabs.
 
 ### Example
 

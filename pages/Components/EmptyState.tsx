@@ -1,4 +1,5 @@
 import React from 'react';
+import { Folder } from 'lucide-react';
 import { Language, translations } from '../../translations';
 import './controls-specimens.css';
 import './entry-specimens.css';
@@ -10,11 +11,13 @@ const EmptyState: React.FC<{ language: Language }> = ({ language }) => {
     <div className="controlsSpecimens">
       <div className="stage">
         <div className="empty-nodata">
-          <img src="/empty/icon_no_data.svg" width={120} height={120} alt="" />
+          <div className="empty-board-icon" aria-hidden="true">
+            <Folder size={24} strokeWidth={1.5} />
+            <span className="empty-board-icon-edge" />
+          </div>
           <p>{t.emptyCopy}</p>
         </div>
       </div>
-      <p className="caption">{t.note}</p>
     </div>
   );
 };

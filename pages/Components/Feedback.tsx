@@ -4,6 +4,12 @@ import { Language, translations } from '../../translations';
 import './glass-specimens.css';
 import './product-specimens.css';
 import './skeleton-specimens.css';
+import { Skeleton } from '../../registry/skeleton';
+
+import EmptyState from './EmptyState';
+
+const SKELETON_SAMPLE_ROWS = ['Loading item title', 'Loading item title', 'Loading item title'];
+const SKELETON_SAMPLE_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
 interface FeedbackProps {
   language: Language;
@@ -49,8 +55,9 @@ const GlassToast: React.FC<{
   body?: string;
   dataTone: string;
   icon?: boolean;
-}> = ({ tone, title, body, dataTone, icon = true }) => (
-  <div className="glass-toast" data-tone={dataTone} role={tone === 'warning' || tone === 'error' ? 'alert' : 'status'}>
+  short?: boolean;
+}> = ({ tone, title, body, dataTone, icon = true, short = false }) => (
+  <div className="glass-toast" data-short={short ? 'true' : undefined} data-tone={dataTone} role={tone === 'warning' || tone === 'error' ? 'alert' : 'status'}>
     {icon ? <ProductToastIcon tone={tone} /> : null}
     <div className="pt-twoline">
       <p className="pt-title">{title}</p>
@@ -104,11 +111,14 @@ const ToastPile: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
       }}
     >
-      {items.map((child) => (
-        <div className="toast-pile-item" key={React.isValidElement(child) ? child.key : undefined}>
-          {child}
-        </div>
-      ))}
+      {items.map((child) => {
+        const short = React.isValidElement(child) && Boolean((child.props as { short?: boolean }).short);
+        return (
+          <div className={short ? 'toast-pile-item is-short' : 'toast-pile-item'} key={React.isValidElement(child) ? child.key : undefined}>
+            {child}
+          </div>
+        );
+      })}
     </div>
   );
 };
@@ -172,7 +182,7 @@ const Feedback: React.FC<FeedbackProps> = ({ language }) => {
   ];
 
   const pile = toasts.length > 0 ? (
-    <div className={toasts.every((toast) => toast.icon === false) ? 'toast-dock is-fit' : 'toast-dock'}>
+    <div className={toasts.every((toast) => toast.icon === false && !toast.body) ? 'toast-dock is-fit' : 'toast-dock'}>
       <ToastPile>
         {toasts.map((toast) => (
           <GlassToast
@@ -182,6 +192,7 @@ const Feedback: React.FC<FeedbackProps> = ({ language }) => {
             title={toast.title}
             body={toast.body}
             icon={toast.icon !== false}
+            short={toast.icon === false && !toast.body}
           />
         ))}
       </ToastPile>
@@ -191,82 +202,80 @@ const Feedback: React.FC<FeedbackProps> = ({ language }) => {
   return (
     <div className="glassSpecimens space-y-24">
       {typeof document !== 'undefined'
-        ? createPortal(pile ? <div className="glassSpecimens">{pile}</div> : null, document.body)
+        ? createPortal(pile ? <div className="glassSpecimens" data-light-ready="">{pile}</div> : null, document.body)
         : null}
       <section id="glass-alert" className="scroll-mt-8">
-        <div className="product-toast-stage toast-demo" id="glass-alert-d">
-          <div className="toast-trigger-row">
-            {triggers.map((trigger) => (
-              <button key={trigger.label} type="button" className="toast-trigger" onClick={trigger.onClick}>
-                {trigger.label}
-              </button>
-            ))}
-          </div>
+        <h3 className="site-h3 mb-6">{t.alertDTitle}</h3>
+        <div className="product-toast-stage toast-demo toast-tier" id="glass-alert-d">
+            <div className="toast-variant">
+              <div className="toast-trigger-row">
+                {triggers.map((trigger) => (
+                  <button key={trigger.label} type="button" className="toast-trigger" onClick={trigger.onClick}>
+                    {trigger.label}
+                  </button>
+                ))}
+              </div>
+            </div>
         </div>
-      </section>
-
-      <section id="feedback-short" className="scroll-mt-8">
-        <h3 className="site-h3 mb-8">{t.shortTitle}</h3>
-        <div className="product-toast-stage toast-demo">
-          <div className="toast-trigger-row">
-            <button
-              type="button"
-              className="toast-trigger"
-              onClick={() => {
-                push({
-                  tone: 'success',
-                  dataTone: 'success',
-                  title: t.shortMessage,
-                  icon: false,
-                });
-              }}
-            >
-              {t.shortTitle}
-            </button>
-          </div>
+        <div className="product-toast-stage toast-demo toast-tier component-module-gap">
+            <div className="toast-variant">
+              <div className="toast-trigger-row">
+                <button
+                  type="button"
+                  className="toast-trigger"
+                  onClick={() => push({ tone: 'success', dataTone: 'success', title: copy.alertSuccessTitle })}
+                >
+                  {t.variantIconTitle}
+                </button>
+              </div>
+            </div>
+        </div>
+        <div className="product-toast-stage toast-demo toast-tier component-module-gap">
+            <div className="toast-variant">
+              <div className="toast-trigger-row">
+                <button
+                  type="button"
+                  className="toast-trigger"
+                  onClick={() => {
+                    push({
+                      tone: 'success',
+                      dataTone: 'success',
+                      title: t.shortMessage,
+                      icon: false,
+                    });
+                  }}
+                >
+                  {t.shortTitle}
+                </button>
+              </div>
+            </div>
         </div>
       </section>
 
 
       <section id="feedback-skeleton" className="scroll-mt-8">
         <h3 className="site-h3 mb-2">{t.skeletonTitle}</h3>
-        <p className="mb-6 max-w-xl font-sans text-[14px] leading-[20px] text-white/60">{t.skeletonLead}</p>
         <div className="stage skel-board">
           <figure className="skel-figure">
-            <div className="skel-dock" aria-busy="true" aria-label={t.skeletonDock}>
-              <div className="skel-rows">
-                {['58%', '72%', '64%', '55%'].map((width) => (
-                  <div className="skel-row" key={width}>
-                    <span className="skel-icon skel-pulse" />
-                    <span className="skel-line skel-pulse" style={{ width }} />
-                  </div>
-                ))}
-              </div>
-            </div>
-            <figcaption>
-              <span className="block font-medium text-white">{t.skeletonDock}</span>
-              {t.skeletonDockSpec}
-            </figcaption>
-          </figure>
-          <figure className="skel-figure">
-            <div className="skel-account" aria-busy="true" aria-label={t.skeletonAccount}>
-              <div className="skel-account-rows">
-                <div className="skel-account-row">
-                  <span className="skel-account-icon" />
-                  <span className="skel-account-bar" />
+            <div className="skel-account">
+              <Skeleton loading label={t.skeletonAccount}>
+                <div className="skel-account-rows">
+                  {SKELETON_SAMPLE_ROWS.map((row, index) => (
+                    <div className="skel-account-row" key={index}>
+                      <img className="skel-account-icon" alt="" src={SKELETON_SAMPLE_IMAGE} />
+                      <p className="skel-account-text">{row}</p>
+                    </div>
+                  ))}
                 </div>
-                <div className="skel-account-row">
-                  <span className="skel-account-icon" />
-                  <span className="skel-account-bar" />
-                </div>
-              </div>
+              </Skeleton>
             </div>
-            <figcaption>
-              <span className="block font-medium text-white">{t.skeletonAccount}</span>
-              {t.skeletonAccountSpec}
-            </figcaption>
           </figure>
         </div>
+      </section>
+
+      <section id="feedback-empty" className="scroll-mt-8">
+        <h3 className="site-h3 mb-6">{translations[language].emptyState.title}</h3>
+        <EmptyState language={language} />
       </section>
     </div>
   );

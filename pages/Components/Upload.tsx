@@ -35,23 +35,19 @@ const Upload: React.FC<{ language: Language }> = ({ language }) => {
               <span aria-hidden className="toolbar-icon-hover" />
               <UploadIcon size={16} />
             </button>
-            <span className="entry-name">{t.iconName}</span>
           </div>
           <div className="entry-item">
             <div className="drop-frame">
               <DropTile label={t.tileLabel} hover={t.tileHover} drag={t.tileDrag} />
             </div>
-            <span className="entry-name">{t.dropName}</span>
           </div>
           <div className="entry-item">
             <div className="drop-frame is-drag">
               <DropTile label={t.tileLabel} hover={t.tileHover} drag={t.tileDrag} />
             </div>
-            <span className="entry-name">{t.dragName}</span>
           </div>
         </div>
       </div>
-      <p className="caption">{t.note}</p>
     </div>
   );
 };

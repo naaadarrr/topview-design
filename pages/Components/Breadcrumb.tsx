@@ -18,7 +18,6 @@ const Breadcrumb: React.FC<{ language: Language }> = ({ language }) => {
           <button type="button" className="crumb-current" aria-current="page">{t.current}</button>
         </nav>
       </div>
-      <p className="caption">{t.note}</p>
     </div>
   );
 };

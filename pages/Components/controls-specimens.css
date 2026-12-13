@@ -20,10 +20,10 @@
   line-height: 16px;
   font-weight: 600;
   padding: 1px 7px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   margin-left: var(--spacing-03);
   vertical-align: middle;
-  background: #ffffff12;
+  background: var(--border-subtle);
   color: #ffffffb0;
   border: 1px solid #ffffff22;
 }
@@ -135,10 +135,14 @@
   height: 40px;
   margin: 0;
   padding: 0 var(--spacing-03) 0 var(--spacing-04);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.04);
   background: rgba(255, 255, 255, 0.08);
-  transition: background-color 150ms ease-out;
+  transition: background-color var(--dur-fast) var(--ease-fast);
+}
+
+.controlsSpecimens .search-field.no-shortcut {
+  padding-right: var(--spacing-04);
 }
 
 .controlsSpecimens .search-field:hover,
@@ -198,7 +202,7 @@
   margin: 0;
   padding: 0 5px;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--radius-01);
   background: #1a1a1a;
   color: #c8c8c8;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -207,7 +211,7 @@
   line-height: 12px;
   letter-spacing: 0;
   user-select: none;
-  box-shadow: 0 2px 1px rgba(52, 52, 52, 0.7);
+  box-shadow: 0 1px 0 rgba(52, 52, 52, 0.28);
 }
 
 .controlsSpecimens .search-field kbd span {
@@ -247,7 +251,7 @@
   border-radius: var(--radius-pill);
   cursor: pointer;
   background: #6e6e6e;
-  transition: background-color 200ms ease-in-out;
+  transition: background-color var(--dur-base) ease-in-out;
 }
 
 .controlsSpecimens .board-switch[data-size='sm'] {
@@ -422,7 +426,7 @@
   font-size: 14px;
   line-height: 20px;
   cursor: pointer;
-  transition: background-color 150ms, border-color 150ms, transform 150ms;
+  transition: background-color var(--dur-fast) var(--ease-fast), border-color var(--dur-fast) var(--ease-fast), transform var(--dur-fast) var(--ease-fast);
 }
 
 .controlsSpecimens .select-trigger:hover,
@@ -444,7 +448,7 @@
   height: 16px;
   flex-shrink: 0;
   color: rgba(255, 255, 255, 0.4);
-  transition: transform 150ms;
+  transition: transform var(--dur-fast) var(--ease-fast);
 }
 
 .controlsSpecimens .select-trigger[data-state='open'] .chevron,
@@ -567,7 +571,7 @@
   margin: 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   padding: var(--spacing-03) var(--spacing-04);
-  color: #8a8a8a;
+  color: var(--text-muted);
 }
 
 .controlsSpecimens .select-search .icon {
@@ -591,7 +595,7 @@
 }
 
 .controlsSpecimens .select-search input::placeholder {
-  color: #8a8a8a;
+  color: var(--text-muted);
 }
 
 .controlsSpecimens .select-search input::-webkit-search-cancel-button {
@@ -607,7 +611,7 @@
   padding: var(--spacing-03) var(--spacing-04);
   font-size: 12px;
   line-height: 16px;
-  color: #8a8a8a;
+  color: var(--text-muted);
 }
 
 /* BoardSegmentedTabs: 32px pills, gap 8, sliding pill, chip edge. */
@@ -627,7 +631,7 @@
   z-index: 0;
   height: 32px;
   transform-origin: left center;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.11) 0%,
@@ -646,7 +650,7 @@
   margin: 0;
   padding: 1px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
   cursor: pointer;
   outline: none;
@@ -659,7 +663,7 @@
   align-items: center;
   height: 100%;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 0 var(--spacing-04);
   font-size: 13px;
   line-height: 16px;
@@ -678,7 +682,7 @@
   pointer-events: none;
   position: absolute;
   inset: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 1px;
   opacity: 0;
   background: linear-gradient(
@@ -736,7 +740,7 @@
   height: 4px;
   flex-grow: 1;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.15);
 }
 
@@ -758,7 +762,7 @@
   width: 16px;
   height: 16px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: #fff;
   box-shadow: none;
   outline: none;
@@ -817,7 +821,8 @@
 }
 
 /* ToolbarIconButton: frame 32px, hover surface 28px #3a3a3a r8, diffuse scale 0.9 -> 1 */
-.controlsSpecimens .toolbar-icon-btn {
+.controlsSpecimens .toolbar-icon-btn,
+.menuSpecimens .toolbar-icon-btn {
   appearance: none;
   position: relative;
   display: flex;
@@ -829,23 +834,27 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #8a8a8a;
+  color: var(--text-muted);
   cursor: pointer;
 }
 
 .controlsSpecimens .toolbar-icon-btn:hover,
-.controlsSpecimens .toolbar-icon-btn.is-active {
+.menuSpecimens .toolbar-icon-btn:hover,
+.controlsSpecimens .toolbar-icon-btn.is-active,
+.menuSpecimens .toolbar-icon-btn.is-active {
   color: #fff;
 }
 
-.controlsSpecimens .toolbar-icon-btn svg {
+.controlsSpecimens .toolbar-icon-btn svg,
+.menuSpecimens .toolbar-icon-btn svg {
   position: relative;
   z-index: 1;
   width: 16px;
   height: 16px;
 }
 
-.controlsSpecimens .toolbar-icon-hover {
+.controlsSpecimens .toolbar-icon-hover,
+.menuSpecimens .toolbar-icon-hover {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -861,12 +870,15 @@
 }
 
 .controlsSpecimens .toolbar-icon-btn:hover .toolbar-icon-hover,
-.controlsSpecimens .toolbar-icon-btn.is-active .toolbar-icon-hover {
+.menuSpecimens .toolbar-icon-btn:hover .toolbar-icon-hover,
+.controlsSpecimens .toolbar-icon-btn.is-active .toolbar-icon-hover,
+.menuSpecimens .toolbar-icon-btn.is-active .toolbar-icon-hover {
   transform: translate(-50%, -50%) scale(1);
   opacity: 1;
 }
 
-.controlsSpecimens .toolbar-icon-btn:focus {
+.controlsSpecimens .toolbar-icon-btn:focus,
+.menuSpecimens .toolbar-icon-btn:focus {
   outline: none;
 }
 
@@ -909,7 +921,7 @@
   font-size: 14px;
   line-height: 20px;
   caret-color: #9452FF;
-  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+  transition: border-color var(--dur-fast) var(--ease-fast), box-shadow var(--dur-fast) var(--ease-fast);
 }
 
 .controlsSpecimens .text-input {
@@ -974,7 +986,7 @@
   border: 0;
   border-radius: var(--radius-02);
   padding: var(--spacing-04);
-  background: #242424;
+  background: var(--surface-raised);
   color: #fff;
   box-shadow: inset 0 -1px 0 #202020;
   font: inherit;
@@ -983,7 +995,7 @@
   line-height: 20px;
   outline: none;
   caret-color: #9452FF;
-  transition: outline 150ms ease-out;
+  transition: outline var(--dur-fast) var(--ease-fast);
 }
 
 .controlsSpecimens .login-input::placeholder {
@@ -1045,7 +1057,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: 0.7;
-  transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: opacity var(--dur-fast) var(--ease-fast);
 }
 
 .controlsSpecimens .login-password-toggle:hover .password-eye {
@@ -1054,7 +1066,7 @@
 
 .controlsSpecimens .password-eye-lid {
   d: path("M2 12C4 15.2 7.5 17 12 17C16.5 17 20 15.2 22 12C20 15.2 16.5 17 12 17C7.5 17 4 15.2 2 12Z");
-  transition: d 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: d 180ms var(--ease-fast);
 }
 
 .controlsSpecimens .login-password-toggle.is-open .password-eye-lid {
@@ -1067,7 +1079,7 @@
   stroke-dashoffset: 0;
   transition:
     opacity var(--dur-fast) var(--ease-fast),
-    stroke-dashoffset 180ms cubic-bezier(0.23, 1, 0.32, 1);
+    stroke-dashoffset 180ms var(--ease-fast);
 }
 
 .controlsSpecimens .login-password-toggle.is-open .password-eye-lash {
@@ -1081,5 +1093,227 @@
   .controlsSpecimens .password-eye-lash {
     transition: none;
   }
+}
+
+
+.controlsSpecimens .select-item-check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-03);
+  width: 100%;
+}
+.controlsSpecimens .select-item-check .check {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* Home entry tabs: 32px text tabs, 13px medium, row underline white/5. */
+.controlsSpecimens .home-entry-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: max-content;
+  padding: 8px 12px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.controlsSpecimens .home-entry-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  margin: 0;
+  padding: 0 12px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-fast);
+}
+
+.controlsSpecimens .home-entry-tab.is-active {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .controlsSpecimens .home-entry-tab:not(.is-active):hover {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .controlsSpecimens .home-entry-tab.is-active:hover {
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+
+/* Homepage mode tabs: 40px capsule track, selected pill slides inside. */
+.controlsSpecimens .home-mode-tabs {
+  position: relative;
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  padding: 2px;
+  background: linear-gradient(180deg, #26262a 0%, #1e1e21 50%, #232326 100%);
+}
+
+.controlsSpecimens .home-mode-indicator {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #3a3a3f 0%, #2c2c30 50%, #333337 100%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: left 420ms var(--ease-fast), width 420ms var(--ease-fast);
+}
+
+.controlsSpecimens .home-mode-tab {
+  position: relative;
+  z-index: 1;
+  height: 36px;
+  min-width: 128px;
+  margin: 0;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-base) ease;
+}
+
+.controlsSpecimens .home-mode-tab.is-active {
+  color: #fff;
+}
+
+.controlsSpecimens .home-mode-tab:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 2px;
+}
+
+.controlsSpecimens .home-mode-edge {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.04) 60%, rgba(255, 255, 255, 0.4) 100%);
+  -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+  -webkit-mask-clip: content-box, border-box;
+  -webkit-mask-composite: xor;
+  mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+  mask-clip: content-box, border-box;
+  mask-composite: exclude;
+}
+
+.controlsSpecimens .home-mode-edge.is-soft {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.16) 100%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .controlsSpecimens .home-mode-tab:not(.is-active):hover {
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controlsSpecimens .home-mode-indicator {
+    transition: none;
+  }
+}
+
+.controlsSpecimens .select-menu.is-below-trigger {
+  margin-top: var(--spacing-03);
+}
+
+/* Light mode, batch 1: Field and Select. Only under html.light and [data-light-ready]
+   (#controls-field, #controls-select). Glass edge and bottom glow give way to a 1px
+   Border subtle edge and a soft shadow on #FFFFFF. */
+html.light .controlsSpecimens [data-light-ready] .form-field-label {
+  color: var(--text);
+}
+html.light .controlsSpecimens [data-light-ready] .login-input {
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+html.light .controlsSpecimens [data-light-ready] .login-input:hover {
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+html.light .controlsSpecimens [data-light-ready] .login-input:focus,
+html.light .controlsSpecimens [data-light-ready] .login-input.show-focus {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+html.light .controlsSpecimens [data-light-ready] .login-input::placeholder {
+  color: var(--text-muted);
+}
+html.light .controlsSpecimens [data-light-ready] .login-password-toggle {
+  color: var(--text-secondary);
+}
+
+html.light .controlsSpecimens [data-light-ready] .select-label {
+  color: var(--text-muted);
+}
+html.light .controlsSpecimens [data-light-ready] .select-trigger {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+html.light .controlsSpecimens [data-light-ready] .select-trigger:hover,
+html.light .controlsSpecimens [data-light-ready] .select-trigger.show-hover {
+  background: var(--fill);
+}
+html.light .controlsSpecimens [data-light-ready] .select-trigger[data-state='open'],
+html.light .controlsSpecimens [data-light-ready] .select-trigger.show-open {
+  background: var(--fill);
+}
+html.light .controlsSpecimens [data-light-ready] .select-trigger .chevron {
+  color: var(--text-muted);
+}
+html.light .controlsSpecimens [data-light-ready] .select-menu {
+  color: var(--text);
+  background-image: none;
+  background-color: var(--surface);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 12px 32px -4px rgba(0, 0, 0, 0.10);
+}
+html.light .controlsSpecimens [data-light-ready] .select-menu::before {
+  display: none;
+}
+html.light .controlsSpecimens [data-light-ready] .select-menu-edge {
+  background: var(--border-subtle);
+}
+html.light .controlsSpecimens [data-light-ready] .select-item {
+  color: var(--text);
+}
+html.light .controlsSpecimens [data-light-ready] .select-item:hover,
+html.light .controlsSpecimens [data-light-ready] .select-item:focus,
+html.light .controlsSpecimens [data-light-ready] .select-item.is-active,
+html.light .controlsSpecimens [data-light-ready] .select-item.show-hover {
+  background: var(--fill);
+  color: var(--text);
+}
+html.light .controlsSpecimens [data-light-ready] .select-search {
+  border-bottom-color: var(--border-subtle);
+}
+html.light .controlsSpecimens [data-light-ready] .select-search .icon {
+  color: var(--text-muted);
+}
+html.light .controlsSpecimens [data-light-ready] .select-search input {
+  color: var(--text);
 }
 

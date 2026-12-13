@@ -68,9 +68,18 @@ function highlights(text: string, tokens: string[]) {
   );
 }
 
+const TOUR_STEPS = 3;
+const STEP_KEYS = [1, 2, 3] as const;
+
 const GuideBubbleSpecimen: React.FC<{ language: Language }> = ({ language }) => {
   const t = translations[language].overlays;
   const [open, setOpen] = useState(true);
+  const [step, setStep] = useState(0);
+  const last = step === TOUR_STEPS - 1;
+  const key = STEP_KEYS[step];
+  const stepTitle = t[('tourStep' + key + 'Title') as 'tourStep1Title'];
+  const stepBody = t[('tourStep' + key + 'Body') as 'tourStep1Body'];
+  const stepHighlight = t[('tourStep' + key + 'Highlight') as 'tourStep1Highlight'];
   const bubbleRef = useRef<HTMLDivElement>(null);
   const edgeId = useId().replace(/:/g, '');
   const [outline, setOutline] = useState('');
@@ -90,12 +99,12 @@ const GuideBubbleSpecimen: React.FC<{ language: Language }> = ({ language }) => 
     const resize = new ResizeObserver(draw);
     resize.observe(bubble);
     return () => resize.disconnect();
-  }, [open, language]);
+  }, [open, language, step]);
 
   return (
     <div className="tour-specimen">
       {open ? (
-        <div className="guide-bubble" ref={bubbleRef} role="dialog" aria-label={t.tourTitle}>
+        <div className="guide-bubble" ref={bubbleRef} role="dialog" aria-label={stepTitle}>
           {outline ? (
             <div
               className="guide-surface"
@@ -117,22 +126,47 @@ const GuideBubbleSpecimen: React.FC<{ language: Language }> = ({ language }) => 
           ) : null}
           <div className="guide-text">
             <div className="guide-header">
-              <p className="guide-title">{t.tourTitle}</p>
+              <p className="guide-title">{stepTitle}</p>
               <button type="button" className="guide-close" aria-label={t.tourClose} onClick={() => setOpen(false)}>
                 <X size={14} strokeWidth={1.5} aria-hidden="true" />
               </button>
             </div>
-            <p className="guide-body">{highlights(t.tourBody, [t.tourHighlight, t.tourMore])}</p>
+            <p className="guide-body">{highlights(stepBody, [stepHighlight])}</p>
           </div>
           <div className="guide-footer">
-            <span className="guide-step">{t.tourStep}</span>
-            <button type="button" className="guide-action" onClick={() => setOpen(false)}>
-              {t.tourAction}
-            </button>
+            <span className="guide-step">{step + 1} / {TOUR_STEPS}</span>
+            <div className="guide-actions">
+              {step > 0 ? (
+                <button type="button" className="guide-back" onClick={() => setStep((n) => n - 1)}>
+                  {t.tourBack}
+                </button>
+              ) : null}
+              <button
+                type="button"
+                className="guide-action"
+                onClick={() => {
+                  if (last) {
+                    setOpen(false);
+                    setStep(0);
+                    return;
+                  }
+                  setStep((n) => n + 1);
+                }}
+              >
+                {last ? t.tourAction : t.tourNext}
+              </button>
+            </div>
           </div>
         </div>
       ) : (
-        <button type="button" className="tour-replay" onClick={() => setOpen(true)}>
+        <button
+          type="button"
+          className="tour-replay"
+          onClick={() => {
+            setStep(0);
+            setOpen(true);
+          }}
+        >
           {t.tourShow}
         </button>
       )}

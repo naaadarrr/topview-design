@@ -159,7 +159,9 @@ function paint(ink: Ink, slot: Slot): React.CSSProperties {
     backgroundImage: 'none',
     color: ink.hex,
     boxShadow: `inset 0 1px 2px rgba(${r}, ${g}, ${b}, ${glow})`,
-  };
+    // Light mode reads this to darken the ink on a white stage (light-mode.css).
+    ['--badge-ink' as string]: ink.hex,
+  } as React.CSSProperties;
 }
 
 function findInk(id: string): Ink | null {
@@ -565,6 +567,7 @@ function StatusBadgePanel({
 const StatusBadgeLab: React.FC<{ language: Language }> = ({ language }) => {
   const t = translations[language].display;
   const [tune, setTune] = useState<Tune>(INITIAL);
+  const [lab] = useState(() => new URLSearchParams(window.location.search).get('lab') === '1');
   const [open, setOpen] = useState(true);
   const [spinning, setSpinning] = useState(false);
   const [pos, setPos] = useState(() => clampPos({ x: window.innerWidth - PANEL_WIDTH - 16, y: 16 }));
@@ -661,7 +664,7 @@ const StatusBadgeLab: React.FC<{ language: Language }> = ({ language }) => {
           ))}
         </div>
       </div>
-      {wide ? null : (
+      {lab && !wide ? (
         <StatusBadgePanel
           inline
           copy={copy}
@@ -680,8 +683,8 @@ const StatusBadgeLab: React.FC<{ language: Language }> = ({ language }) => {
           onResetFill={() => setTune((prev) => withSlot(prev, { fill: INITIAL[prev.wash].fill }))}
           onResetGlow={() => setTune((prev) => withSlot(prev, { glow: INITIAL[prev.wash].glow }))}
         />
-      )}
-      {wide && stageOnScreen ? (
+      ) : null}
+      {lab && wide && stageOnScreen ? (
         <StatusBadgePanel
           copy={copy}
           tune={tune}

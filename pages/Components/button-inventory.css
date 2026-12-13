@@ -18,7 +18,7 @@
   padding: 6px var(--spacing-04);
   border: 0;
   border-radius: var(--radius-pill);
-  background: #242424;
+  background: var(--surface-raised);
   color: rgba(255, 255, 255, 0.92);
   font: inherit;
   font-size: 13px;
@@ -26,7 +26,7 @@
   cursor: pointer;
 }
 .prompt-copy:hover {
-  background: #2f2f2f;
+  background: var(--fill);
 }
 .prompt-copy:focus-visible {
   outline: 2px solid #9452FF;
@@ -64,10 +64,10 @@ html.light .site-docs .prompt-copy:hover {
   line-height: 16px;
   font-weight: 600;
   padding: 1px 7px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   margin-left: var(--spacing-03);
   vertical-align: middle;
-  background: #ffffff12;
+  background: var(--border-subtle);
   color: #ffffffb0;
   border: 1px solid #ffffff22;
 }
@@ -109,7 +109,7 @@ html.light .site-docs .prompt-copy:hover {
   cursor: pointer;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: background-color var(--dur-fast) var(--ease-fast);
 }
 .buttonInventory .cancel-board::before {
   content: "";
@@ -128,7 +128,7 @@ html.light .site-docs .prompt-copy:hover {
 }
 .buttonInventory .cancel-board:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #8A8A8A;
+  box-shadow: 0 0 0 2px var(--text-muted);
 }
 
 
@@ -190,7 +190,7 @@ html.light .site-docs .prompt-copy:hover {
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1), transform 200ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color var(--dur-base) var(--ease-fast), transform var(--dur-base) var(--ease-fast), box-shadow var(--dur-base) var(--ease-fast);
 }
 .buttonInventory .product-button.pricing-ledge:focus-visible {
   outline: 2px solid rgba(255, 255, 255, 0.5);
@@ -201,13 +201,13 @@ html.light .site-docs .prompt-copy:hover {
 .buttonInventory .product-button.neutral-board {
   border-radius: var(--radius-02);
   padding: var(--spacing-03) var(--spacing-05);
-  background: #242424;
+  background: var(--surface-raised);
   font-size: 14px;
   line-height: 20px;
   box-shadow:
     inset 0 1px 0 0 #454547,
     inset 0 -1px 0 0 #202020;
-  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color var(--dur-fast) var(--ease-fast);
 }
 .buttonInventory .product-button.neutral-board:hover { background: var(--fill); }
 .buttonInventory .product-button.ghost-board {
@@ -232,7 +232,7 @@ html.light .site-docs .prompt-copy:hover {
   box-shadow:
     inset 0 1px 0 0 #f87171,
     inset 0 -1px 0 0 #c32222;
-  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color var(--dur-fast) var(--ease-fast);
 }
 .buttonInventory .product-button.danger-board:hover { background-color: #ef4444; }
 .buttonInventory .product-button.danger-board:active { background-color: #dc2626; }
@@ -287,8 +287,8 @@ html.light .site-docs .prompt-copy:hover {
   font-weight: 500;
   text-decoration: none;
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+  transition-timing-function: var(--ease-fast);
+  transition-duration: var(--dur-fast);
 }
 .buttonInventory .product-button.auth-link:hover { text-decoration: underline; }
 
@@ -401,12 +401,12 @@ html.light .site-docs .prompt-copy:hover {
   color: rgba(255, 255, 255, 0.85);
 }
 html.light .buttonInventory .size-table-head {
-  color: #111111;
+  color: var(--text);
   border-bottom-width: 2px;
   border-bottom-color: rgba(0, 0, 0, 0.72);
 }
 html.light .buttonInventory .size-table-row {
-  color: #111111;
+  color: var(--text);
   border-bottom-color: rgba(0, 0, 0, 0.08);
 }
 html.light .buttonInventory .size-table-row code {
@@ -451,8 +451,8 @@ html.light .buttonInventory .size-table-row code {
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   transition:
-    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-    background-image 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    background-color var(--dur-fast) var(--ease-fast),
+    background-image var(--dur-fast) var(--ease-fast);
 }
 .buttonInventory .product-cta::before {
   content: "";
@@ -465,7 +465,7 @@ html.light .buttonInventory .size-table-row code {
   background-image:
     linear-gradient(180deg, rgb(255 255 255 / 0.38) 0%, transparent 48%),
     radial-gradient(75% 65% at 50% 115%, rgb(255 255 255 / 0.42) 0%, transparent 72%);
-  transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity var(--dur-fast) var(--ease-fast);
 }
 .buttonInventory .product-cta:hover {
   background-color: #fff;
@@ -531,5 +531,102 @@ html.light .buttonInventory .size-table-row code {
   .buttonInventory .product-cta::before {
     transition: none;
   }
+}
+
+
+/* Light mode, batch 1. Only under html.light and the [data-light-ready] root; dark values above stay as is.
+   Primary purple and Danger red keep their fills. White inverts to #0A0A0A so it does not vanish on #FFFFFF. */
+html.light .buttonInventory[data-light-ready] .product-button {
+  color: var(--text);
+}
+html.light .buttonInventory[data-light-ready] .product-cta:focus-visible {
+  outline-color: var(--topview-purple);
+}
+html.light .buttonInventory[data-light-ready] .product-cta.cta-white {
+  background-color: var(--text);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 0 #000000;
+}
+html.light .buttonInventory[data-light-ready] .product-cta.cta-white:hover {
+  background-color: var(--text-secondary);
+}
+html.light .buttonInventory[data-light-ready] .product-cta.cta-white:active {
+  background-color: var(--text);
+}
+html.light .buttonInventory[data-light-ready] .product-button.neutral-board {
+  /* Solid gray fill, so it reads apart from the white outlined button next to it. */
+  background: #EFEFEF;
+  color: var(--text);
+  /* Same bevel as the dark Neutral: a light top edge over a fine rim, drawn inward on the gray fill. */
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.09);
+}
+html.light .buttonInventory[data-light-ready] .product-button.neutral-board:hover {
+  background: #E6E6E6;
+}
+html.light .buttonInventory[data-light-ready] .product-button.neutral-board:active {
+  background: #DDDDDD;
+}
+html.light .buttonInventory[data-light-ready] .product-button.neutral-board:focus-visible {
+  outline: 2px solid var(--topview-purple);
+  outline-offset: 2px;
+}
+html.light .buttonInventory[data-light-ready] .cancel-board {
+  --rim-top: 0.2;
+  --rim-bot: 0.14;
+  color: var(--text);
+}
+html.light .buttonInventory[data-light-ready] .cancel-board::before {
+  background: linear-gradient(180deg, rgba(0, 0, 0, var(--rim-top)), rgba(0, 0, 0, var(--rim-bot)) 60%);
+}
+html.light .buttonInventory[data-light-ready] .cancel-board:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+html.light .buttonInventory[data-light-ready] .product-button.ghost-board {
+  color: var(--text);
+}
+html.light .buttonInventory[data-light-ready] .product-button.ghost-board:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+html.light .buttonInventory[data-light-ready] .product-button.ghost-board:focus-visible {
+  outline: 2px solid var(--topview-purple);
+  outline-offset: 2px;
+}
+html.light .buttonInventory[data-light-ready] .product-button.danger-board {
+  color: #FFFFFF;
+}
+html.light .buttonInventory[data-light-ready] .product-button.danger-board:focus-visible {
+  box-shadow:
+    inset 0 1px 0 0 #f87171,
+    inset 0 -1px 0 0 #c32222,
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--tv-danger-ink, #DC2626);
+}
+html.light .buttonInventory[data-light-ready] .product-button.auth-link {
+  color: var(--text);
+}
+html.light .buttonInventory[data-light-ready] .product-button:disabled,
+html.light .buttonInventory[data-light-ready] .product-cta:disabled,
+html.light .buttonInventory[data-light-ready] .cancel-board:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+html.light .buttonInventory[data-light-ready] .size-row {
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+html.light .buttonInventory[data-light-ready] .size-dim-line {
+  border-left-color: var(--text-secondary);
+}
+html.light .buttonInventory[data-light-ready] .size-dim-line::before {
+  border-top-color: var(--text-secondary);
+}
+html.light .buttonInventory[data-light-ready] .size-dim-line::after {
+  border-bottom-color: var(--text-secondary);
+}
+html.light .buttonInventory[data-light-ready] .size-dim-label {
+  color: var(--text-secondary);
 }
 

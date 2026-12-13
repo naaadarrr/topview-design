@@ -27,12 +27,12 @@
   min-height: 420px;
   padding-top: 48px;
   padding-bottom: 48px;
-  background: #101010;
+  background: var(--background);
 }
 
 html.dark .site-docs .overlaySpecimens .stage.is-popover,
 html.light .site-docs .overlaySpecimens .stage.is-popover {
-  background-color: #101010;
+  background-color: var(--background);
 }
 
 .overlaySpecimens .badge {
@@ -40,10 +40,10 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   line-height: 16px;
   font-weight: 600;
   padding: 1px 7px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   margin-left: var(--spacing-03);
   vertical-align: middle;
-  background: #ffffff12;
+  background: var(--border-subtle);
   color: #ffffffb0;
   border: 1px solid #ffffff22;
 }
@@ -75,7 +75,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   cursor: pointer;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: background-color var(--dur-fast) var(--ease-fast);
 }
 
 .overlaySpecimens .overlay-trigger::before {
@@ -97,52 +97,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 
 .overlaySpecimens .overlay-trigger:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #8a8a8a;
-}
-
-/* Board glass popover: BoardPopoverContent (ToolPanel/components/primitives/BoardPopover/index.tsx)
-   with PANEL_OVERLAY_SURFACE_CLASS + PANEL_OVERLAY_EDGE_CLASS + PANEL_OVERLAY_MOTION_CLASS
-   (ToolPanel/constants/panelOverlay.ts), origin/develop b0c5a29.
-   Shell: !overflow-hidden !border-0 rounded-panel (16px) !p-0 text-white; sideOffset 8.
-   Width w-72 and side bottom / align end from MainToolbar/components/FilterMenu/index.tsx. */
-.overlaySpecimens .popover-wrap {
-  position: relative;
-  display: inline-flex;
-}
-
-.overlaySpecimens .share-panel {
-  position: absolute;
-  top: calc(100% + var(--spacing-03));
-  left: 50%;
-  z-index: 50;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-05);
-  width: 288px;
-  margin-left: -144px;
-  padding: var(--spacing-05);
-  border: 0;
-  border-radius: var(--radius-05);
-  background: var(--background);
-  color: #fff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.68),
-    0 10px 24px rgba(0, 0, 0, 0.22);
-  animation: boardPopoverIn var(--dur-slow) var(--ease-enter);
-}
-
-.overlaySpecimens .share-panel::after {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: inherit;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 -1px 0 rgba(217, 237, 254, 0.12),
-    inset 0 1px 0 rgba(217, 237, 254, 0.14);
+  box-shadow: 0 0 0 2px var(--text-muted);
 }
 
 .overlaySpecimens .share-head {
@@ -174,7 +129,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   min-width: 0;
   border: 0;
   border-radius: var(--radius-02);
-  background: #242424;
+  background: var(--surface-raised);
   box-shadow: inset 0 -1px 0 #343434;
   padding-left: var(--spacing-04);
 }
@@ -201,7 +156,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   margin-right: var(--spacing-02);
   padding: 0 10px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: rgba(237, 237, 237, 0.72);
   font: inherit;
@@ -214,283 +169,44 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   color: #ededed;
   background: rgba(255, 255, 255, 0.06);
 }
-@media (max-width: 720px) {
-  .overlaySpecimens .popover-wrap {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-  }
-  .overlaySpecimens .popover-panel,
-  .overlaySpecimens .share-panel {
-    left: 50%;
-    right: auto;
-    width: min(18rem, 100%);
-    margin-left: calc(min(18rem, 100%) / -2);
-  }
-}
 
-.overlaySpecimens .popover-panel {
-  position: absolute;
-  top: calc(100% + var(--spacing-03));
-  right: 0;
-  z-index: 50;
-  width: 18rem;
-  overflow: hidden;
-  border: 0;
-  border-radius: var(--radius-05);
-  padding: 0;
-  color: #fff;
-  outline: none;
-  background-color: transparent;
-  background-image: linear-gradient(to bottom, var(--background) 0%, var(--background) 65%, color-mix(in srgb, var(--background) 68%, transparent) 100%);
-  -webkit-backdrop-filter: blur(40px);
-  backdrop-filter: blur(40px);
-  box-shadow:
-    inset 0px -1px 0px 0px rgba(255, 255, 255, 0.16),
-    0 16px 40px rgba(0, 0, 0, 0.55);
-  transform-origin: top right;
-  /* popover.tsx animate-in fade-in-0 zoom-in-95 slide-in-from-top-2; 250ms cubic-bezier(0.22,1,0.36,1) */
-  animation: boardPopoverIn var(--dur-slow) var(--ease-enter);
+.overlaySpecimens .stage.is-dialog-variants {
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: visible;
+  min-height: 0;
 }
-
-@keyframes boardPopoverIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.95);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .overlaySpecimens .popover-panel,
-  .overlaySpecimens .share-panel {
-    animation: none;
-  }
-}
-
-/* PANEL_OVERLAY_SURFACE_CLASS before: bottom glow */
-.overlaySpecimens .popover-panel::before {
-  pointer-events: none;
-  position: absolute;
-  inset-inline: -80%;
-  bottom: -30%;
-  z-index: 1;
-  height: 90%;
-  background: radial-gradient(ellipse 70% 55% at 50% 100%, rgba(255, 255, 255, 0.45), transparent 70%);
-  filter: blur(48px);
-  content: '';
-}
-
-/* PANEL_OVERLAY_EDGE_CLASS: 1px masked edge, white 6% / 4% / 20% top to bottom */
-.overlaySpecimens .popover-edge {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.2) 100%);
-  -webkit-mask:
-    linear-gradient(#000, #000) content-box,
-    linear-gradient(#000, #000) border-box;
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000, #000) content-box,
-    linear-gradient(#000, #000) border-box;
-  mask-composite: exclude;
-  mask-clip: content-box, border-box;
-}
-
-/* OVERLAY_SCROLL_CLASS: relative z-[2] max-h-[min(480px,...)] p-2. Text size not set by source (待定). */
-.overlaySpecimens .popover-body {
-  position: relative;
-  z-index: 2;
-  max-height: 480px;
-  overflow-y: auto;
-  padding: var(--spacing-03);
-}
-
-.overlaySpecimens .popover-source {
-  margin-top: var(--spacing-02);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  word-break: break-all;
-}
-
-/* Shared Assets rename: SharedAssetRenameDialog.tsx on BoardDialogContent.
-   Primitive defaults (p-6, gap-4, w-full, shadow-lg) plus this caller's overrides. */
-.overlaySpecimens .dialog-dim {
-  position: absolute;
-  inset: 0;
-  background: rgb(0 0 0 / 0.6);
-  z-index: 1;
-}
-
-.overlaySpecimens .dialog-panel {
-  position: relative;
-  isolation: isolate;
-  z-index: 2;
+.overlaySpecimens .dialog-variants {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-06);
   width: 100%;
-  max-width: 28rem;
+}
+@media (max-width: 900px) {
+  .overlaySpecimens .dialog-variants {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Popover specimen uses PANEL_OVERLAY shell; keep share content spacing inside the 8px body. */
+.overlaySpecimens .tv-popover-body.share-body {
+  display: flex;
+  flex-direction: column;
   gap: var(--spacing-05);
-  margin: 0;
-  border: 0;
-  --rim-top: 0.10;
-  --rim-bot: 0.04;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 50%), rgba(23, 23, 23, 0.92);
-  color: #ffffff;
-  padding: var(--spacing-06);
-  border-radius: var(--radius-05);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(3px) saturate(1.1);
-  -webkit-backdrop-filter: blur(3px) saturate(1.1);
 }
-
-.overlaySpecimens .dialog-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, var(--rim-top)), rgba(255, 255, 255, var(--rim-bot)) 60%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-
-.overlaySpecimens .dialog-title {
+.overlaySpecimens .tv-popover-panel .share-title {
   margin: 0;
   font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 22px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-}
-
-.overlaySpecimens .dialog-field {
-  display: grid;
-  gap: var(--spacing-03);
   font-size: 14px;
+  font-weight: 600;
   line-height: 20px;
-  color: #8A8A8A;
+  color: #fff;
 }
-
-.overlaySpecimens .dialog-input {
-  box-sizing: border-box;
-  height: 40px;
-  width: 100%;
+.overlaySpecimens .tv-popover-panel .share-desc {
   margin: 0;
-  padding: 0 var(--spacing-04);
-  border: 0;
-  border-radius: var(--radius-02);
-  background: #242424;
-  color: #ffffff;
-  box-shadow: inset 0 -1px 0 #202020;
-  font: inherit;
   font-size: 14px;
   line-height: 20px;
-  caret-color: #9452FF;
-  outline: none;
-}
-
-.overlaySpecimens .dialog-input:focus {
-  outline: 2px solid #9452ff;
-  outline-offset: 2px;
-}
-
-.overlaySpecimens .dialog-footer {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-  gap: var(--spacing-03);
-  margin-top: var(--spacing-03);
-}
-
-.overlaySpecimens .dialog-cancel {
-  appearance: none;
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 32px;
-  padding: 0 var(--spacing-05);
-  border: 0;
-  border-radius: var(--radius-02);
-  background: #242424;
-  color: #ffffff;
-  box-shadow:
-    inset 0 1px 0 0 #454547,
-    inset 0 -1px 0 0 #202020;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
-  cursor: pointer;
-  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.overlaySpecimens .dialog-cancel:hover {
-  background: var(--fill);
-}
-
-.overlaySpecimens .dialog-save {
-  appearance: none;
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 32px;
-  padding: 0 var(--spacing-05);
-  border: 0;
-  border-radius: var(--radius-02);
-  background-color: rgba(255, 255, 255, 0.86);
-  background-image: none;
-  color: #181818;
-  box-shadow:
-    inset 0 1px 0 0 #fff,
-    inset 0 -1px 0 0 #c4c4c4;
-  font-family: Inter, -apple-system, system-ui, sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
-  letter-spacing: -0.01em;
-  cursor: pointer;
-  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.overlaySpecimens .dialog-save:hover {
-  background-color: #fff;
-}
-
-.overlaySpecimens .dialog-save:disabled,
-.overlaySpecimens .dialog-save:disabled:hover {
-  background-color: rgba(255, 255, 255, 0.86);
-  opacity: 0.4;
-  cursor: default;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .overlaySpecimens .dialog-cancel,
-  .overlaySpecimens .dialog-save {
-    transition: none;
-  }
-}
-
-.overlaySpecimens .dialog-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 64px 48px;
-  pointer-events: none;
-}
-
-.overlaySpecimens .dialog-layer .dialog-panel {
-  pointer-events: auto;
+  color: rgba(237, 237, 237, 0.55);
 }
 
 .overlaySpecimens .state-label {
@@ -503,18 +219,6 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 .overlaySpecimens .stage.is-pair {
   align-items: stretch;
   justify-content: center;
-}
-
-/* Product confirm widths: ConfirmDialog 380px, CostConfirmDialog 400px. */
-.overlaySpecimens .stage.is-pair .drama-confirm-stage {
-  grid-template-columns: 380px 400px;
-  justify-content: center;
-}
-
-@media (max-width: 900px) {
-  .overlaySpecimens .stage.is-pair .drama-confirm-stage {
-    grid-template-columns: minmax(0, 400px);
-  }
 }
 
 /* FilterMenu sections from Board toolbar, b0c5a29: Rating, Date, Source, Creator.
@@ -567,7 +271,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   color: rgb(255 255 255 / 0.5);
   font-size: 11px;
   font-weight: 500;
-  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color var(--dur-fast) var(--ease-fast), color var(--dur-fast) var(--ease-fast);
 }
 .overlaySpecimens .date-filter-op-trigger:hover,
 .overlaySpecimens .date-filter-op-trigger.is-on {
@@ -655,7 +359,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   color: rgb(255 255 255 / 0.6);
   font-size: 11px;
   text-align: left;
-  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color var(--dur-fast) var(--ease-fast), color var(--dur-fast) var(--ease-fast);
 }
 .overlaySpecimens .date-filter-creator:hover {
   background: rgb(255 255 255 / 0.1);
@@ -673,7 +377,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   place-items: center;
   width: 20px;
   height: 20px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: #10b981;
   color: #fff;
   font-size: 10px;
@@ -714,7 +418,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   background: rgb(255 255 255 / 0.05);
   color: rgb(255 255 255 / 0.6);
   font-size: 11px;
-  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all var(--dur-fast) var(--ease-fast);
 }
 .overlaySpecimens .date-filter-preset:hover {
   background: rgb(255 255 255 / 0.1);
@@ -731,7 +435,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   .overlaySpecimens .date-filter-creator { transition: none; }
 }
 
-/* Bot memory tour. Values from aigc-web-turbo GuideBubble/index.module.css.
+/* Tour. Values from aigc-web-turbo GuideBubble/index.module.css.
    The box and arrow are one outline. An overlay, not a glass material. Not locked. */
 .overlaySpecimens .stage.is-tour {
   min-height: 0;
@@ -755,7 +459,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   min-width: 240px;
   max-width: min(320px, 100%);
   padding: var(--spacing-05);
-  border-radius: 18px;
+  border-radius: var(--radius-05);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: #b3b3b3;
 }
@@ -794,7 +498,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   margin: calc(var(--spacing-01) * -1) calc(var(--spacing-01) * -1) 0 0;
   padding: var(--spacing-01);
   border: 0;
-  border-radius: var(--radius-02);
+  border-radius: var(--radius-pill, 999px);
   background: transparent;
   color: rgb(255 255 255 / 0.6);
   cursor: pointer;
@@ -818,6 +522,25 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   font-size: 11px;
   line-height: 1;
   font-weight: 500;
+}
+.overlaySpecimens .guide-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-03);
+}
+.overlaySpecimens .guide-back {
+  height: 24px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.overlaySpecimens .guide-back:hover {
+  color: rgb(255 255 255 / 0.9);
 }
 .overlaySpecimens .guide-action {
   height: 24px;
@@ -880,4 +603,234 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+}
+
+/* Cover guide. A generic cover, title and body card with three steps. Foundation tokens only. */
+.overlaySpecimens .cover-tour {
+  position: relative;
+  box-sizing: border-box;
+  width: min(520px, 100%);
+  padding: var(--spacing-03);
+  border-radius: var(--radius-06);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  color: #ffffff;
+}
+.overlaySpecimens .cover-tour-cover {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  border-radius: var(--radius-04);
+  background: var(--background);
+  border: 1px solid var(--border-subtle);
+}
+.overlaySpecimens .cover-tour-block {
+  position: absolute;
+  border-radius: var(--radius-02);
+  background: var(--fill);
+  border: 1px solid var(--border-subtle);
+  transition:
+    left var(--dur-base) var(--ease-fast),
+    top var(--dur-base) var(--ease-fast),
+    width var(--dur-base) var(--ease-fast),
+    height var(--dur-base) var(--ease-fast),
+    background-color var(--dur-base) var(--ease-fast);
+}
+.overlaySpecimens .cover-tour-block.is-a { left: 20%; top: 24%; width: 60%; height: 52%; }
+.overlaySpecimens .cover-tour-block.is-b { left: 50%; top: 50%; width: 0; height: 0; border-color: transparent; background: var(--surface); }
+.overlaySpecimens .cover-tour-block.is-c { left: 50%; top: 50%; width: 0; height: 0; border-color: transparent; background: var(--surface); }
+.overlaySpecimens .cover-tour-cover[data-step="2"] .is-a { left: 12%; top: 24%; width: 34%; height: 52%; }
+.overlaySpecimens .cover-tour-cover[data-step="2"] .is-b { left: 52%; top: 24%; width: 36%; height: 52%; background: var(--surface); border-color: var(--border-strong); }
+.overlaySpecimens .cover-tour-cover[data-step="3"] .is-a { left: 12%; top: 20%; width: 76%; height: 16%; }
+.overlaySpecimens .cover-tour-cover[data-step="3"] .is-b { left: 12%; top: 42%; width: 76%; height: 16%; background: var(--surface); border-color: var(--border-strong); }
+.overlaySpecimens .cover-tour-cover[data-step="3"] .is-c { left: 12%; top: 64%; width: 48%; height: 16%; background: var(--surface); border-color: var(--border-strong); }
+.overlaySpecimens .cover-tour-close {
+  position: absolute;
+  top: var(--spacing-05);
+  right: var(--spacing-05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  color: rgb(255 255 255 / 0.4);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-fast), color var(--dur-fast) var(--ease-fast);
+}
+.overlaySpecimens .cover-tour-close:hover { background: rgb(255 255 255 / 0.1); color: rgb(255 255 255 / 0.7); }
+.overlaySpecimens .cover-tour-copy {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-06) var(--spacing-05) var(--spacing-05);
+  text-align: center;
+}
+.overlaySpecimens .cover-tour-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+.overlaySpecimens .cover-tour-body {
+  margin: var(--spacing-04) 0 0;
+  min-height: calc(14px * 1.3 * 2);
+  max-width: 400px;
+  font-size: 14px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.55);
+}
+.overlaySpecimens .cover-tour-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-03) var(--spacing-03);
+}
+.overlaySpecimens .cover-tour-dots {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-02);
+}
+.overlaySpecimens .cover-tour-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--fill);
+  cursor: pointer;
+  transition: width var(--dur-fast) var(--ease-fast), background-color var(--dur-fast) var(--ease-fast);
+}
+.overlaySpecimens .cover-tour-dot:hover { background: rgba(255, 255, 255, 0.4); }
+.overlaySpecimens .cover-tour-dot.is-active { width: 12px; background: #ffffff; }
+.overlaySpecimens .cover-tour-cta {
+  height: 36px;
+  padding: 0 var(--spacing-05);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: var(--background);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity var(--dur-fast) var(--ease-fast);
+}
+.overlaySpecimens .cover-tour-cta:hover { opacity: 0.88; }
+.overlaySpecimens .cover-tour-close:focus-visible,
+.overlaySpecimens .cover-tour-dot:focus-visible,
+.overlaySpecimens .cover-tour-cta:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlaySpecimens .cover-tour-block,
+  .overlaySpecimens .cover-tour-dot,
+  .overlaySpecimens .cover-tour-cta,
+  .overlaySpecimens .cover-tour-close { transition: none; }
+}
+
+/* Modal specimen content. The shell is registry/modal.css. Foundation tokens only. */
+.overlaySpecimens .stage.is-modal { min-height: 640px; }
+/* Modal showcase stages keep the shared .stage fill; the specimen backdrop stays transparent so it does not dim the stage. */
+.overlaySpecimens .stage.is-modal .tv-modal-backdrop {
+  background: transparent;
+}
+.overlaySpecimens .modal-section-label {
+  margin: 0 0 var(--spacing-03);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+.overlaySpecimens .modal-section-label.is-spaced { margin-top: var(--spacing-05); }
+.overlaySpecimens .modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-02);
+}
+.overlaySpecimens .modal-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-04);
+  width: 100%;
+  padding: var(--spacing-04);
+  border: 0;
+  border-radius: var(--radius-04);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-fast);
+}
+.overlaySpecimens .modal-row:hover,
+.overlaySpecimens .modal-row.is-selected { background: var(--fill); }
+.overlaySpecimens .modal-row-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--spacing-08);
+  height: var(--spacing-08);
+  border-radius: var(--radius-02);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+.overlaySpecimens .modal-row-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.overlaySpecimens .modal-row-title { font-size: 14px; font-weight: 600; line-height: 20px; color: var(--text); }
+.overlaySpecimens .modal-row-tags { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+.overlaySpecimens .modal-row-body {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.overlaySpecimens .modal-row-check { flex-shrink: 0; color: var(--text); }
+.overlaySpecimens .modal-selected {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-03);
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.overlaySpecimens .modal-selected-label { color: var(--text-muted); white-space: nowrap; }
+.overlaySpecimens .modal-selected-name {
+  overflow: hidden;
+  color: var(--text);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.overlaySpecimens .modal-actions { display: flex; align-items: center; gap: var(--spacing-03); }
+.overlaySpecimens .modal-actions .product-button,
+.overlaySpecimens .modal-actions .product-cta {
+  height: var(--spacing-07);
+  padding: 0 var(--spacing-05);
+  font-size: 14px;
+  line-height: 20px;
+}
+.overlaySpecimens .modal-row:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlaySpecimens .modal-row { transition: none; }
 }

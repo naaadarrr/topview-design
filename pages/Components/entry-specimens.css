@@ -10,7 +10,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: var(--spacing-04);
 }
 
 .controlsSpecimens .entry-name {
@@ -24,11 +24,11 @@
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-03);
   margin: 0;
   font-size: 14px;
   line-height: 20px;
-  color: #8a8a8a;
+  color: var(--text-muted);
 }
 
 .controlsSpecimens .crumb button {
@@ -63,20 +63,57 @@
   flex: none;
 }
 
-/* NoData: 120px icon, 14px line, 16px under the icon. */
+/* Board empty icon: 56px glass tile, 16px radius, 24px glyph, 14px line 16px under the tile. */
 .controlsSpecimens .empty-nodata {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.controlsSpecimens .empty-nodata img {
-  width: 120px;
-  height: 120px;
+.controlsSpecimens .empty-board-icon {
+  position: relative;
+  display: flex;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-05);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.08) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.controlsSpecimens .empty-board-icon::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 120%, rgba(255, 255, 255, 0.12), transparent 68%);
+}
+
+.controlsSpecimens .empty-board-icon svg {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.controlsSpecimens .empty-board-icon-edge {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  -webkit-mask-composite: xor;
+  mask-clip: content-box, border-box;
+  mask-composite: exclude;
+  mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.04) 60%, rgba(255, 255, 255, 0.16) 100%);
 }
 
 .controlsSpecimens .empty-nodata p {
-  margin: 16px 0 0;
+  margin: var(--spacing-05) 0 0;
   font-size: 14px;
   line-height: 20px;
   font-weight: 400;
@@ -86,8 +123,8 @@
 /* ImageUploadBase tile, and the dashed frame while a file is over the area. */
 .controlsSpecimens .drop-frame {
   border: 2px dashed transparent;
-  border-radius: 8px;
-  padding: 4px;
+  border-radius: var(--radius-02);
+  padding: var(--spacing-02);
 }
 
 .controlsSpecimens .drop-frame.is-drag {
@@ -102,10 +139,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 0 8px;
+  gap: var(--spacing-02);
+  padding: 0 var(--spacing-03);
   border: 1px dashed rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
+  border-radius: var(--radius-04);
   background: rgba(255, 255, 255, 0.05);
   color: rgba(255, 255, 255, 0.4);
   cursor: pointer;
@@ -130,7 +167,7 @@
 
 .controlsSpecimens .drop-label {
   display: grid;
-  padding: 0 4px;
+  padding: 0 var(--spacing-02);
   font-size: 10px;
   line-height: 12px;
   text-align: center;
@@ -141,7 +178,7 @@
 }
 
 .controlsSpecimens .drop-rest {
-  color: #8a8a8a;
+  color: var(--text-muted);
 }
 
 .controlsSpecimens .drop-hover,

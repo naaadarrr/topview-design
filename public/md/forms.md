@@ -1,6 +1,6 @@
 # Forms
 
-Forms covers field, title field, select, search select, segment, switch, checkbox, and radio.
+Forms is split into Fields and Choices. Fields covers field, input, search, select, searchable select, segment, and upload. Choices covers checkbox, switch, radio, and slider.
 
 ## Switch
 
@@ -102,4 +102,4 @@ MentionReferenceMenu is 286px wide. The icon is 16px. Row gap is 8px. Padding is
 
 ### Example
 
-The search select specimen is https://topview-design.vercel.app/#components-controls/controls-search-select.
+The search select specimen is on the Select page: https://topview-design.vercel.app/#components-controls/controls-select.

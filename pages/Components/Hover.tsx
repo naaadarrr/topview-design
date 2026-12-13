@@ -42,26 +42,12 @@ interface HoverProps {
 }
 
 // Rendered inside Overlays > Hover card; sub-blocks use small labels, not page headings.
-const SubLabel: React.FC<{ title: string }> = ({ title }) => (
-  <h4 className="font-sans text-[14px] leading-[20px] font-semibold text-white/70 mb-4">{title}</h4>
-);
-
 const Hover: React.FC<HoverProps> = ({ language }) => {
   const t = translations[language].hover;
 
   return (
     <div className="hoverSpecimens space-y-12">
-      <HoverPrompt language={language} />
-
       <section>
-        <SubLabel title={t.ruleLabel} />
-        <p className="font-sans text-[16px] leading-[22px] text-white max-w-2xl">
-          {t.rule}
-        </p>
-      </section>
-
-      <section>
-        <SubLabel title={t.samplesLabel} />
         <div className="stage">
           <div className="row samples">
             <button type="button" className="hover-seedance" aria-label={t.seedanceTitle} />

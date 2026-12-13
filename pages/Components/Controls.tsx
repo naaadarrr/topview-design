@@ -2,15 +2,19 @@ import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } f
 import { Language, translations } from '../../translations';
 import './controls-specimens.css';
 import './product-specimens.css';
+import Upload from './Upload';
 
 interface ControlsProps {
   language: Language;
 }
 
-const SectionHeading: React.FC<{ title: string }> = ({ title }) => (
-  <h3 className="site-h3 mb-6">
-    {title}
-  </h3>
+const SectionHeading: React.FC<{ title: string; note?: string }> = ({ title, note }) => (
+  <>
+    <h3 className={note ? 'site-h3 mb-2' : 'site-h3 mb-6'}>{title}</h3>
+    {note ? (
+      <p className="mb-6 max-w-xl font-sans text-[14px] leading-[20px] text-white/60">{note}</p>
+    ) : null}
+  </>
 );
 
 const CheckIcon = () => (
@@ -89,13 +93,13 @@ const SearchIcon = () => (
 
 const SearchField: React.FC<{
   placeholder: string;
-  shortcut: string;
+  shortcut?: string;
   defaultValue?: string;
   disabled?: boolean;
   showFocus?: boolean;
   inputRef?: React.Ref<HTMLInputElement>;
 }> = ({ placeholder, shortcut, defaultValue = '', disabled = false, showFocus = false, inputRef }) => (
-  <label className={`search-field${disabled ? ' is-disabled' : ''}${showFocus ? ' show-focus' : ''}`}>
+  <label className={`search-field${shortcut ? '' : ' no-shortcut'}${disabled ? ' is-disabled' : ''}${showFocus ? ' show-focus' : ''}`}>
     <SearchIcon />
     <input
       ref={inputRef}
@@ -106,11 +110,13 @@ const SearchField: React.FC<{
       tabIndex={disabled || showFocus ? -1 : undefined}
       aria-label={placeholder}
     />
-    <kbd aria-hidden="true">
-      {[...shortcut].map((glyph, index) => (
-        <span key={`${glyph}-${index}`} className={'⌘⌥⌃⇧'.includes(glyph) ? 'is-symbol' : undefined}>{glyph}</span>
-      ))}
-    </kbd>
+    {shortcut ? (
+      <kbd aria-hidden="true">
+        {[...shortcut].map((glyph, index) => (
+          <span key={`${glyph}-${index}`} className={'⌘⌥⌃⇧'.includes(glyph) ? 'is-symbol' : undefined}>{glyph}</span>
+        ))}
+      </kbd>
+    ) : null}
   </label>
 );
 
@@ -179,6 +185,45 @@ const BoardSwitch: React.FC<{
 
 const OPTIONS = ['selectOptionA', 'selectOptionB', 'selectOptionC'] as const;
 
+const CheckedSelect: React.FC<{
+  labels: Record<(typeof OPTIONS)[number] | 'selectLabel', string>;
+}> = ({ labels }) => {
+  const [open, setOpen] = useState(true);
+  const [value, setValue] = useState<(typeof OPTIONS)[number]>('selectOptionA');
+  return (
+    <div>
+      <div className="select-label">{labels.selectLabel}</div>
+      <button
+        type="button"
+        className="select-trigger"
+        data-state={open ? 'open' : 'closed'}
+        onClick={() => setOpen((next) => !next)}
+      >
+        <span>{labels[value]}</span>
+        <ChevronDown />
+      </button>
+      {open && (
+        <div className="select-menu is-below-trigger">
+          <span className="select-menu-edge" aria-hidden />
+          <div className="select-menu-body">
+            {OPTIONS.map((option) => (
+              <button
+                key={option}
+                type="button"
+                className={`select-item select-item-check${option === value ? ' is-active' : ''}`}
+                onClick={() => setValue(option)}
+              >
+                <span>{labels[option]}</span>
+                {option === value ? <CheckIcon /> : null}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
 const DefaultSelect: React.FC<{
   labels: Record<(typeof OPTIONS)[number] | 'selectLabel', string>;
 }> = ({ labels }) => {
@@ -197,7 +242,7 @@ const DefaultSelect: React.FC<{
         <ChevronDown />
       </button>
       {open && (
-        <div className="select-menu" style={{ marginTop: 8 }}>
+        <div className="select-menu is-below-trigger">
           <span className="select-menu-edge" aria-hidden />
           <div className="select-menu-body">
             {OPTIONS.map((option) => (
@@ -220,45 +265,53 @@ const DefaultSelect: React.FC<{
   );
 };
 
-const SEGMENTED = ['segmentBoard', 'segmentInspirations', 'segmentDocuments'] as const;
+const SEGMENTED = ['segmentOverview', 'segmentActivity', 'segmentFiles', 'segmentSettings'] as const;
 
 const SegmentedTabs: React.FC<{ labels: Record<(typeof SEGMENTED)[number], string>; ariaLabel: string }> = ({
   labels,
   ariaLabel,
 }) => {
-  const [value, setValue] = useState<(typeof SEGMENTED)[number]>('segmentBoard');
-  const btnRefs = useRef<Partial<Record<(typeof SEGMENTED)[number], HTMLButtonElement | null>>>({});
-  const pillRef = useRef<HTMLSpanElement>(null);
-  const first = useRef(true);
+  const [value, setValue] = useState<(typeof SEGMENTED)[number]>('segmentOverview');
+  const listRef = useRef<HTMLDivElement>(null);
+  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
 
   useLayoutEffect(() => {
-    const tab = btnRefs.current[value];
-    const pill = pillRef.current;
-    if (!tab || !pill) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    pill.style.transition = first.current || reduce ? 'none' : '';
-    first.current = false;
-    pill.style.width = `${tab.offsetWidth}px`;
-    pill.style.transform = `translateX(${tab.offsetLeft}px)`;
-  }, [value, labels]);
+    const list = listRef.current;
+    if (!list) return;
+    const update = () => {
+      const active = list.querySelector<HTMLButtonElement>(`[data-tab-id="${value}"]`);
+      if (!active) return;
+      setIndicator({ left: active.offsetLeft, width: active.offsetWidth });
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [value]);
 
   return (
-    <div className="seg-list" role="tablist" aria-label={ariaLabel}>
-      <span className="seg-pill" ref={pillRef} aria-hidden />
+    <div ref={listRef} className="home-mode-tabs" role="tablist" aria-label={ariaLabel}>
+      <span aria-hidden="true" className="home-mode-edge is-soft" />
+      {indicator ? (
+        <span
+          aria-hidden="true"
+          className="home-mode-indicator"
+          style={{ left: indicator.left, width: indicator.width }}
+        >
+          <span aria-hidden="true" className="home-mode-edge" />
+        </span>
+      ) : null}
       {SEGMENTED.map((id) => (
         <button
           key={id}
-          ref={(el) => {
-            btnRefs.current[id] = el;
-          }}
           type="button"
           role="tab"
+          data-tab-id={id}
           aria-selected={value === id}
-          className={`seg-tab${value === id ? ' is-active' : ''}`}
+          className={`home-mode-tab${value === id ? ' is-active' : ''}`}
           onClick={() => setValue(id)}
         >
-          <span className="seg-face">{labels[id]}</span>
-          <span className="seg-edge" aria-hidden />
+          {labels[id]}
         </button>
       ))}
     </div>
@@ -428,7 +481,7 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
   const [sliderSm, setSliderSm] = useState(2);
   const [proof, setProof] = useState('');
   const [keepCopy, setKeepCopy] = useState(true);
-  const [resolution, setResolution] = useState<'720' | '1080'>('1080');
+  const [resolution, setResolution] = useState<'compact' | 'comfortable'>('comfortable');
   const [menuQuery, setMenuQuery] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
 
@@ -445,9 +498,10 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
 
   return (
     <div className="controlsSpecimens space-y-24">
-      <div>
-        <div className="space-y-24">
-      <section id="controls-field" className="scroll-mt-8">
+      <div className="space-y-24">
+        <h2 className="site-h2">{t.fieldsTitle}</h2>
+
+      <section id="controls-field" className="scroll-mt-8" data-light-ready="">
         <SectionHeading title={t.fieldTitle} />
         <div className="stage">
           <div className="field-stack">
@@ -455,6 +509,10 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
               <input className="login-input" type="email" placeholder="Email" aria-label="Email" />
               <PasswordField showLabel={t.passwordShow} hideLabel={t.passwordHide} />
             </div>
+          </div>
+        </div>
+        <div className="stage component-module-gap">
+          <div className="field-stack">
             <div className="form-field">
               <label className="form-field-label" htmlFor="activity-proof">{t.textareaLabel}</label>
               <input
@@ -480,53 +538,69 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
       <section id="controls-search" className="scroll-mt-8">
         <SectionHeading title={t.searchTitle} />
         <div className="stage">
-          <div className="row">
-            <figure>
-              <div className="state-label">{t.stateDefault}</div>
-              <SearchField
-                placeholder={t.searchPlaceholder}
-                shortcut={t.searchShortcut}
-                inputRef={searchRef}
-              />
-            </figure>
-            <figure>
-              <div className="state-label">{t.stateFocus}</div>
-              <SearchField placeholder={t.searchPlaceholder} shortcut={t.searchShortcut} showFocus />
-            </figure>
-            <figure>
-              <div className="state-label">{t.stateDisabled}</div>
-              <SearchField placeholder={t.searchPlaceholder} shortcut={t.searchShortcut} defaultValue={t.searchFilled} disabled />
-            </figure>
-          </div>
+          <SearchField
+            placeholder={t.searchPlaceholder}
+            shortcut={t.searchShortcut}
+            inputRef={searchRef}
+          />
+        </div>
+        <div className="stage component-module-gap">
+          <SearchField placeholder={t.searchPlaceholder} />
         </div>
       </section>
 
-      <section id="controls-select" className="scroll-mt-8">
+      <section id="controls-select" className="scroll-mt-8" data-light-ready="">
         <SectionHeading title={t.selectTitle} />
         <div className="stage stage-open">
-          <div className="row" style={{ alignItems: 'flex-start', gap: 28 }}>
-            <div>
-              <div className="state-label">{t.stateDefault}</div>
-              <div>
-                <div className="select-label">{t.selectLabel}</div>
-                <button type="button" className="select-trigger" tabIndex={-1}>
-                  <span>{t.selectOptionA}</span>
-                  <ChevronDown />
-                </button>
-              </div>
-            </div>
-            <div>
-              <div className="state-label">{t.stateOpen}</div>
-              <DefaultSelect
-                labels={{
-                  selectLabel: t.selectLabel,
-                  selectOptionA: t.selectOptionA,
-                  selectOptionB: t.selectOptionB,
-                  selectOptionC: t.selectOptionC,
-                }}
-              />
-            </div>
+          <DefaultSelect
+            labels={{
+              selectLabel: t.selectLabel,
+              selectOptionA: t.selectOptionA,
+              selectOptionB: t.selectOptionB,
+              selectOptionC: t.selectOptionC,
+            }}
+          />
+        </div>
+        <div className="stage stage-open component-module-gap">
+          <div>
+            <CheckedSelect
+              labels={{
+                selectLabel: t.selectLabel,
+                selectOptionA: t.selectOptionA,
+                selectOptionB: t.selectOptionB,
+                selectOptionC: t.selectOptionC,
+              }}
+            />
           </div>
+        </div>
+
+        <div className="stage stage-open component-module-gap">
+          <div>
+          <SearchSelect
+            placeholder={t.searchSelectPlaceholder}
+            empty={t.searchSelectEmpty}
+            query={menuQuery}
+            onQuery={setMenuQuery}
+            options={[
+              t.searchAll,
+              t.searchProjects,
+              t.searchDocuments,
+              t.searchImages,
+              t.searchMedia,
+              t.searchArchive,
+            ]}
+          />
+          </div>
+        </div>
+        <div className="stage stage-open component-module-gap">
+          <figure>
+            <SearchSelect
+              placeholder={t.searchSelectPlaceholder}
+              empty={t.searchSelectEmpty}
+              query={t.searchSelectMiss}
+              options={[]}
+            />
+          </figure>
         </div>
       </section>
 
@@ -536,49 +610,23 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
           <SegmentedTabs
             ariaLabel={t.segmentTitle}
             labels={{
-              segmentBoard: t.segmentBoard,
-              segmentInspirations: t.segmentInspirations,
-              segmentDocuments: t.segmentDocuments,
+              segmentOverview: t.segmentOverview,
+              segmentActivity: t.segmentActivity,
+              segmentFiles: t.segmentFiles,
+              segmentSettings: t.segmentSettings,
             }}
           />
         </div>
       </section>
 
-      <section id="controls-search-select" className="scroll-mt-8">
-        <SectionHeading title={t.searchSelectTitle} />
-        <div className="stage stage-open">
-          <div className="row" style={{ alignItems: 'flex-start' }}>
-            <figure>
-              <div className="state-label">{t.stateDefault}</div>
-              <SearchSelect
-                placeholder={t.searchSelectPlaceholder}
-                empty={t.searchSelectEmpty}
-                query={menuQuery}
-                onQuery={setMenuQuery}
-                options={[
-                  t.segmentBoard,
-                  t.segmentInspirations,
-                  t.segmentDocuments,
-                  t.searchImage,
-                  t.searchVideo,
-                  t.searchAudio,
-                ]}
-              />
-            </figure>
-            <figure>
-              <div className="state-label">{t.searchSelectEmpty}</div>
-              <SearchSelect
-                placeholder={t.searchSelectPlaceholder}
-                empty={t.searchSelectEmpty}
-                query={t.searchSelectMiss}
-                options={[]}
-              />
-            </figure>
-          </div>
-        </div>
+      <section id="controls-upload" className="scroll-mt-8">
+        <SectionHeading title={translations[language].upload.title} />
+        <Upload language={language} />
       </section>
-        </div>
       </div>
+
+      <div className="space-y-24">
+        <h2 className="site-h2">{t.choicesTitle}</h2>
 
       <section id="controls-checkbox" className="scroll-mt-8">
         <SectionHeading title={t.checkboxTitle} />
@@ -604,14 +652,14 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
             <span className="radio-field-label">{t.radioLabel}</span>
             <div className="radio-group" role="radiogroup" aria-label={t.radioLabel}>
               <RadioOption
-                selected={resolution === '720'}
-                label={t.radio720}
-                onSelect={() => setResolution('720')}
+                selected={resolution === 'compact'}
+                label={t.radioCompact}
+                onSelect={() => setResolution('compact')}
               />
               <RadioOption
-                selected={resolution === '1080'}
-                label={t.radio1080}
-                onSelect={() => setResolution('1080')}
+                selected={resolution === 'comfortable'}
+                label={t.radioComfortable}
+                onSelect={() => setResolution('comfortable')}
               />
             </div>
           </div>
@@ -628,41 +676,10 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
           </div>
         </div>
       </section>
-
-      <section id="controls-audio" className="scroll-mt-8">
-        <SectionHeading title={t.audioTitle} />
-        <div className="stage" style={{ alignItems: 'stretch' }}>
-          <div className="audio-row">
-            <div className="audio-preview">
-              <button type="button" className="audio-preview-btn" aria-label={t.audioPlay}>
-                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
-              </button>
-            </div>
-            <div className="audio-wave" aria-hidden="true">
-              <svg viewBox="0 0 960 160" preserveAspectRatio="none">
-                {Array.from({ length: 80 }, (_, index) => {
-                  const peak = 0.2 + ((index * 37) % 50) / 70;
-                  const h = Math.max(2, peak * 152);
-                  return (
-                    <rect
-                      key={index}
-                      x={index * 12}
-                      y={80 - h / 2}
-                      width={3}
-                      height={h}
-                      rx={1}
-                      fill={index < 28 ? 'rgba(148,82,255,0.85)' : 'currentColor'}
-                    />
-                  );
-                })}
-              </svg>
-            </div>
-          </div>
-        </div>
-      </section>
+      </div>
 
     </div>
-  );
+  )
 };
 
 export default Controls;

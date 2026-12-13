@@ -16,7 +16,7 @@
   padding: var(--spacing-02) 6px;
   border: 1px solid #4e4e52;
   background: transparent;
-  border-radius: 5px;
+  border-radius: var(--radius-01);
   min-width: 0;
 }
 .displaySpecimens .model-tag span {
@@ -40,7 +40,7 @@
   justify-content: center;
   white-space: nowrap;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 6px var(--spacing-04);
   font: inherit;
   font-size: 14px;
@@ -49,7 +49,7 @@
   color: rgba(255, 255, 255, 0.7);
   background: transparent;
   cursor: pointer;
-  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color var(--dur-fast) var(--ease-fast), color var(--dur-fast) var(--ease-fast);
 }
 .displaySpecimens .voice-tab[data-state='active'] {
   background: #fff;
@@ -76,7 +76,6 @@
   align-items: center;
   gap: var(--spacing-03);
   overflow-x: auto;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   padding: var(--spacing-03) var(--spacing-05);
   scrollbar-width: none;
 }
@@ -103,7 +102,7 @@
   font-size: 14px;
   font-weight: 500;
   line-height: 1;
-  color: #8a8a8a;
+  color: var(--text-muted);
   cursor: pointer;
   transition: color 180ms ease, background-color 180ms ease;
 }
@@ -320,7 +319,7 @@
 .displaySpecimens .avatar {
   display: block;
   flex-shrink: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 .displaySpecimens .avatar.is-user {
   background: linear-gradient(to bottom right, #facc15, #fb923c, #ef4444, #a855f7);
@@ -367,7 +366,7 @@
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
-  color: #8a8a8a;
+  color: var(--text-muted);
 }
 .displaySpecimens .dock-row:focus-visible {
   outline: 2px solid rgba(255, 255, 255, 0.35);
@@ -493,7 +492,7 @@
   align-items: center;
   height: 16px;
   padding: 0 var(--spacing-03);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-family: "Instrument Sans", sans-serif;
   font-size: 12px;
   font-weight: 500;
@@ -509,3 +508,37 @@
   }
 }
 
+
+
+/* Avatar group: stacked 32px circles, 4px overlap, 2px ring in the stage ground, overflow chip last. */
+.displaySpecimens .avatar-group {
+  display: flex;
+  align-items: center;
+}
+.displaySpecimens .avatar-group > .avatar.avatar-group-item,
+.displaySpecimens .avatar-group > .avatar-group-more {
+  position: relative;
+  box-shadow: 0 0 0 2px var(--background);
+}
+.displaySpecimens .avatar-group > * + * {
+  margin-left: calc(var(--spacing-02) * -1);
+}
+.displaySpecimens .avatar-group-item.tone-1 {
+  background: linear-gradient(to bottom right, #a855f7, #ef4444);
+}
+.displaySpecimens .avatar-group-item.tone-2 {
+  background: linear-gradient(to bottom right, #fb923c, #a855f7);
+}
+.displaySpecimens .avatar-group-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+}

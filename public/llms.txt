@@ -25,7 +25,7 @@ Read in this order.
 - [Buttons](https://topview-design.vercel.app/md/buttons.md): Buttons lists the 7 variants, the heights 32, 36, 40, and 48, and the 8px radius.
 - [Overlays](https://topview-design.vercel.app/md/overlays.md): Overlays covers dropdown menu, popover, tooltip, dialog, tour, and hover on dark product surfaces.
 - [Display](https://topview-design.vercel.app/md/display.md): Display covers badge, tag, avatar, card, and tab specs already in the product.
-- [Toast](https://topview-design.vercel.app/md/toast.md): Toast places feedback at the top of the page and keeps the two skeleton fills separate.
+- [Toast](https://topview-design.vercel.app/md/toast.md): Toast places feedback at the top of the page. Skeleton is drawn from the content's own layout with a white 4.5% fill and a slow shimmer.
 
 Optional MCP: https://topview-design.vercel.app/mcp
 Tools: list_sections, get_section, search_docs.

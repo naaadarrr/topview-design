@@ -12,8 +12,24 @@ interface SidebarProps {
   brandLine?: BrandLine;
 }
 
+const SUB_ALIASES: Record<string, string> = {
+  'display-subtool': 'display-tabs',
+  'display-home-tabs': 'display-tabs',
+  'glass-alert-d': 'glass-alert',
+  'overlays-confirm-drama': 'overlays-dialog',
+  'overlays-confirm-drama-spec': 'overlays-dialog',
+};
+
+const sectionForNav = (subId: string | null | undefined): string | null => {
+  if (!subId) return null;
+  if (SUB_ALIASES[subId]) return SUB_ALIASES[subId];
+  if (subId.startsWith('overlays-dialog')) return 'overlays-dialog';
+  return subId;
+};
+
 const Sidebar: React.FC<SidebarProps> = ({
   activeId,
+  activeSubId,
   onNavigate,
   language,
   brandLine = 'topview',
@@ -60,12 +76,26 @@ const Sidebar: React.FC<SidebarProps> = ({
                   {getLabel(item.id, item.label)}
                 </p>
                 {(item.children ?? []).map((page) => {
-                  const isActive = activeId === page.id;
+                  if (page.heading) {
+                    return (
+                      <p
+                        key={page.id}
+                        className="nav-category-label font-sans px-3 text-[16px] leading-[22px]"
+                      >
+                        {page.label}
+                      </p>
+                    );
+                  }
+                  const section = page.section ?? page.id;
+                  const currentSub = sectionForNav(activeSubId);
+                  const isActive = page.subId
+                    ? activeId === section && currentSub === page.subId
+                    : activeId === section && (page.section ? !activeSubId : true);
                   return (
                     <button
                       key={page.id}
                       type="button"
-                      onClick={() => onNavigate(page.id)}
+                      onClick={() => onNavigate(section, page.subId)}
                       data-nav-id={page.id}
                       className={`nav-page font-sans w-full text-left px-3 py-1 text-[24px] leading-[28px] transition-colors ${
                         isActive ? 'is-active' : ''

@@ -1,14 +1,14 @@
 # Toast
 
-Toast places feedback at the top of the page and keeps the two skeleton fills separate.
+Toast places feedback at the top of the page. Empty sits on this Feedback page after Skeleton.
 
 ## Allowed
 
 Toast appears at the top of the page.
 
-Tones are Success, Error, Warning, and Info. The page shows a title-only card next to the two-line card.
+Tones are Success, Error, Warning, and Info. The tones stay on the full toast.
 
-A short prompt is a single line with no icon. It uses the same toast as Success and appears at the top of the page.
+Toast has three content variants. The full toast has an icon, a title, and a body. Another variant has an icon and a title. A short prompt has no icon and one line of text. It uses the same toast as Success, follows the width of its text, stacks like Success on repeated clicks, and appears at the top of the page. The page shows the three content variants in three separate modules.
 
 Radius for toast stays 待定. Locked Alert D is 16px. Several product UIs use 18px with no Board token.
 
@@ -26,20 +26,16 @@ Do not copy the toast dock as glass.
 
 ### When to use
 
-Use a skeleton while a surface is loading. The two fills stay separate.
+Use a skeleton while a surface is loading.
 
 ### Allowed
 
-Dock chrome uses fill `#2a2a2a`, border `#232323`, and radius 10. It pulses. The specimen dock is 244px wide and shows 4 rows in the first section. The icon is 24px with radius 8. The line is 14px tall with radius 10. `.skel-pulse` runs for 2s on `cubic-bezier(0.4, 0, 0.6, 1)` and fades to opacity 0.5. The pulse stops when `prefers-reduced-motion` is reduce.
-
-Account loading uses `rgba(255, 255, 255, 0.045)`. It has no border and no pulse. The icon is 40px and the bar is 40px tall. Both use radius 10.
+Skeleton is drawn from the content's own layout: a bar for each line of text and a block for each image or control. The fill is white 4.5% (`rgb(255 255 255 / 0.045)`) and the highlight is white 9%. A slow shimmer crosses the bars and holds still under reduced motion. There is no border. Radius is --radius-03. On a light stage (`html.light`) the fill is black 6% (`rgb(0 0 0 / 0.06)`) and the highlight is black 11% (`rgb(0 0 0 / 0.11)`), on a `#FAFAFA` card with a `#E5E5E5` edge.
 
 ### Example
 
-Dock chrome uses `.skel-dock`, `.skel-icon`, `.skel-line`, and `.skel-pulse`.
-
-Account loading uses `.skel-account`, `.skel-account-icon`, and `.skel-account-bar`.
+Wrap the content in the Skeleton component from the registry. Account loading uses `.skel-account` and `.skel-account-icon` around it.
 
 ### Do not
 
-Do not average the two fills. Do not describe a third family.
+Do not add a border to the skeleton bars.

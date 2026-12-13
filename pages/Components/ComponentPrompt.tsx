@@ -1,0 +1,77 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Check, Copy } from 'lucide-react';
+import { Language, translations } from '../../translations';
+import { BUTTON_PROMPT } from './ButtonInventory';
+import './button-inventory.css';
+
+const HOVER_PROMPT = `Add a Topview hover card to this project. Read https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/hover.css. Copy those treatments. Use only .hover-seedance, .hover-poster, .hover-quickstart, and .hf-tile. Hover is an edge highlight or sheen, plus glow and a bottom highlight. Do not substitute a brighter gray. Do not invent a new hover.`;
+
+const specimen = (name: string, hash: string, rules: string) =>
+  `Add a Topview ${name} to this project. Read the ${name} rules in the Topview design system and match the specimen at https://topview-design.vercel.app/#${hash}. ${rules} Do not invent a color, size, or control.`;
+
+export const COMPONENT_PROMPTS: Record<string, string> = {
+  'components-button': BUTTON_PROMPT,
+  'controls-field': specimen('Field', 'components-controls/controls-field', 'The label is 14px medium, #ededed. Helper text is 14px, #a1a1a1. Stack gap is 12px.'),
+  'controls-input': specimen('Input area', 'components-controls/controls-input', 'Use only the input shown on that page.'),
+  'controls-search': specimen('Search', 'components-controls/controls-search', 'Use the search field shown on that page. One variant shows the ⌘K shortcut. The other variant has no shortcut.'),
+  'controls-select': specimen('Select', 'components-controls/controls-select', 'Keep the with check variant and the search select on the Select page. A select holds a value. A dropdown menu holds actions.'),
+  'controls-upload': specimen('Upload', 'components-controls/controls-upload', 'Use only the upload shown on that page.'),
+  'controls-segment': specimen('Segment', 'components-controls/controls-segment', 'Use a segment for 2 to 5 short options so every option stays visible. BoardSegmentedTabs uses 32px pills, a gap of 8px, 13px medium type, and horizontal padding of 12px.'),
+  'controls-checkbox': specimen('Checkbox', 'components-controls/controls-checkbox', 'The box is 16×16, with padding 2px and radius 2px. Checked fill is the current brand primary #731DFB.'),
+  'controls-switch': specimen('Switch', 'components-controls/controls-switch', 'A switch takes effect as soon as it is flipped. One thing that is on or off is one switch, not two radios.'),
+  'controls-radio': specimen('Radio', 'components-controls/controls-radio', 'Use a radio when the person picks one of several values. The ring is 18px. Checked color is #731DFB.'),
+  'controls-slider': specimen('Slider', 'components-controls/controls-slider', 'Use only the slider shown on that page.'),
+  'display-badge': specimen('Badge', 'components-display/display-badge', 'Use only the badge treatments shown on that page.'),
+  'display-tag': specimen('Tag', 'components-display/display-tag', 'ModelSelector tags use a 1px #4e4e52 border, a transparent fill, and radius 5px.'),
+  'display-avatar': specimen('Avatar', 'components-display/display-avatar', 'Use only the avatar shown on that page.'),
+  'display-card': specimen('Card', 'components-display/display-card', 'Shell radius is 16px, padding is 4px, and fill is #101010. The card page also shows the hover treatments. Read https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/hover.css. Use only .hover-seedance, .hover-poster, .hover-quickstart, and .hf-tile. Hover is an edge highlight or sheen, plus glow and a bottom highlight. Do not substitute a brighter gray.'),
+  'display-tabs': specimen('Tabs', 'components-display/display-tabs', 'Use only the tabs shown on that page.'),
+  'display-breadcrumb': specimen('Breadcrumb', 'components-display/display-breadcrumb', 'Use only the breadcrumb shown on that page.'),
+  'overlays-popover': specimen('Popover', 'components-overlays/overlays-popover', 'Radius is 16px. Width is 288px. Body padding is 8px. The panel sits 8px below the trigger.'),
+  'overlays-tooltip': specimen('Tooltip', 'components-overlays/overlays-tooltip', 'The tooltip appears when the icon is hovered. It can appear above, below, to the left, or to the right. Product tooltip values stay pending.'),
+  'overlays-tour': specimen('Tour', 'components-overlays/overlays-tour', 'The step sits bottom-left. Type is 11px medium, at white 35%.'),
+  'overlays-hover-card': HOVER_PROMPT,
+  'overlays-dialog': specimen('Dialog', 'components-overlays/overlays-dialog', 'Dialog titles use Instrument Sans at 16px / 22px / weight 600. Padding is 24px on all sides. Radius is 16px. Footer buttons are 32px tall. Confirmation variants have no top-right close control.'),
+  'overlays-modal': specimen('Modal', 'components-overlays/overlays-modal', 'A modal is wide, 540px, on a dimmed backdrop, with a title and a close icon. Radius is 20px. One variant has no footer and applies on click. The other has a footer with Cancel and Apply. Use a dialog for a short confirmation or input.'),
+  'overlays-menu': specimen('Dropdown menu', 'components-overlays/overlays-menu', 'A dropdown menu holds actions. A control that holds a value is a select, not a menu. The page shows a select, a project menu with nested submenus, and a dots menu. Use only the variant shown.'),
+  'glass-alert': specimen('Toast', 'components-feedback/glass-alert', 'Toast appears at the top of the page after the trigger is clicked. There are three content variants: icon, title, and body; icon and title; and a short prompt with no icon. Tones are Success, Error, Warning, and Info. Do not copy the toast dock as glass.'),
+  'feedback-skeleton': specimen('Skeleton', 'components-feedback/feedback-skeleton', 'Use the Topview Skeleton component (registry/skeleton) while a surface is loading. Wrap the real content and it draws a bar for each line of text and a block for each image or control. Fill white 4.5%, highlight white 9%, slow shimmer that holds still under reduced motion. No border. Radius is --radius-03.'),
+  'feedback-empty': specimen('Empty', 'components-feedback/feedback-empty', 'Use only the empty state shown on that page.'),
+};
+
+const ComponentPrompt: React.FC<{ language: Language; promptKey: string }> = ({ language, promptKey }) => {
+  const t = translations[language].buttonInventory;
+  const prompt = COMPONENT_PROMPTS[promptKey];
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (timer.current) window.clearTimeout(timer.current);
+  }, []);
+
+  useEffect(() => {
+    setCopied(false);
+  }, [promptKey]);
+
+  if (!prompt) return null;
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(prompt);
+      setCopied(true);
+      if (timer.current) window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <button type="button" className="prompt-copy" onClick={copy}>
+      {copied ? <Check size={14} strokeWidth={2} /> : <Copy size={14} strokeWidth={2} />}
+      {copied ? t.copiedCommand : t.copyCommand}
+    </button>
+  );
+};
+
+export default ComponentPrompt;

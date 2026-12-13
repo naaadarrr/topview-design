@@ -1,0 +1,258 @@
+/* Dropdown menu and submenu. Board glass panel: PANEL_OVERLAY_SURFACE_CLASS, PANEL_OVERLAY_EDGE_CLASS,
+   OVERLAY_SCROLL_CLASS and MENU_ITEM_CLASS (aigc-web-turbo ToolPanel). Later levels open to the right.
+   Foundation tokens only. Variables fall back to the Foundation values so a product repo can render the
+   menu before it defines the tokens. */
+
+.tv-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+.tv-menu-static {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+/* Panel surface: gradient Background 0% / 65% / 68% of Background at 100%, blur 40px, bottom glow. */
+.tv-menu-panel {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--tv-menu-width, 12rem);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-05, 16px);
+  padding: 0;
+  color: var(--text, #FFFFFF);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    var(--background, #101010) 0%,
+    var(--background, #101010) 65%,
+    color-mix(in srgb, var(--background, #101010) 68%, transparent) 100%
+  );
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+  box-shadow:
+    inset 0px -1px 0px 0px rgba(255, 255, 255, 0.16),
+    0 16px 40px rgba(0, 0, 0, 0.55);
+}
+.tv-menu-panel::before {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: -80%;
+  bottom: -30%;
+  z-index: 1;
+  height: 90%;
+  background: radial-gradient(ellipse 70% 55% at 50% 100%, rgba(255, 255, 255, 0.45), transparent 70%);
+  filter: blur(48px);
+  content: '';
+}
+/* Panels with a submenu stay visible so the next level is not clipped. The glow is clipped to the
+   rounded panel instead: its box spans 260% of the width and 90% of the height, ending 30% below. */
+.tv-menu-panel[data-nested="true"] {
+  overflow: visible;
+}
+.tv-menu-panel[data-nested="true"]::before {
+  clip-path: inset(0 calc(80 / 260 * 100%) calc(30 / 90 * 100%) calc(80 / 260 * 100%) round var(--radius-05, 16px));
+}
+
+/* 1px masked edge, white 6% / 4% / 20% top to bottom. */
+.tv-menu-edge {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.2) 100%);
+  -webkit-mask:
+    linear-gradient(#000, #000) content-box,
+    linear-gradient(#000, #000) border-box;
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000, #000) content-box,
+    linear-gradient(#000, #000) border-box;
+  mask-composite: exclude;
+  mask-clip: content-box, border-box;
+}
+
+.tv-menu-body {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 1px;
+  padding: var(--spacing-03, 8px);
+}
+.tv-menu-body[data-scroll="true"] {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+/* Popup: side bottom, sideOffset 4. Motion 250ms open, 150ms close, none under reduced motion. */
+.tv-menu-popup {
+  position: absolute;
+  top: calc(100% + var(--tv-menu-offset, var(--spacing-02, 4px)));
+  left: 0;
+  z-index: 50;
+  transform-origin: top left;
+  animation: tv-menu-in var(--dur-slow, 250ms) var(--ease-enter, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.tv-menu-popup[data-align="end"] {
+  left: auto;
+  right: 0;
+  transform-origin: top right;
+}
+.tv-menu-popup[data-align="center"] {
+  left: 50%;
+  translate: -50% 0;
+  transform-origin: top center;
+}
+.tv-menu-popup[data-align="stretch"] {
+  right: 0;
+  width: auto;
+  transform-origin: top center;
+}
+.tv-menu-popup[data-state="closed"] {
+  pointer-events: none;
+  animation: tv-menu-out var(--dur-fast, 160ms) var(--ease-enter, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
+}
+@keyframes tv-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+}
+@keyframes tv-menu-out {
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* Next level: top-aligned with its row, clear of the parent padding, 4px outside the parent edge. */
+.tv-menu-row-wrap {
+  position: relative;
+  width: 100%;
+}
+.tv-menu-row-wrap > .tv-menu-panel {
+  position: absolute;
+  top: 0;
+  left: calc(100% + var(--spacing-03, 8px) + var(--spacing-02, 4px));
+  z-index: 20;
+}
+
+/* Item: 8px padding, 8px radius, white 10% on hover, focus, open, and selected.
+   Danger items tint their leading icon with the danger text color (currentColor). */
+.tv-menu-item {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-03, 8px);
+  cursor: pointer;
+  user-select: none;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-02, 8px);
+  padding: var(--spacing-03, 8px);
+  background: transparent;
+  color: var(--text, #FFFFFF);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  white-space: nowrap;
+  outline: none;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-duration: var(--dur-fast, 160ms);
+  transition-timing-function: var(--ease-fast, cubic-bezier(0.23, 1, 0.32, 1));
+}
+.tv-menu-item:hover,
+.tv-menu-item:focus-visible,
+.tv-menu-popup .tv-menu-item:focus,
+.tv-menu-item.is-selected,
+.tv-menu-item[aria-expanded="true"],
+.tv-menu-item[aria-checked="true"] {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text, #FFFFFF);
+}
+.tv-menu-item.is-danger {
+  color: rgba(252, 165, 165, 0.9);
+}
+.tv-menu-item.is-danger .tv-menu-icon {
+  color: currentColor;
+}
+.tv-menu-item.is-danger:hover,
+.tv-menu-item.is-danger:focus-visible,
+.tv-menu-popup .tv-menu-item.is-danger:focus,
+.tv-menu-item.is-danger.is-selected {
+  background: rgba(248, 113, 113, 0.1);
+  color: #fecaca;
+}
+.tv-menu-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+  background: transparent;
+}
+
+.tv-menu-label {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--spacing-03, 8px);
+}
+.tv-menu-icon {
+  display: inline-flex;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary, #D4D4D4);
+}
+.tv-menu-shortcut {
+  margin-left: auto;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  color: var(--text-muted, #8A8A8A);
+}
+.tv-menu-chevron {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--text-muted, #8A8A8A);
+}
+.tv-menu-check {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* Separator: 1px Border subtle, 4px above and below, inset by the item padding so it spans the
+   item content (icon to text end), not the panel edge. */
+.tv-menu-separator {
+  flex: none;
+  height: 1px;
+  margin: var(--spacing-02, 4px) var(--spacing-03, 8px);
+  background: var(--border-subtle, #ffffff12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-menu-popup,
+  .tv-menu-popup[data-state="closed"] {
+    animation: none;
+  }
+  .tv-menu-item {
+    transition: none;
+  }
+}

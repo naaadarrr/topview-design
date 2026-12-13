@@ -1,0 +1,729 @@
+/* Light mode, batch 2: every remaining component page.
+   Scope: html.light and a [data-light-ready] ancestor (ComponentsPage body, toast pile portal).
+   Tokens come from index.css (GRAY_ROLES light). Dark mode never matches these selectors.
+   Card page media placeholders (board-card cover, hover posters, quick-start media) use the light gray scale in light mode (see end of file). */
+
+html.light [data-light-ready] {
+  --tv-skeleton-base: var(--border-subtle);
+  --tv-skeleton-highlight: var(--border-strong);
+  --guide-bubble-bg: rgb(255 255 255 / 0.94);
+  --guide-bubble-bg-solid: rgb(255 255 255 / 0.96);
+}
+
+/* Shared glass rim buttons (Open / Rename / toast triggers / tooltip icon): dark ink, black rim. */
+html.light [data-light-ready] .overlay-trigger,
+html.light [data-light-ready] .toast-trigger {
+  color: var(--text);
+}
+html.light [data-light-ready] .overlay-trigger::before,
+html.light [data-light-ready] .toast-trigger::before {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.14) 60%);
+}
+html.light [data-light-ready] .overlay-trigger:hover,
+html.light [data-light-ready] .toast-trigger:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+html.light [data-light-ready] .overlay-trigger:focus-visible,
+html.light [data-light-ready] .toast-trigger:focus-visible {
+  box-shadow: 0 0 0 2px var(--topview-purple);
+}
+html.light [data-light-ready] .product-button.neutral-board {
+  /* Solid gray fill, so it reads apart from the white outlined button next to it. */
+  background: #EFEFEF;
+  color: var(--text);
+  /* Same bevel as the dark Neutral: a light top edge over a fine rim, drawn inward on the gray fill. */
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.09);
+}
+html.light [data-light-ready] .product-button.neutral-board:hover {
+  background: #E6E6E6;
+}
+html.light [data-light-ready] .product-button.neutral-board:active {
+  background: #DDDDDD;
+}
+html.light [data-light-ready] .product-button.ghost-board,
+html.light [data-light-ready] .product-button.auth-link,
+html.light [data-light-ready] .cancel-board {
+  color: var(--text);
+}
+html.light [data-light-ready] .product-cta.cta-white {
+  background-color: var(--text);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 0 #000000;
+}
+html.light [data-light-ready] .product-cta.cta-white:hover {
+  background-color: var(--text-secondary);
+}
+
+/* ---------- Controls ---------- */
+html.light [data-light-ready] .prompt-surface,
+html.light [data-light-ready] .search-field {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+html.light [data-light-ready] .prompt-surface::before {
+  display: none;
+}
+html.light [data-light-ready] .prompt-surface:focus-within,
+html.light [data-light-ready] .search-field:hover,
+html.light [data-light-ready] .search-field:focus-within {
+  background: var(--surface);
+  border-color: var(--text-muted);
+}
+html.light [data-light-ready] .prompt-surface textarea,
+html.light [data-light-ready] .search-field input {
+  color: var(--text);
+}
+html.light [data-light-ready] .prompt-surface textarea::placeholder,
+html.light [data-light-ready] .search-field input::placeholder {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .search-field .icon {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .search-field kbd {
+  background: var(--fill);
+  color: var(--text-muted);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+html.light [data-light-ready] .home-mode-tabs {
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+html.light [data-light-ready] .home-mode-indicator {
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), inset 0 0 0 1px var(--border-subtle);
+}
+html.light [data-light-ready] .home-mode-edge,
+html.light [data-light-ready] .home-mode-edge.is-soft {
+  background: none;
+}
+html.light [data-light-ready] .home-mode-tab {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .home-mode-tab.is-active,
+html.light [data-light-ready] .home-mode-tab:not(.is-active):hover {
+  color: var(--text);
+}
+/* Keyboard focus drawn inside the pill so the 40px track never flattens its arcs. */
+html.light [data-light-ready] .home-mode-tab:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--topview-purple);
+}
+html.light [data-light-ready] .home-entry-tab {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .home-entry-tab:not(.is-active):hover {
+  color: var(--text-secondary);
+}
+html.light [data-light-ready] .home-entry-tab.is-active,
+html.light [data-light-ready] .home-entry-tab.is-active:hover {
+  color: var(--text);
+}
+html.light [data-light-ready] .choice-row {
+  color: var(--text-secondary);
+}
+html.light [data-light-ready] .form-checkbox {
+  border-color: var(--text-muted);
+  background: var(--surface);
+}
+html.light [data-light-ready] .form-checkbox.is-checked {
+  border-color: transparent;
+  background: var(--topview-purple);
+}
+html.light [data-light-ready] .form-checkbox:focus-visible,
+html.light [data-light-ready] .form-checkbox.show-focus {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px rgba(115, 29, 251, 0.5);
+}
+html.light [data-light-ready] .board-switch {
+  background: var(--border-strong);
+}
+html.light [data-light-ready] .board-switch[data-state='checked'] {
+  background: #9452ff;
+}
+html.light [data-light-ready] .board-switch:focus-visible,
+html.light [data-light-ready] .board-switch.show-focus {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px rgba(148, 82, 255, 0.5);
+}
+html.light [data-light-ready] .board-switch-thumb {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+html.light [data-light-ready] .radio-field-label {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .radio-option {
+  color: var(--text-secondary);
+}
+html.light [data-light-ready] .radio-option.is-selected {
+  color: var(--text);
+}
+html.light [data-light-ready] .radio-mark {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .radio-option:hover .radio-mark,
+html.light [data-light-ready] .radio-option.show-hover .radio-mark {
+  color: var(--text);
+}
+html.light [data-light-ready] .radio-option.is-selected .radio-mark {
+  color: var(--topview-purple);
+}
+html.light [data-light-ready] .board-slider-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+html.light [data-light-ready] .board-slider-thumb {
+  box-shadow: 0 0 0 1px var(--border-strong), 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+html.light [data-light-ready] .board-slider-tick {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .board-slider-tick.is-current {
+  color: var(--text);
+}
+html.light [data-light-ready] .drop-hover,
+html.light [data-light-ready] .drop-drag {
+  color: #6819E3; /* Foundation Purple 600 */
+}
+html.light [data-light-ready] .empty-board-icon {
+  /* Shawn 2026-12-13: --fill #F5F5F5 was too close to the #FAFAFA stage; one step grayer. */
+  background: var(--border-subtle);
+  box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 2px rgba(0, 0, 0, 0.05), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+html.light [data-light-ready] .empty-board-icon::before,
+html.light [data-light-ready] .empty-board-icon-edge {
+  display: none;
+}
+html.light [data-light-ready] .empty-board-icon svg {
+  color: #737373;
+}
+html.light [data-light-ready] .empty-nodata p {
+  color: #737373;
+}
+
+/* ---------- Display ---------- */
+html.light [data-light-ready] .model-tag {
+  border-color: var(--border-strong);
+}
+html.light [data-light-ready] .model-tag span {
+  color: var(--text-secondary);
+}
+html.light [data-light-ready] .avatar-size {
+  color: #737373;
+}
+html.light [data-light-ready] .dock-name {
+  color: var(--text);
+}
+html.light [data-light-ready] .board-card-title {
+  color: var(--text);
+}
+html.light [data-light-ready] .board-card-sub,
+html.light [data-light-ready] .board-card-dot {
+  color: #737373;
+}
+html.light [data-light-ready] .board-card-sub strong {
+  color: var(--text-secondary);
+}
+html.light [data-light-ready] .voice-tab {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .voice-tab[data-state='active'] {
+  background: var(--text);
+  color: #FFFFFF;
+}
+html.light [data-light-ready] .voice-tab:focus-visible {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px rgba(115, 29, 251, 0.5);
+}
+html.light [data-light-ready] .subtool-btn:hover {
+  color: var(--text);
+}
+html.light [data-light-ready] .subtool-btn.is-active {
+  background: var(--fill);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+html.light [data-light-ready] .subtool-btn::before {
+  display: none;
+}
+html.light [data-light-ready] .subtool-underline {
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(10, 10, 10, 0.45),
+    transparent
+  );
+}
+html.light [data-light-ready] .home-tab-chip.is-active .home-tab-chip-face {
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+html.light [data-light-ready] .home-tab-chip-label {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .home-tab-chip.is-active .home-tab-chip-label {
+  color: var(--text);
+}
+
+/* ---------- Overlays ---------- */
+html.light [data-light-ready] .tv-popover-panel,
+html.light [data-light-ready] .tv-modal-panel {
+  background-image: none;
+  background-color: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px -4px rgba(0, 0, 0, 0.10);
+}
+html.light [data-light-ready] .tv-modal-panel {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 20px 48px -8px rgba(0, 0, 0, 0.16);
+}
+html.light [data-light-ready] .tv-popover-panel::before,
+html.light [data-light-ready] .tv-modal-panel::before {
+  display: none;
+}
+html.light [data-light-ready] .tv-popover-edge,
+html.light [data-light-ready] .tv-modal-panel::after {
+  background: var(--border-subtle);
+}
+html.light [data-light-ready] .tv-popover-panel .share-title {
+  color: var(--text);
+}
+html.light [data-light-ready] .tv-popover-panel .share-desc {
+  color: #737373;
+}
+html.light [data-light-ready] .tv-modal-close,
+html.light [data-light-ready] .cover-tour-close {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .tv-modal-close:hover,
+html.light [data-light-ready] .cover-tour-close:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text);
+}
+html.light [data-light-ready] .tv-modal-close:focus-visible,
+html.light [data-light-ready] .cover-tour-close:focus-visible,
+html.light [data-light-ready] .modal-row:focus-visible {
+  outline-color: var(--topview-purple);
+}
+html.light [data-light-ready] .tv-dialog-panel {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--border-subtle), 0 1px 2px rgba(0, 0, 0, 0.06), 0 20px 48px -8px rgba(0, 0, 0, 0.16);
+}
+html.light [data-light-ready] .tv-dialog-panel::before {
+  display: none;
+}
+html.light [data-light-ready] .tv-dialog-description {
+  color: #737373;
+}
+/* The surface is clip-path'd to the bubble outline, so a box-shadow there is cut away.
+   The lift lives on the unclipped .guide-bubble as drop-shadow; the rim is the SVG stroke (below). */
+html.light [data-light-ready] .guide-surface {
+  box-shadow: none;
+}
+html.light [data-light-ready] .guide-bubble {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06)) drop-shadow(0 10px 24px rgba(0, 0, 0, 0.10));
+}
+/* The edge gradient stops carry white stop-color attributes; CSS beats presentation attributes. */
+html.light [data-light-ready] .guide-stroke-layer stop {
+  stop-color: #D1D5DC;
+}
+html.light [data-light-ready] .guide-stroke-layer stop:first-child,
+html.light [data-light-ready] .guide-stroke-layer stop:last-child {
+  stop-color: rgba(0, 0, 0, 0.14);
+}
+html.light [data-light-ready] .guide-title {
+  color: #6819E3; /* Foundation Purple 600 */
+}
+html.light [data-light-ready] .guide-body {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .guide-highlight {
+  color: var(--text);
+}
+html.light [data-light-ready] .guide-step {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .guide-close {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .guide-close:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text);
+}
+html.light [data-light-ready] .guide-action {
+  border-color: transparent;
+  background: var(--text);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.32);
+}
+html.light [data-light-ready] .cover-tour {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px -4px rgba(0, 0, 0, 0.10);
+}
+html.light [data-light-ready] .cover-tour-dot {
+  background: var(--border-strong);
+}
+html.light [data-light-ready] .cover-tour-dot:hover {
+  background: var(--text-muted);
+}
+html.light [data-light-ready] .cover-tour-dot.is-active {
+  background: var(--text);
+}
+html.light [data-light-ready] .cover-tour-dot:focus-visible,
+html.light [data-light-ready] .cover-tour-cta:focus-visible {
+  outline-color: var(--topview-purple);
+}
+html.light [data-light-ready] .cover-tour-cover {
+  background: var(--surface-raised);
+}
+html.light [data-light-ready] .cover-tour-title {
+  color: var(--text);
+}
+html.light [data-light-ready] .cover-tour-body {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .cover-tour-cta {
+  background: var(--text);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.32);
+}
+
+/* ---------- Feedback ---------- */
+html.light [data-light-ready] .toast-dock .glass-toast {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border-subtle), 0 1px 2px rgba(0, 0, 0, 0.06), 0 10px 28px -4px rgba(0, 0, 0, 0.10);
+}
+/* Square ghost corners: the pile item clipped with a square inset(0) and painted a dark frost + shadow.
+   In light the toast is opaque white, so the item drops the frost, the dark shadow and the overflow clip,
+   and its clip opens outward on the sides and bottom so the rounded rim and lift are not cut. */
+html.light [data-light-ready] .toast-pile-item,
+html.light [data-light-ready] .toast-dock .toast-pile-item {
+  overflow: visible;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  clip-path: inset(var(--clip-top, 0px) -48px -48px -48px);
+}
+html.light [data-light-ready] .toast-pile-item:first-child,
+html.light [data-light-ready] .toast-pile.is-open .toast-pile-item {
+  clip-path: none;
+}
+html.light [data-light-ready] .toast-dock .glass-toast::before {
+  background: none;
+}
+html.light [data-light-ready] .toast-dock .glass-toast .pt-title {
+  color: var(--text);
+}
+html.light [data-light-ready] .toast-dock .glass-toast .pt-body {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .glass-toast {
+  box-shadow: 0 0 0 1px var(--border-subtle), 0 1px 2px rgba(0, 0, 0, 0.06), 0 10px 28px -4px rgba(0, 0, 0, 0.10);
+}
+/* Tooltip: solid inverse ink, no glass rim. */
+html.light [data-light-ready] .tt {
+  color: #FFFFFF;
+  background-color: var(--text);
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+html.light [data-light-ready] .tv-skeleton {
+  color-scheme: light;
+}
+html.light [data-light-ready] .skel-figure figcaption {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .skel-dock,
+html.light [data-light-ready] .skel-account {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+html.light [data-light-ready] .skel-icon,
+html.light [data-light-ready] .skel-line {
+  background: var(--border-subtle);
+  border-color: transparent;
+}
+
+
+/* ---------- Batch 2 follow-ups from the contrast scan ---------- */
+html.light [data-light-ready] .board-slider-tick {
+  color: #737373;
+}
+html.light [data-light-ready] .board-slider-tick.is-current {
+  color: var(--text);
+}
+html.light [data-light-ready] .guide-bubble {
+  --guide-bubble-bg: rgb(255 255 255 / 0.94);
+  --guide-bubble-bg-solid: rgb(255 255 255 / 0.96);
+}
+html.light [data-light-ready] .avatar-group-more {
+  background: var(--fill);
+  color: var(--text-secondary);
+}
+/* Status badges: the lab paints ink inline (--badge-ink); on white the ink is mixed toward black so
+   pale washes (gold, purple) keep a readable label. The wash and glow stay as painted. */
+html.light [data-light-ready] .hf-badge[style*="--badge-ink"] {
+  color: color-mix(in srgb, var(--badge-ink) 52%, #000) !important;
+}
+html.light [data-light-ready] .status-badge-live.is-current {
+  outline-color: rgba(0, 0, 0, 0.35);
+}
+html.light [data-light-ready] .status-badge-live:focus-visible {
+  outline-color: var(--topview-purple);
+}
+html.light [data-light-ready] .entry-name {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .crumb button:hover,
+html.light [data-light-ready] .crumb-current {
+  color: var(--text);
+}
+html.light [data-light-ready] .drop-tile {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .drop-tile:hover,
+html.light [data-light-ready] .drop-tile:focus-visible {
+  border-color: rgba(0, 0, 0, 0.42);
+  background: var(--fill);
+}
+html.light [data-light-ready] .drop-frame.is-drag .drop-tile:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+/* Outline button (registry .cancel-board, used as the Popover trigger and dialog actions): black rim. */
+html.light [data-light-ready] .cancel-board::before {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.14) 60%);
+}
+html.light [data-light-ready] .cancel-board:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+html.light [data-light-ready] .cancel-board:focus-visible {
+  box-shadow: 0 0 0 2px var(--topview-purple);
+}
+html.light [data-light-ready] .share-link {
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+html.light [data-light-ready] .share-link input {
+  color: var(--text);
+}
+html.light [data-light-ready] .share-copy {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .share-copy:hover {
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.06);
+}
+html.light [data-light-ready] .guide-back {
+  color: var(--text-muted);
+}
+html.light [data-light-ready] .guide-back:hover {
+  color: var(--text);
+}
+html.light [data-light-ready] .guide-stroke-layer {
+  color: var(--border-strong);
+  stroke: var(--border-strong);
+}
+/* The specimen pins the dark skeleton values on .skel-account; restate the light ones there. */
+html.light [data-light-ready] .skel-account,
+html.light [data-light-ready] .skel-dock {
+  --tv-skeleton-base: var(--border-subtle);
+  --tv-skeleton-highlight: var(--border-strong);
+}
+
+/* ---------- Card page, light mode ----------
+   Shawn 2026-12-13: light mode should not use near-black fills; cards read as gray.
+   Shawn 2026-12-13 (follow-up): keep each hover card's own dark-mode character; translate it to light, do not flatten.
+   Light gray scale: --surface #FFFFFF, --surface-raised #FAFAFA, --fill #F5F5F5,
+   --border-subtle #E5E5E5, --border-strong #D1D5DC. All selectors need html.light, so dark mode is untouched. */
+
+/* New Project board card: white shell, light gray empty cover, cells one step deeper. */
+html.light [data-light-ready] .displaySpecimens .board-card-shell {
+  background: var(--surface);
+  box-shadow:
+    inset 0 0 0 1px var(--border-subtle),
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 8px 20px rgba(0, 0, 0, 0.06);
+}
+html.light [data-light-ready] .displaySpecimens .board-card-shell::after {
+  box-shadow: none;
+}
+html.light [data-light-ready] .displaySpecimens .board-card-cover {
+  background: var(--fill);
+}
+html.light [data-light-ready] .displaySpecimens .board-card-cell {
+  background: var(--border-subtle);
+}
+
+/* 1. .hover-seedance: softly raised tile. Dark = #131313 with a 0.5px top highlight and a dark bottom lip;
+   hover brightens it and a soft glow appears at the top center.
+   Light = near-white raised tile (#FAFAFA) with a crisp white top highlight, a fine gray lip at the bottom
+   and a soft lift; hover lifts it further and the top-center glow turns white. */
+html.light [data-light-ready] .hover-seedance {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-raised) 100%);
+  /* Outer 1px rim, so the inner white top highlight can no longer paint over the top edge. */
+  box-shadow:
+    0 0 0 1px var(--border-subtle),
+    inset 0 1px 0 #FFFFFF,
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 6px 16px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 300ms var(--ease-fast), filter 300ms var(--ease-fast);
+}
+html.light [data-light-ready] .hover-seedance::after {
+  background: #FFFFFF;
+}
+
+/* 2. .hover-poster: framed poster. Dark = dimensional top/bottom bevel, vertical art gradient, thin rim;
+   hover strengthens the rim and lifts the shadow.
+   Light = white frame with a soft lift, art in a light vertical gray gradient (#FAFAFA -> #F5F5F5 -> #E5E5E5),
+   fine gray rim with a white top edge; hover deepens the rim to --border-strong and lifts further. */
+html.light [data-light-ready] .hover-poster {
+  background: var(--surface);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -1px 0 var(--border-subtle),
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 10px 24px rgba(0, 0, 0, 0.07);
+}
+html.light [data-light-ready] .hover-poster .art {
+  background: linear-gradient(180deg, var(--surface-raised) 0%, var(--fill) 55%, var(--border-subtle) 100%);
+}
+html.light [data-light-ready] .hover-poster .edge {
+  box-shadow:
+    inset 0 0 0 1px var(--border-subtle),
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -1px 0 rgba(209, 213, 220, 0.6);
+}
+
+/* 3. .hover-quickstart: calm flat base, no resting bevel. Dark = #090A0A (deepest of the four);
+   hover draws a thin rim, a soft glow rises from the bottom center and a 1px highlight line runs along the bottom.
+   Light = calm flat --fill #F5F5F5, distinct from the near-white neighbors by its flat mid-light gray.
+   Hover keeps the same three cues, translated: fine --border-strong rim, a soft gray glow (rgb 115 115 115)
+   from the bottom center, and a soft gray bottom line. Gray, not white, and not dark. */
+html.light [data-light-ready] .hover-quickstart,
+html.light [data-light-ready] .hover-quickstart .media {
+  background: var(--fill);
+}
+html.light [data-light-ready] .hover-quickstart {
+  box-shadow: none;
+}
+html.light [data-light-ready] .hover-quickstart .edge {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+}
+html.light [data-light-ready] .hover-quickstart .glow {
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 100%, rgba(115, 115, 115, 0.14), rgba(115, 115, 115, 0) 62%),
+    radial-gradient(120% 18% at 50% 100%, rgba(115, 115, 115, 0.12) 0%, rgba(115, 115, 115, 0.04) 40%, rgba(115, 115, 115, 0) 100%);
+}
+html.light [data-light-ready] .hover-quickstart .floor {
+  background: linear-gradient(to right, rgba(115, 115, 115, 0), rgba(115, 115, 115, 0.38), rgba(115, 115, 115, 0));
+}
+
+/* 4. .hf-tile: glass tile, the brightest and glossiest of the four. Dark = translucent fill, top-lit vertical
+   gradient, bright 1.5px specular line at the top and bottom edges, soft inner shade, drop shadow; hover brightens.
+   Light = translucent white glass with the same top-lit gradient, white specular top and bottom edges,
+   fine gray rim and a soft lift; hover brightens it toward white and sharpens the specular edges. */
+html.light [data-light-ready] .hf-tile {
+  background-color: rgba(255, 255, 255, 0.7);
+  background-image: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.35) 50%, rgba(229, 229, 229, 0.35) 100%);
+  -webkit-backdrop-filter: blur(6px) saturate(1.2);
+  backdrop-filter: blur(6px) saturate(1.2);
+  box-shadow:
+    inset 0 0 0 1px var(--border-subtle),
+    inset 0 3px 0 -1.5px #FFFFFF,
+    inset 0 -2.5px 0 -1.5px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 4px 0 rgba(0, 0, 0, 0.04),
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 4px 12px -3px rgba(0, 0, 0, 0.12);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.light [data-light-ready] .displaySpecimens .board-card:hover .board-card-shell {
+    box-shadow:
+      inset 0 0 0 1px var(--border-strong),
+      0 2px 4px rgba(0, 0, 0, 0.05),
+      0 12px 26px rgba(0, 0, 0, 0.08);
+  }
+  html.light [data-light-ready] .displaySpecimens .board-card:hover .board-card-shell::after {
+    box-shadow: none;
+  }
+
+  html.light [data-light-ready] .hover-seedance:hover {
+    filter: none;
+    background: var(--surface);
+    box-shadow:
+      0 0 0 1px var(--border-strong),
+      inset 0 1px 0 #FFFFFF,
+      0 2px 4px rgba(0, 0, 0, 0.05),
+      0 10px 24px -4px rgba(0, 0, 0, 0.10);
+  }
+  html.light [data-light-ready] .hover-seedance:hover::before {
+    box-shadow: inset 0 1px 0 #FFFFFF;
+  }
+
+  html.light [data-light-ready] .hover-poster:hover {
+    box-shadow:
+      inset 0 1px 0 #FFFFFF,
+      inset 0 -1px 0 var(--border-strong),
+      0 1px 2px rgba(0, 0, 0, 0.06),
+      0 14px 32px -6px rgba(0, 0, 0, 0.12);
+  }
+  html.light [data-light-ready] .hover-poster:hover .edge {
+    box-shadow:
+      inset 0 0 0 1px var(--border-strong),
+      inset 0 1px 0 #FFFFFF,
+      inset 0 -1px 0 var(--border-strong);
+  }
+
+  html.light [data-light-ready] .hover-quickstart:hover .edge {
+    box-shadow:
+      inset 0 0 0 1px var(--border-strong),
+      inset 0 1px 0 #FFFFFF,
+      inset 0 -1px 0 #FFFFFF;
+  }
+
+  html.light [data-light-ready] .hf-tile:hover {
+    filter: none;
+    background-color: rgba(255, 255, 255, 0.92);
+    box-shadow:
+      inset 0 0 0 1px var(--border-strong),
+      inset 0 3px 0 -1.5px #FFFFFF,
+      inset 0 -2.5px 0 -1.5px #FFFFFF,
+      inset 0 -1px 4px 0 rgba(0, 0, 0, 0.05),
+      0 2px 4px rgba(0, 0, 0, 0.05),
+      0 6px 16px -3px rgba(0, 0, 0, 0.14);
+  }
+}
+
+/* ---------- Unified light fix (Designer + Chief, 2026-12-13) ---------- */
+/* Popover stage pins var(--background); it joins the #FAFAFA stage step like every other stage. */
+html.light .site-docs [data-light-ready] .stage.is-popover {
+  background-color: var(--surface-raised);
+}
+/* Modal rows: #737373 on the #F5F5F5 hover/selected row is 4.35:1; deepen the body there (about 7:1). */
+html.light [data-light-ready] .modal-row:hover .modal-row-body,
+html.light [data-light-ready] .modal-row.is-selected .modal-row-body {
+  color: color-mix(in srgb, var(--text-muted) 70%, var(--text));
+}
+/* Select and Dropdown menu panels share the light floating recipe: 1px edge element + contact + lift. */
+html.light [data-light-ready] .select-menu,
+html.light [data-light-ready] .tv-menu-panel {
+  background-color: var(--surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px -4px rgba(0, 0, 0, 0.10);
+}
+
+/* Toast status icons, light mode (Shawn 2026-12-13: pastel dark-glass inks were too pale on white).
+   Deep semantic inks; Error reuses the Foundation light danger ink --tv-danger-ink. Dark mode untouched. */
+html.light [data-light-ready] .toast-dock .pt-icon[data-tone="success"] { color: #15803D; }
+html.light [data-light-ready] .toast-dock .pt-icon[data-tone="warning"] { color: #B45309; }
+html.light [data-light-ready] .toast-dock .pt-icon[data-tone="error"],
+html.light [data-light-ready] .toast-dock .pt-icon[data-tone="danger"] { color: var(--tv-danger-ink, #DC2626); }
+html.light [data-light-ready] .toast-dock .pt-icon[data-tone="info"] { color: #1D4ED8; }

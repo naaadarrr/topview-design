@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Language, translations } from '../../translations';
 import StatusBadgeLab from './StatusBadgeLab';
+import Breadcrumb from './Breadcrumb';
+import Hover from './Hover';
 import './overlays-specimens.css';
 import './display-specimens.css';
 import './product-specimens.css';
@@ -9,38 +11,14 @@ interface DisplayProps {
   language: Language;
 }
 
-const LANGUAGE_OPTIONS = [
-  { value: 'en', label: 'English' },
-  { value: 'pt', label: 'Português' },
-  { value: 'es', label: 'Español' },
-  { value: 'fr', label: 'Français' },
-  { value: 'it', label: 'Italiano' },
-  { value: 'de', label: 'Deutsch' },
-  { value: 'ru', label: 'Русский' },
-  { value: 'vi', label: 'Tiếng Việt' },
-  { value: 'ms', label: 'Bahasa Melayu' },
-  { value: 'id', label: 'Bahasa Indonesia' },
-  { value: 'zh-CN', label: '简体中文' },
-  { value: 'zh-TW', label: '繁體中文' },
-  { value: 'ar', label: 'العربية' },
-  { value: 'ja', label: '日本語' },
-  { value: 'ko', label: '한국어' },
-  { value: 'tr', label: 'Türkçe' },
-  { value: 'th', label: 'ไทย' },
-  { value: 'pl', label: 'Polski' },
-  { value: 'da', label: 'Dansk' },
-  { value: 'nb', label: 'Norsk' },
-  { value: 'nl', label: 'Nederlands' },
-];
-
-const SectionHeading: React.FC<{ title: string }> = ({ title }) => (
-  <h3 className="site-h3 mb-6">
-    {title}
-  </h3>
+const SectionHeading: React.FC<{ title: string; note?: string }> = ({ title, note }) => (
+  <>
+    <h3 className={note ? 'site-h3 mb-2' : 'site-h3 mb-6'}>{title}</h3>
+    {note ? (
+      <p className="mb-6 max-w-xl font-sans text-[14px] leading-[20px] text-white/60">{note}</p>
+    ) : null}
+  </>
 );
-
-// Product data strings (origin/develop b0c5a29), shown as-is in both languages.
-const SAMPLE_TAGS = ['Chinese & English', 'Best Emotion Cloning', '80+ Languages']; // InstantVoiceClone/config.ts
 
 const SparklesIcon = () => (
   <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
@@ -87,16 +65,16 @@ const FeaturedCaseTabChip: React.FC<{ active: boolean; label: string; onClick: (
   </button>
 );
 
-const TAB_IDS = ['omni-reference', 'image-to-video', 'text-to-video'] as const;
+const TAB_IDS = ['preview', 'code', 'usage'] as const;
 
 const TAB_ICONS = {
-  'omni-reference': SparklesIcon,
-  'image-to-video': ImagePlayIcon,
-  'text-to-video': TypeIcon,
+  preview: SparklesIcon,
+  code: TypeIcon,
+  usage: ImagePlayIcon,
 } as const;
 
 const SubtoolTabs: React.FC<{ labels: Record<(typeof TAB_IDS)[number], string> }> = ({ labels }) => {
-  const [active, setActive] = useState<(typeof TAB_IDS)[number]>('omni-reference');
+  const [active, setActive] = useState<(typeof TAB_IDS)[number]>('preview');
   return (
     <div className="subtool-wrap">
       <div className="subtool-track">
@@ -124,15 +102,13 @@ const SubtoolTabs: React.FC<{ labels: Record<(typeof TAB_IDS)[number], string> }
 const Display: React.FC<DisplayProps> = ({ language }) => {
   const t = translations[language].display;
   const tabs = [
-    { value: 'public', label: t.tabPublic },
-    { value: 'favorite', label: t.tabFavorite },
-    { value: 'custom', label: t.tabCustom },
+    { value: 'all', label: t.tabAll },
+    { value: 'shared', label: t.tabShared },
+    { value: 'private', label: t.tabPrivate },
   ];
-  const [activeTab, setActiveTab] = useState('public');
+  const sampleTags = [t.tagSample1, t.tagSample2, t.tagSample3];
+  const [activeTab, setActiveTab] = useState('all');
   const [homeTab, setHomeTab] = useState<'functions' | 'skills'>('functions');
-  const [creditsMenuOpen, setCreditsMenuOpen] = useState(true);
-  const [languageOpen, setLanguageOpen] = useState(false);
-  const [languageChoice, setLanguageChoice] = useState('');
 
   return (
     <div className="overlaySpecimens displaySpecimens space-y-24">
@@ -145,7 +121,7 @@ const Display: React.FC<DisplayProps> = ({ language }) => {
         <SectionHeading title={t.tagTitle} />
         <div className="stage">
           <div className="model-tags">
-            {SAMPLE_TAGS.map((item) => (
+            {sampleTags.map((item) => (
               <div key={item} className="model-tag">
                 <span>{item}</span>
               </div>
@@ -179,6 +155,16 @@ const Display: React.FC<DisplayProps> = ({ language }) => {
             </button>
           </div>
         </div>
+        <div className="component-module-gap">
+          <div className="stage">
+            <div className="avatar-group" role="group" aria-label={t.avatarGroupAria}>
+              {[0, 1, 2].map((tone) => (
+                <span key={tone} className={`avatar is-user is-32 avatar-group-item tone-${tone}`} />
+              ))}
+              <span className="avatar-group-more" aria-label={t.avatarGroupMoreAria}>+3</span>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id="display-card" className="scroll-mt-8">
@@ -208,6 +194,9 @@ const Display: React.FC<DisplayProps> = ({ language }) => {
             </div>
           </div>
         </div>
+        <div className="component-module-gap">
+          <Hover language={language} />
+        </div>
       </section>
 
       <section id="display-tabs" className="scroll-mt-8">
@@ -229,169 +218,114 @@ const Display: React.FC<DisplayProps> = ({ language }) => {
             ))}
           </div>
         </div>
-      </section>
 
-      <section id="display-subtool" className="scroll-mt-8">
-        <SectionHeading title={t.subtoolTitle} />
-        <div className="stage">
-          <SubtoolTabs
-            labels={{
-              'omni-reference': t.tabOmniReference,
-              'image-to-video': t.tabImageToVideo,
-              'text-to-video': t.tabTextToVideo,
-            }}
-          />
-        </div>
-      </section>
-
-      <section id="display-home-tabs" className="scroll-mt-8">
-        <SectionHeading title={t.homeTabsTitle} />
-        <div className="stage">
-          <div className="home-tab-list" role="tablist" aria-label={t.homeTabsAria}>
-            <FeaturedCaseTabChip
-              active={homeTab === 'functions'}
-              label={t.homeTabFunctions}
-              onClick={() => setHomeTab('functions')}
-            />
-            <FeaturedCaseTabChip
-              active={homeTab === 'skills'}
-              label={t.homeTabSkills}
-              onClick={() => setHomeTab('skills')}
-            />
-          </div>
-        </div>
-      </section>
-
-      <section id="display-credits" className="scroll-mt-8">
-        <SectionHeading title={t.creditsTitle} />
-        <div className="stage credits-stage" style={{ alignItems: 'flex-start', gap: 24, flexWrap: 'wrap' }}>
-          <div className="credits-badge" aria-label={t.creditsBadgeAria}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z" /></svg>
-            <span>12</span>
-            <span className="credits-badge-free">{t.creditsFree}</span>
-          </div>
-          <div className="account-menu-specimen">
-            <button
-              type="button"
-              className="account-avatar"
-              aria-label={t.creditsMenuTrigger}
-              aria-expanded={creditsMenuOpen}
-              aria-controls="display-credits-menu"
-              onClick={() => {
-                setCreditsMenuOpen((open) => {
-                  if (open) setLanguageOpen(false);
-                  return !open;
-                });
+        <div id="display-subtool" className="component-module-gap scroll-mt-8">
+          <div className="stage">
+            <SubtoolTabs
+              labels={{
+                preview: t.tabPreview,
+                code: t.tabCode,
+                usage: t.tabUsage,
               }}
-            >
-              T
-            </button>
-            {creditsMenuOpen ? (
-          <div className="credits-card" id="display-credits-menu" role="menu" aria-label={t.creditsCardAria}>
-            <button type="button" className="credits-row" role="menuitem">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z" /></svg>
-              <span>{t.creditsLabel}</span>
-              <span className="credits-summary">
-                <span className="credits-amount-pill">
-                  <span className="credits-amount">128</span>
-                  <span>{t.creditsLeft}</span>
-                </span>
-                <span className="account-chevron" aria-hidden="true">›</span>
-              </span>
-            </button>
-            <button
-              type="button"
-              className="language-row"
-              role="menuitem"
-              aria-expanded={languageOpen}
-              aria-controls="display-language-options"
-              onClick={() => setLanguageOpen((open) => !open)}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z" /></svg>
-              <span>{t.languageLabel}</span>
-              <span className="account-chevron" aria-hidden="true">›</span>
-            </button>
-            {languageOpen ? (
-              <div id="display-language-options" className="language-options" role="group" aria-label={t.chooseLanguage}>
-                {[{ value: '', label: t.followCodex }, ...LANGUAGE_OPTIONS].map((option) => {
-                  const selected = languageChoice === option.value;
-                  return (
-                    <button
-                      key={option.value || 'follow'}
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() => setLanguageChoice(option.value)}
-                    >
-                      {option.label}
-                      {selected ? <span aria-hidden="true">✓</span> : null}
-                    </button>
-                  );
-                })}
-              </div>
-            ) : null}
+            />
           </div>
-            ) : null}
+        </div>
+
+        <div id="display-home-tabs" className="component-module-gap scroll-mt-8">
+          <div className="stage">
+            <div className="home-tab-list" role="tablist" aria-label={t.homeTabsAria}>
+              <FeaturedCaseTabChip
+                active={homeTab === 'functions'}
+                label={t.homeTabFunctions}
+                onClick={() => setHomeTab('functions')}
+              />
+              <FeaturedCaseTabChip
+                active={homeTab === 'skills'}
+                label={t.homeTabSkills}
+                onClick={() => setHomeTab('skills')}
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="display-mcp-result" className="scroll-mt-8">
-        <SectionHeading title={t.mcpResultTitle} />
-        <div className="stage" style={{ alignItems: 'stretch' }}>
-          <div className="mcp-gallery">
-            <div className="mcp-batch-head">
-              <div className="mcp-brand">
-                <img className="mcp-brand-logo" src="/logo/Topview_Logo_New_RGB/SVG/Symbol_Purple.svg" alt="" />
-                <h4 className="mcp-batch-title">{t.mcpBatchTitle}</h4>
-              </div>
-              <p className="mcp-batch-meta">{t.mcpBatchMeta}</p>
-              <button type="button" className="mcp-refresh">{t.mcpRefresh}</button>
-            </div>
-            <div className="mcp-result-grid">
-              {[t.mcpCompleted, t.mcpGenerating].map((status) => (
-                <article key={status} className="mcp-result-card">
-                  <div className="mcp-card-head">
-                    <img className="mcp-brand-logo" src="/logo/Topview_Logo_New_RGB/SVG/Symbol_Purple.svg" alt="" />
-                    <h3>{t.mcpImageCreation}</h3>
-                  </div>
-                  <p className="mcp-status">{status}</p>
-                  <details className="mcp-prompt">
-                    <summary>{t.mcpPrompt}</summary>
-                  </details>
-                  <p className="mcp-spec">{t.mcpSpec}</p>
-                  <div className="mcp-actions">
-                    <button type="button" className="mcp-action">
-                      <span className="mcp-action-icon" aria-hidden="true">↻</span>
-                      <span>{t.mcpRecreate}</span>
-                    </button>
-                  </div>
-                </article>
+      <section id="display-breadcrumb" className="scroll-mt-8">
+        <SectionHeading title={translations[language].breadcrumb.title} />
+        <Breadcrumb language={language} />
+      </section>
+
+      <section id="display-product-examples" className="scroll-mt-8 space-y-16">
+        <h2 className="site-h2">{t.productExamplesTitle}</h2>
+
+        <div id="display-hero" className="scroll-mt-8">
+          <SectionHeading title={t.heroTitle} />
+          <div className="stage" style={{ alignItems: 'stretch' }}>
+            <div className="hero-cards">
+              {[
+                { title: t.heroBoard, sub: t.heroBoardSub },
+                { title: t.heroDrama, sub: t.heroDramaSub },
+                { title: t.heroMotion, sub: t.heroMotionSub, cta: t.heroMotionCta },
+              ].map((card) => (
+                <button key={card.title} type="button" className="hero-card">
+                  <span className="hero-card-copy">
+                    <svg className="hero-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z" />
+                    </svg>
+                    <span className="hero-card-title">{card.title}</span>
+                    <span className="hero-card-subtitle">{card.sub}</span>
+                  </span>
+                  <span className="hero-card-art" aria-hidden="true"><span className="hero-card-art-grid" /></span>
+                  {'cta' in card && card.cta ? (
+                    <span className="hero-card-cta">
+                      {card.cta}
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                    </span>
+                  ) : null}
+                </button>
               ))}
             </div>
           </div>
         </div>
-      </section>
 
-      <section id="display-plugin-banner" className="scroll-mt-8">
-        <SectionHeading title={t.pluginBannerTitle} />
-        <div className="stage">
-          <div className="plugin-banner">
-            <a className="plugin-banner-link" href="#display-plugin-banner">
-              <span className="plugin-banner-icons" aria-hidden="true">
-                <span className="plugin-banner-icon">AI</span>
-                <span className="plugin-banner-icon">C</span>
-                <span className="plugin-banner-icon is-mark">T</span>
-              </span>
-              <span className="plugin-banner-text">{t.pluginBannerOffer}</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
-            </a>
-            <button type="button" className="plugin-banner-dismiss" aria-label={t.pluginBannerDismiss}>×</button>
+        <div id="display-mcp-result" className="scroll-mt-8">
+          <SectionHeading title={t.mcpResultTitle} />
+          <div className="stage" style={{ alignItems: 'stretch' }}>
+            <div className="mcp-gallery">
+              <div className="mcp-batch-head">
+                <div className="mcp-brand">
+                  <img className="mcp-brand-logo" src="/logo/Topview_Logo_New_RGB/SVG/Symbol_Purple.svg" alt="" />
+                  <h4 className="mcp-batch-title">{t.mcpBatchTitle}</h4>
+                </div>
+                <p className="mcp-batch-meta">{t.mcpBatchMeta}</p>
+                <button type="button" className="mcp-refresh">{t.mcpRefresh}</button>
+              </div>
+              <div className="mcp-result-grid">
+                {[t.mcpCompleted, t.mcpGenerating].map((status) => (
+                  <article key={status} className="mcp-result-card">
+                    <div className="mcp-card-head">
+                      <img className="mcp-brand-logo" src="/logo/Topview_Logo_New_RGB/SVG/Symbol_Purple.svg" alt="" />
+                      <h3>{t.mcpImageCreation}</h3>
+                    </div>
+                    <p className="mcp-status">{status}</p>
+                    <details className="mcp-prompt">
+                      <summary>{t.mcpPrompt}</summary>
+                    </details>
+                    <p className="mcp-spec">{t.mcpSpec}</p>
+                    <div className="mcp-actions">
+                      <button type="button" className="mcp-action">
+                        <span className="mcp-action-icon" aria-hidden="true">↻</span>
+                        <span>{t.mcpRecreate}</span>
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
-
     </div>
-  );
+  )
 };
 
 export default Display;

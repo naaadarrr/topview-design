@@ -38,12 +38,6 @@ interface ButtonInventoryProps {
   language: Language;
 }
 
-const SectionHeading: React.FC<{ title: string }> = ({ title }) => (
-  <h3 className="site-h3 mb-6">
-    {title}
-  </h3>
-);
-
 const VARIANTS = [
   { id: 'cta-primary', className: 'product-cta cta-primary' },
   { id: 'cta-white', className: 'product-cta cta-white' },
@@ -65,61 +59,51 @@ const ButtonInventory: React.FC<ButtonInventoryProps> = ({ language }) => {
   const t = translations[language].buttonInventory;
 
   return (
-    <div className="buttonInventory space-y-24">
-      <section>
-        <SectionHeading title={t.variants} />
-        <div className="stage">
-          <div className="controlsSpecimens inv-row">
-            {VARIANTS.map((variant) => (
-              <span className="inv-slot" key={variant.id} data-variant={variant.id}>
-                <button type="button" className={variant.className}>Button</button>
-              </span>
-            ))}
-          </div>
+    <div className="buttonInventory" data-light-ready="">
+      <div className="stage">
+        <div className="controlsSpecimens inv-row">
+          {VARIANTS.map((variant) => (
+            <span className="inv-slot" key={variant.id} data-variant={variant.id}>
+              <button type="button" className={variant.className}>Button</button>
+            </span>
+          ))}
         </div>
-      </section>
+      </div>
 
-      <section>
-        <SectionHeading title={t.groupTitle} />
-        <div className="stage">
-          <div className="button-group">
-            <button type="button" className="product-button board-type neutral-board">Button</button>
-            <button type="button" className="product-cta cta-white">Button</button>
-          </div>
+      <div className="stage component-module-gap">
+        <div className="button-group">
+          <button type="button" className="product-button board-type neutral-board">Button</button>
+          <button type="button" className="product-cta cta-white">Button</button>
         </div>
-      </section>
+      </div>
 
-      <section>
-        <SectionHeading title={t.controlHeightLabel} />
-        <div className="stage size-stage">
-          <div className="size-rows">
-            {SIZE_ROWS.map((row) => (
-              <div className="size-row" key={row.heightClass}>
-                <button type="button" className={`product-cta cta-primary ${row.heightClass}`}>
-                  Button
-                </button>
-                <div className={`size-dim ${row.heightClass}`}>
-                  <span className="size-dim-line" aria-hidden="true" />
-                  <span className="size-dim-label">{row.measure}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="size-table" role="table">
-          <div className="size-table-head" role="row">
-            <span role="columnheader">{t.controlHeightLabel}</span>
-            <span role="columnheader">{t.sizeHeightCol}</span>
-          </div>
+      <div className="stage size-stage component-module-gap">
+        <div className="size-rows">
           {SIZE_ROWS.map((row) => (
-            <div className="size-table-row" role="row" key={`table-${row.heightClass}`}>
-              <span role="cell">{t[row.labelKey]}</span>
-              <span role="cell"><code>{row.measure}</code></span>
+            <div className="size-row" key={row.heightClass}>
+              <button type="button" className={`product-cta cta-primary ${row.heightClass}`}>
+                Button
+              </button>
+              <div className={`size-dim ${row.heightClass}`}>
+                <span className="size-dim-line" aria-hidden="true" />
+                <span className="size-dim-label">{row.measure}</span>
+              </div>
             </div>
           ))}
         </div>
-      </section>
-
+      </div>
+      <div className="size-table" role="table">
+        <div className="size-table-head" role="row">
+          <span role="columnheader">{t.controlHeightLabel}</span>
+          <span role="columnheader">{t.sizeHeightCol}</span>
+        </div>
+        {SIZE_ROWS.map((row) => (
+          <div className="size-table-row" role="row" key={`table-${row.heightClass}`}>
+            <span role="cell">{t[row.labelKey]}</span>
+            <span role="cell"><code>{row.measure}</code></span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

@@ -36,4 +36,10 @@ export interface NavItem {
   /** Open this URL instead of a hash route. */
   href?: string;
   children?: NavItem[];
+  /** Sidebar category title. Not a link. */
+  heading?: boolean;
+  /** Page this sidebar entry opens. Defaults to id. */
+  section?: string;
+  /** In-page section this sidebar entry scrolls to. */
+  subId?: string;
 }
