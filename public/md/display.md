@@ -24,7 +24,7 @@ pending. A category or an attribute is a tag.
 
 ### States
 
-pending.
+`.status-badge-live.is-current` uses a 1px outline at white 50%, offset 4px. `:focus-visible` uses a 1px outline at white 70%, offset 4px. In light mode the current outline is `rgba(0, 0, 0, 0.35)` and the focus outline is `--topview-purple`. The HOT and NEW faces have no hover, focus, or disabled rule. Disabled and error are pending.
 
 ### Accessibility
 

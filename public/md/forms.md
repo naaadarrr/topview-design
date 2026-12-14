@@ -124,7 +124,7 @@ Actions belong in a dropdown menu. Two to five short options that should all sta
 
 ### States
 
-pending. Disabled and error are not recorded here.
+`.select-trigger:hover` and `.show-hover` use background `rgba(255, 255, 255, 0.1)`. Open, `[data-state='open']` and `.show-open`, uses background `rgba(255, 255, 255, 0.12)`. `:active` scales to 0.96. The open chevron rotates 180deg. `.select-item:hover`, `:focus`, `.is-active`, and `.show-hover` use background `rgba(255, 255, 255, 0.1)` and color `#fff`. Disabled and error are pending.
 
 ### Accessibility
 
