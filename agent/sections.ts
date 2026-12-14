@@ -13,11 +13,20 @@ export type AgentSectionId =
   | 'typography'
   | 'glass'
   | 'motion'
+  | 'icons'
   | 'forms'
+  | 'input'
+  | 'search'
+  | 'upload'
+  | 'slider'
   | 'buttons'
   | 'overlays'
+  | 'modal'
   | 'display'
-  | 'toast';
+  | 'breadcrumb'
+  | 'toast'
+  | 'empty'
+  | 'rules';
 
 export type AgentSection = {
   id: AgentSectionId;
@@ -96,7 +105,7 @@ export const AGENT_SECTIONS: readonly AgentSection[] = [
     id: 'forms',
     title: 'Forms',
     summary:
-      'Forms covers field, title field, select, search select, segment, switch, checkbox, and radio.',
+      'Forms covers field, title field, select, search select, segment, switch, checkbox, and radio. Input area, search, upload, and slider have their own chapters.',
     hash: '#components-controls',
     pageId: 'components-controls',
     file: 'forms.md',
@@ -104,7 +113,8 @@ export const AGENT_SECTIONS: readonly AgentSection[] = [
   {
     id: 'buttons',
     title: 'Buttons',
-    summary: 'Buttons lists the 7 variants, the heights 32, 36, 40, and 48, and the 8px radius.',
+    summary:
+      'Buttons lists the 7 variants. The unsized primary is 39px. Sized primary heights are 32, 36, 40, and 48. Link radius is 6px. The other variants use 8px.',
     hash: '#components-button',
     pageId: 'components-button',
     file: 'buttons.md',
@@ -113,7 +123,7 @@ export const AGENT_SECTIONS: readonly AgentSection[] = [
     id: 'overlays',
     title: 'Overlays',
     summary:
-      'Overlays covers dropdown menu, popover, tooltip, dialog, tour, and hover on dark product surfaces.',
+      'Overlays covers dropdown menu, popover, tooltip, dialog, tour, and hover. Modal has its own chapter.',
     hash: '#components-overlays',
     pageId: 'components-overlays',
     file: 'overlays.md',
@@ -121,7 +131,8 @@ export const AGENT_SECTIONS: readonly AgentSection[] = [
   {
     id: 'display',
     title: 'Display',
-    summary: 'Display covers badge, tag, avatar, card, and tab specs already in the product.',
+    summary:
+      'Display covers badge, tag, avatar, card, and tab specs already in the product. Breadcrumb has its own chapter.',
     hash: '#components-display',
     pageId: 'components-display',
     file: 'display.md',
@@ -130,12 +141,118 @@ export const AGENT_SECTIONS: readonly AgentSection[] = [
     id: 'toast',
     title: 'Toast',
     summary:
-      'Toast places feedback at the top of the page. Skeleton is drawn from the content\'s own layout with a white 4.5% fill and a slow shimmer.',
+      'Toast places feedback at the top of the page. Skeleton is drawn from the content\'s own layout with a white 4.5% fill and a slow shimmer. Empty has its own chapter.',
     hash: '#components-feedback',
     pageId: 'components-feedback',
     file: 'toast.md',
   },
+  {
+    id: 'icons',
+    title: 'Icons',
+    summary:
+      'Icons lists the five sizes xs 14, sm 16, md 18, lg 20, and xl 24, on a 16px grid, grouped by use. The No data image is 120px.',
+    hash: '#icons',
+    pageId: 'icons',
+    file: 'icons.md',
+  },
+  {
+    id: 'input',
+    title: 'Input area',
+    summary:
+      'Input area is the multi-line prompt surface: 416px wide, 16px radius, textarea min-height 240px.',
+    hash: '#components-controls/controls-input',
+    pageId: 'components-controls',
+    file: 'input.md',
+  },
+  {
+    id: 'search',
+    title: 'Search',
+    summary:
+      'Search is a 40px pill field. One variant shows the shortcut chip. The other leaves it out.',
+    hash: '#components-controls/controls-search',
+    pageId: 'components-controls',
+    file: 'search.md',
+  },
+  {
+    id: 'upload',
+    title: 'Upload',
+    summary: 'Upload is a 32px toolbar icon and a 96px drop tile.',
+    hash: '#components-controls/controls-upload',
+    pageId: 'components-controls',
+    file: 'upload.md',
+  },
+  {
+    id: 'slider',
+    title: 'Slider',
+    summary: 'Slider sets a value on a range. The page shows a medium track, a ticked track, and a small track.',
+    hash: '#components-controls/controls-slider',
+    pageId: 'components-controls',
+    file: 'slider.md',
+  },
+  {
+    id: 'breadcrumb',
+    title: 'Breadcrumb',
+    summary: 'Breadcrumb is the folder path: 14px, ancestors muted, the open folder white, separator /.',
+    hash: '#components-display/display-breadcrumb',
+    pageId: 'components-display',
+    file: 'breadcrumb.md',
+  },
+  {
+    id: 'modal',
+    title: 'Modal',
+    summary:
+      'Modal is a 540px overlay with 20px radius, a title, and a close icon. One variant applies on click. The other has Cancel and Apply.',
+    hash: '#components-overlays/overlays-modal',
+    pageId: 'components-overlays',
+    file: 'modal.md',
+  },
+  {
+    id: 'empty',
+    title: 'Empty',
+    summary: 'Empty is a 56px tile with a 24px folder glyph and a line under it.',
+    hash: '#components-feedback/feedback-empty',
+    pageId: 'components-feedback',
+    file: 'empty.md',
+  },
+  {
+    id: 'rules',
+    title: 'Rules',
+    summary:
+      'Rules copies whenToUse, never, and notFor from the contract. The Rules page stays hidden. This file does not change the contract.',
+    hash: '#components-rules',
+    pageId: 'components-rules',
+    file: 'rules.md',
+  },
 ] as const;
+
+/** Reading order for llms.txt. Every section id appears once. */
+export const LLMS_FOUNDATION_IDS: readonly AgentSectionId[] = [
+  'logo',
+  'color',
+  'spacing',
+  'radius',
+  'typography',
+  'glass',
+  'motion',
+  'icons',
+];
+
+export const LLMS_COMPONENT_IDS: readonly AgentSectionId[] = [
+  'forms',
+  'input',
+  'search',
+  'upload',
+  'slider',
+  'buttons',
+  'overlays',
+  'modal',
+  'display',
+  'breadcrumb',
+  'toast',
+  'empty',
+];
+
+export const LLMS_RULE_IDS: readonly AgentSectionId[] = ['rules'];
 
 export function markdownPath(id: AgentSectionId): string {
   return `/md/${id}.md`;

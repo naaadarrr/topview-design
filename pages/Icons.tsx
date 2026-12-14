@@ -275,7 +275,7 @@ function glyph(id: IconId, size: number): React.ReactNode {
 }
 
 
-const ICONS_PROMPT = `Add Topview icons to this project. Read https://raw.githubusercontent.com/naaadarrr/topview-design/main/pages/Icons.tsx. Use only the icons on that page. The grid is 16px. Sizes are xs 14, sm 16, md 18, lg 20, and xl 24. Do not invent new icons.`;
+const ICONS_PROMPT = `Add Topview icons to this project. Read https://topview-design.vercel.app/md/icons.md. The grid is 16px. Sizes are xs 14, sm 16, md 18, lg 20, and xl 24. The No data image is 120px. Do not invent new icons.`;
 
 const IconsPrompt: React.FC<{ language: Language }> = ({ language }) => {
   const t = translations[language].buttonInventory;

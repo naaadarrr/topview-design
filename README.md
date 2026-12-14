@@ -46,6 +46,8 @@ The easiest way to deploy your Topview.design project is to use the [Vercel Plat
 - **Framework**: React 19
 - **Styling**: Tailwind CSS
 - **Build Tool**: Vite
-- **Typography**: Outfit (Brand), Inter (UI)
-- **Colors**: TopView Blue (#3643FF)
+- **Typography**: Darker Grotesque (titles), Instrument Sans (text styles). Product body defaults to Inter.
+- **Colors**: Brand purple `#731DFB` (`--topview-purple`)
+
+Agents start at [llms.txt](https://topview-design.vercel.app/llms.txt).
 # toppview-design

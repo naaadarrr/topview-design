@@ -1,8 +1,34 @@
 # Display
 
-Display covers badge, tag, avatar, card, tabs, and breadcrumb. Plugin entry cards and creation results sit under Product examples.
+Display covers badge, tag, avatar, card, and tabs. Plugin entry cards and creation results sit under Product examples.
+
+Breadcrumb has its own chapter: [Breadcrumb](https://topview-design.vercel.app/md/breadcrumb.md).
 
 ## Badge
+
+### Purpose
+
+A small label for a status or a count.
+
+### When to use
+
+pending.
+
+### When not to use
+
+pending.
+
+### What to use instead
+
+pending. A category or an attribute is a tag.
+
+### States
+
+pending.
+
+### Accessibility
+
+pending.
 
 ### Allowed
 
@@ -16,6 +42,30 @@ The badge specimen is https://topview-design.vercel.app/#components-display/disp
 
 ## Tag
 
+### Purpose
+
+A small label for a category or an attribute.
+
+### When to use
+
+pending.
+
+### When not to use
+
+pending.
+
+### What to use instead
+
+pending. A status or a count is a badge.
+
+### States
+
+pending.
+
+### Accessibility
+
+pending.
+
 ### Allowed
 
 ModelSelector/Tags.tsx uses a 1px `#4e4e52` border, a transparent fill, and radius 5px. Padding is px 6 and py 4. Type is 11px at white/85, with line-height 14px and a gap of 4.
@@ -25,6 +75,30 @@ ModelSelector/Tags.tsx uses a 1px `#4e4e52` border, a transparent fill, and radi
 The tag specimen is https://topview-design.vercel.app/#components-display/display-tag.
 
 ## Avatar
+
+### Purpose
+
+A picture or initials that stands for a person.
+
+### When to use
+
+pending.
+
+### When not to use
+
+pending.
+
+### What to use instead
+
+pending.
+
+### States
+
+The dock row hover fills `#2f2f2f` over 160ms, and the hover lengthens to 320ms. Press moves the row down 1px. Disabled and error are pending.
+
+### Accessibility
+
+pending.
 
 ### Allowed
 
@@ -38,6 +112,30 @@ The avatar specimen is https://topview-design.vercel.app/#components-display/dis
 
 ## Card
 
+### Purpose
+
+A contained surface for a project, including the hover treatments used on cards.
+
+### When to use
+
+pending.
+
+### When not to use
+
+pending.
+
+### What to use instead
+
+pending.
+
+### States
+
+Rest and hover edges are recorded under Allowed. Disabled and error are pending.
+
+### Accessibility
+
+pending.
+
 ### Allowed
 
 BoardCard starts its grid column at 236px. Shell radius is 16px, padding is 4px, and fill is the frost material (`.material-frost`, `#131313` at 82%, blur 24px). Rest matches the Film Studio poster. The rest state has an inset highlight, a 0 10px 24px shadow, and the resting edge. The resting edge is an inset ring at white/8, a top of `rgba(217, 237, 254, 0.14)`, and a bottom of `rgba(217, 237, 254, 0.12)`. The cover is 4 by 3, with radius 12px and ground `#111214`. An empty board uses the three-cell mosaic at white/3.5 with a 2px gap. The title is 15px semibold Outfit. Meta is 11px medium. The count is white/58 and the rest is white/42. Hover uses the Film Studio poster edge. The hover edge is an inset ring at white/25, with top and bottom highlights at `rgba(217, 237, 254)`. The shadow lifts to 0 14px 30px over 200ms ease.
@@ -49,6 +147,30 @@ The model row menu is up to 540px wide. Radius is 12px, gap is 12px, and padding
 The card specimen is https://topview-design.vercel.app/#components-display/display-card.
 
 ## Tabs
+
+### Purpose
+
+A row of views where one view is current.
+
+### When to use
+
+pending.
+
+### When not to use
+
+pending.
+
+### What to use instead
+
+pending. Two to five short options where one stays selected are a segment.
+
+### States
+
+The active trigger is recorded under Allowed. Disabled and error are pending.
+
+### Accessibility
+
+pending.
 
 ### Allowed
 
@@ -63,3 +185,18 @@ The tab specimen is https://topview-design.vercel.app/#components-display/displa
 The sub-tool switch specimen is https://topview-design.vercel.app/#components-display/display-subtool.
 
 The Home tab specimen is https://topview-design.vercel.app/#components-display/display-home-tabs.
+
+## Light mode
+
+Under `html.light` and a `[data-light-ready]` ancestor, `index.css` sets `--background`, `--surface`, `--surface-raised`, `--fill`, `--text`, `--text-secondary`, `--text-muted`, `--border-subtle`, `--border-strong`, and `--overlay` to the light hexes in the Color role table. The `--tv-color-*` names in that table are not written into `index.css`. This chapter does not rename either set.
+
+Copied from `pages/Components/light-mode.css`:
+
+- Tag border is `--border-strong`. Tag text is `--text-secondary`.
+- Avatar size caption is `#737373`. Dock name is `--text`.
+- Card title is `--text`. Card meta is `#737373`. The stronger meta is `--text-secondary`.
+- The active voice tab fill is `--text` and its text is `#FFFFFF`. An inactive voice tab is `--text-muted`.
+- The active home tab face is `--fill`. Its label is `--text`. An inactive home tab label is `--text-muted`.
+- The display card shell keeps the frost fill (white 76% from `.material-frost`). Its light shadow is `inset 0 0 0 1px var(--border-subtle), 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.06)`. Hover uses `--border-strong`.
+
+A light value for the HOT and NEW badge fills is pending. Those fills are not given a separate light rule in that file.

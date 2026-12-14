@@ -18,14 +18,36 @@ Read in this order.
 - [Typography](https://topview-design.vercel.app/md/typography.md): Typography sets Darker Grotesque for titles, Instrument Sans for body, and the six text styles on this page.
 - [Glass](https://topview-design.vercel.app/md/glass.md): Glass sets the three frost material tiers, their --material-frost-* tokens, the classes, and where each tier is used.
 - [Motion](https://topview-design.vercel.app/md/motion.md): Motion names the duration and ease tokens already in the product.
+- [Icons](https://topview-design.vercel.app/md/icons.md): Icons lists the five sizes xs 14, sm 16, md 18, lg 20, and xl 24, on a 16px grid, grouped by use. The No data image is 120px.
 
 ## Components
 
-- [Forms](https://topview-design.vercel.app/md/forms.md): Forms covers field, title field, select, search select, segment, switch, checkbox, and radio.
-- [Buttons](https://topview-design.vercel.app/md/buttons.md): Buttons lists the 7 variants, the heights 32, 36, 40, and 48, and the 8px radius.
-- [Overlays](https://topview-design.vercel.app/md/overlays.md): Overlays covers dropdown menu, popover, tooltip, dialog, tour, and hover on dark product surfaces.
-- [Display](https://topview-design.vercel.app/md/display.md): Display covers badge, tag, avatar, card, and tab specs already in the product.
-- [Toast](https://topview-design.vercel.app/md/toast.md): Toast places feedback at the top of the page. Skeleton is drawn from the content's own layout with a white 4.5% fill and a slow shimmer.
+- [Forms](https://topview-design.vercel.app/md/forms.md): Forms covers field, title field, select, search select, segment, switch, checkbox, and radio. Input area, search, upload, and slider have their own chapters.
+- [Input area](https://topview-design.vercel.app/md/input.md): Input area is the multi-line prompt surface: 416px wide, 16px radius, textarea min-height 240px.
+- [Search](https://topview-design.vercel.app/md/search.md): Search is a 40px pill field. One variant shows the shortcut chip. The other leaves it out.
+- [Upload](https://topview-design.vercel.app/md/upload.md): Upload is a 32px toolbar icon and a 96px drop tile.
+- [Slider](https://topview-design.vercel.app/md/slider.md): Slider sets a value on a range. The page shows a medium track, a ticked track, and a small track.
+- [Buttons](https://topview-design.vercel.app/md/buttons.md): Buttons lists the 7 variants. The unsized primary is 39px. Sized primary heights are 32, 36, 40, and 48. Link radius is 6px. The other variants use 8px.
+- [Overlays](https://topview-design.vercel.app/md/overlays.md): Overlays covers dropdown menu, popover, tooltip, dialog, tour, and hover. Modal has its own chapter.
+- [Modal](https://topview-design.vercel.app/md/modal.md): Modal is a 540px overlay with 20px radius, a title, and a close icon. One variant applies on click. The other has Cancel and Apply.
+- [Display](https://topview-design.vercel.app/md/display.md): Display covers badge, tag, avatar, card, and tab specs already in the product. Breadcrumb has its own chapter.
+- [Breadcrumb](https://topview-design.vercel.app/md/breadcrumb.md): Breadcrumb is the folder path: 14px, ancestors muted, the open folder white, separator /.
+- [Toast](https://topview-design.vercel.app/md/toast.md): Toast places feedback at the top of the page. Skeleton is drawn from the content's own layout with a white 4.5% fill and a slow shimmer. Empty has its own chapter.
+- [Empty](https://topview-design.vercel.app/md/empty.md): Empty is a 56px tile with a 24px folder glyph and a line under it.
+
+## Rules
+
+- [Rules](https://topview-design.vercel.app/md/rules.md): Rules copies whenToUse, never, and notFor from the contract. The Rules page stays hidden. This file does not change the contract.
+
+## Aliases
+
+These addresses are not a second spec. Each file points at the chapter to read.
+
+- [Agent directory alias](https://topview-design.vercel.app/agents/topview.md): points at this file.
+- [Button alias](https://topview-design.vercel.app/agents/button.md): points at Buttons.
+- [Glass alias](https://topview-design.vercel.app/agents/glass.md): points at Glass.
+- [Hover alias](https://topview-design.vercel.app/agents/hover.md): points at Overlays.
+- [Type alias](https://topview-design.vercel.app/agents/type.md): points at Typography.
 
 Optional MCP: https://topview-design.vercel.app/mcp
 Tools: list_sections, get_section, search_docs.

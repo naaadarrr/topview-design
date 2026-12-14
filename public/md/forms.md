@@ -1,18 +1,64 @@
 # Forms
 
-Forms is split into Fields and Choices. Fields covers field, input, search, select, searchable select, segment, and upload. Choices covers checkbox, switch, radio, and slider.
+Forms is split into Fields and Choices. Fields covers field, title field, and select. Choices covers checkbox, switch, radio, and segment. Search select sits on the Select page.
+
+Input area, search, upload, and slider have their own chapters: [Input area](https://topview-design.vercel.app/md/input.md), [Search](https://topview-design.vercel.app/md/search.md), [Upload](https://topview-design.vercel.app/md/upload.md), and [Slider](https://topview-design.vercel.app/md/slider.md).
 
 ## Switch
+
+### Purpose
+
+A control that turns one setting on or off right away.
 
 ### When to use
 
 A switch takes effect as soon as it is flipped. It fits settings and other surfaces that are not a form. One thing that is on or off is one switch, not two radios.
+
+### When not to use
+
+Do not split one on/off thing into two radios.
+
+### What to use instead
+
+A choice of one value from several is a radio. See Radio.
+
+### States
+
+Light checked fill is `#9452ff`. The light focus ring is `0 0 0 2px var(--surface), 0 0 0 4px rgba(148, 82, 255, 0.5)`. The light track is `--border-strong`. Disabled and error are pending.
+
+### Accessibility
+
+The specimen is a button with `role="switch"`, `aria-checked`, and `aria-label`. A keyboard map beyond the native button is pending.
 
 ### Example
 
 The switch specimen is https://topview-design.vercel.app/#components-controls/controls-switch.
 
 ## Field
+
+### Purpose
+
+A text field for entering a value, including the login email and password.
+
+### When to use
+
+pending.
+
+### When not to use
+
+pending.
+
+### What to use instead
+
+pending. Longer text is Input area.
+
+### States
+
+Focus is recorded under Allowed. Disabled and error are pending.
+
+### Accessibility
+
+The login email specimen sets `aria-label` to Email. The password specimen has show and hide labels. A name for every field is pending.
 
 ### Allowed
 
@@ -30,15 +76,59 @@ The field specimen is https://topview-design.vercel.app/#components-controls/con
 
 ## Title field
 
+### Purpose
+
+pending.
+
+### When to use
+
+pending.
+
+### When not to use
+
+pending.
+
+### What to use instead
+
+pending.
+
+### States
+
+Focus is recorded under Allowed. Disabled and error are pending.
+
+### Accessibility
+
+pending.
+
 ### Allowed
 
 The title is 14px medium, `#ededed`, and sits 12px above the field. Field radius is 8px. Fill is `#242424`. The inset bottom is 1px `#202020`. Padding is 12px. Text is 14px `#fff`. Placeholder is white 40%. The caret is Purple 400 `#9452FF`. Focus outline is 2px Purple 400 `#9452FF`, with offset 2px.
 
 ## Native select
 
+### Purpose
+
+A control for choosing one value from a list.
+
 ### When to use
 
 A select holds a value, status, or option. The choice stays in the field. A dropdown menu holds actions that run on click. Use a select when there are more than five options, the labels are long, or the values are not fixed. The row does not jump.
+
+### When not to use
+
+Do not use a select for actions that run on click. That is a dropdown menu.
+
+### What to use instead
+
+Actions belong in a dropdown menu. Two to five short options that should all stay visible are a segment.
+
+### States
+
+pending. Disabled and error are not recorded here.
+
+### Accessibility
+
+pending.
 
 ### Allowed
 
@@ -50,9 +140,31 @@ The select specimen is https://topview-design.vercel.app/#components-controls/co
 
 ## Checkbox
 
+### Purpose
+
+A control for selecting an option, including several at once.
+
 ### When to use
 
 A checkbox is submitted with the form and needs a save action.
+
+### When not to use
+
+pending.
+
+### What to use instead
+
+pending. A setting that takes effect as soon as it is flipped is a switch.
+
+### States
+
+Disabled opacity is 0.5, recorded under Allowed. Error is pending.
+
+In light mode the box border is `--text-muted` and the fill is `--surface`. Checked fill is `--topview-purple` and the border is transparent. The light focus ring is `0 0 0 2px var(--surface), 0 0 0 4px rgba(115, 29, 251, 0.5)`.
+
+### Accessibility
+
+pending.
 
 ### Allowed
 
@@ -64,9 +176,31 @@ The checkbox specimen is https://topview-design.vercel.app/#components-controls/
 
 ## Radio
 
+### Purpose
+
+A control for picking one option from a set.
+
 ### When to use
 
 Use a radio when the person picks one of several values.
+
+### When not to use
+
+pending.
+
+### What to use instead
+
+One on/off thing is a switch, not two radios.
+
+### States
+
+Hover on the unchecked mark is white/40, recorded under Allowed. Disabled and error are pending.
+
+In light mode the unselected mark is `--text-muted`, hover is `--text`, and the selected mark is `--topview-purple`. Unselected option text is `--text-secondary`. Selected option text is `--text`.
+
+### Accessibility
+
+pending.
 
 ### Allowed
 
@@ -78,9 +212,29 @@ The radio specimen is https://topview-design.vercel.app/#components-controls/con
 
 ## Segment
 
+### Purpose
+
+A row of short options where one option stays selected.
+
 ### When to use
 
 A segment and a select are both single choice. Use a segment for 2 to 5 short options so every option stays visible.
+
+### When not to use
+
+Do not use a segment when there are more than five options, the labels are long, or the values are not fixed.
+
+### What to use instead
+
+That longer list is a select.
+
+### States
+
+Hover on an inactive option is `#3a3a3a`, with no fill transition. Disabled and error are pending.
+
+### Accessibility
+
+pending.
 
 ### Allowed
 
@@ -92,9 +246,29 @@ The segment specimen is https://topview-design.vercel.app/#components-controls/c
 
 ## Search select
 
+### Purpose
+
+pending.
+
 ### When to use
 
 When the list is long, put a search field at the top of the menu, and show an empty state when nothing matches.
+
+### When not to use
+
+pending.
+
+### What to use instead
+
+pending. A page search field is the Search chapter.
+
+### States
+
+The empty state is recorded under Allowed. Disabled and error are pending.
+
+### Accessibility
+
+pending.
 
 ### Allowed
 
@@ -103,3 +277,9 @@ MentionReferenceMenu is 286px wide. The icon is 16px. Row gap is 8px. Padding is
 ### Example
 
 The search select specimen is on the Select page: https://topview-design.vercel.app/#components-controls/controls-select.
+
+## Light mode
+
+Under `html.light` and a `[data-light-ready]` ancestor, `index.css` sets `--background`, `--surface`, `--surface-raised`, `--fill`, `--text`, `--text-secondary`, `--text-muted`, `--border-subtle`, `--border-strong`, and `--overlay` to the light hexes in the Color role table. The `--tv-color-*` names in that table are not written into `index.css`. This chapter does not rename either set.
+
+Switch, checkbox, and radio light values are in those sections. They are copied from `pages/Components/light-mode.css`. A light value for field, title field, native select, segment, or search select is pending unless the control uses a Gray role variable, which follows the light column above.
