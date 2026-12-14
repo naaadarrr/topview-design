@@ -53,7 +53,7 @@ Space grows from inside an element out to page modules.
 ### Radius
 
 [Radius](https://topview-design.vercel.app/md/radius.md) sets `--radius-00` through `--radius-06` and `--radius-pill`.
-Menu item, pill, toast, and sheet stay pending.
+The toast specimen is `--radius-05` (16px). Menu item, pill, and sheet stay pending.
 
 ### Typography
 

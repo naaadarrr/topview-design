@@ -112,7 +112,7 @@ pending.
 
 ### States
 
-`.overlaySpecimens .date-filter-star:disabled` uses opacity 0.3 and `cursor: not-allowed`. `PopoverDateFilter` sets `disabled` on that star when the rating mode is `>` and the star is 3. Text size is 待定. The share popover panel has no disabled rule.
+The Popover page renders the share panel. It has no disabled control. `.share-copy:hover` sets the color to `#ededed` and the fill to white 6%.
 
 ### Accessibility
 
@@ -120,7 +120,7 @@ pending. The registry description says the panel closes on Escape or an outside 
 
 ### Allowed
 
-The Board glass popover uses the same `PANEL_OVERLAY_*` set as BoardDropdownMenu. Fill is `#101010` to 65%, then `rgba(16,16,16,0.68)`. Backdrop blur is 40px. The masked edge is 1px, at white 6%, 4%, and 20%. The panel has a bottom glow. Radius is 16px. The shadow is inset 0 -1px 0 white/16 plus 0 16px 40px `rgba(0,0,0,0.55)`. Width is 288px (`18rem`). Body padding is 8px. The panel sits 8px below the trigger. Text size is 待定.
+The Board glass popover uses the same `PANEL_OVERLAY_*` set as BoardDropdownMenu. Fill is `#101010` to 65%, then `rgba(16,16,16,0.68)`. Backdrop blur is 40px. The masked edge is 1px, at white 6%, 4%, and 20%. The panel has a bottom glow. Radius is 16px. The shadow is inset 0 -1px 0 white/16 plus 0 16px 40px `rgba(0,0,0,0.55)`. Width is 288px (`18rem`). Body padding is 8px. The panel sits 8px below the trigger. `.share-title` is 14px / 20px, weight 600, `#fff`. `.share-desc` is 14px / 20px, `rgba(237, 237, 237, 0.55)`. The link input is 14px / 20px, `#ededed`. `.share-copy` is 13px / 20px.
 
 ### Example
 
