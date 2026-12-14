@@ -155,7 +155,7 @@ Space grows from inside an element out to page modules.
 ### Radius
 
 [Radius](${chapter('radius')}) sets \`--radius-00\` through \`--radius-06\` and \`--radius-pill\`.
-The toast specimen is \`--radius-05\` (16px). Menu item, pill, and sheet stay pending.
+The tooltip specimen is \`--radius-02\` (8px). Menu item is \`--radius-02\` (8px). Segment track and option are \`--radius-pill\`. The toast specimen is \`--radius-05\` (16px). Switch and badge use \`--radius-pill\`. Sheet stays pending.
 
 ### Typography
 

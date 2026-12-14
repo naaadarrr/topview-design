@@ -64,18 +64,18 @@ const Foundations: React.FC<FoundationsProps> = ({ language, section }) => {
 
   const radiusDuties: Duty[] = [
     { name: r.dutyTight, value: `--radius-00 · ${radiusPx('--radius-00')}px`, used: r.dutyTightUsed },
-    { name: r.dutyTooltip, value: `--radius-01 · ${radiusPx('--radius-01')}px`, used: r.dutyTooltipUsed },
-    { name: r.dutyTab, value: `--radius-01 · ${radiusPx('--radius-01')}px`, used: r.dutyTabUsed },
+    { name: r.dutyTooltip, value: `--radius-02 · ${radiusPx('--radius-02')}px`, used: r.dutyTooltipUsed },
+    { name: r.dutyTab, value: r.dutyTabValue, used: r.dutyTabUsed },
     { name: r.dutyButton, value: `--radius-02 · ${radiusPx('--radius-02')}px`, used: r.dutyButtonUsed },
     { name: r.dutyIcon, value: `--radius-02 · ${radiusPx('--radius-02')}px`, used: r.dutyIconUsed },
-    { name: r.dutyMenuItem, value: r.pending, used: r.dutyMenuItemUsed },
-    { name: r.dutySegmentItem, value: `--radius-03 · ${radiusPx('--radius-03')}px`, used: r.dutySegmentItemUsed },
+    { name: r.dutyMenuItem, value: `--radius-02 · ${radiusPx('--radius-02')}px`, used: r.dutyMenuItemUsed },
+    { name: r.dutySegmentItem, value: `--radius-pill · ${radiusPx('--radius-pill')}px`, used: r.dutySegmentItemUsed },
     { name: r.dutyItem, value: `--radius-04 · ${radiusPx('--radius-04')}px`, used: r.dutyItemUsed },
-    { name: r.dutySegmentTrack, value: `--radius-04 · ${radiusPx('--radius-04')}px`, used: r.dutySegmentTrackUsed },
+    { name: r.dutySegmentTrack, value: `--radius-pill · ${radiusPx('--radius-pill')}px`, used: r.dutySegmentTrackUsed },
     { name: r.dutyPanel, value: `--radius-05 · ${radiusPx('--radius-05')}px`, used: r.dutyPanelUsed },
     { name: r.dutyModal, value: `--radius-06 · ${radiusPx('--radius-06')}px`, used: r.dutyModalUsed },
-    { name: r.dutyPill, value: r.pending, used: r.dutyPillUsed },
-    { name: r.dutyToast, value: r.pending, used: r.dutyToastUsed },
+    { name: r.dutyPill, value: `--radius-pill · ${radiusPx('--radius-pill')}px`, used: r.dutyPillUsed },
+    { name: r.dutyToast, value: `--radius-05 · ${radiusPx('--radius-05')}px`, used: r.dutyToastUsed },
     { name: r.dutySheet, value: r.pending, used: r.dutySheetUsed },
   ];
 
