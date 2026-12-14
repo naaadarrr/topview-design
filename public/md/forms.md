@@ -62,15 +62,15 @@ The login email specimen sets `aria-label` to Email. The password specimen has s
 
 ### Allowed
 
-The label is 14px medium, `#ededed`. Helper text is 14px, `#a1a1a1`. Stack gap is 12px. Input height is 36px and radius is 28px. The border is 1px `#262626`. Fill is `#262626` at 30%. Text is 14px `#ededed`. Placeholder is `#a1a1a1`. The caret is Purple 400 `#9452FF`. Focus uses border `#ededed` and a 3px ring at 50%.
+The Field page renders `.login-input`. Radius is `--radius-02` (8px). Padding is `--spacing-04` (12px). Text is 14px / 20px, weight 400, `#fff`. Fill is `--surface-raised` (`#242424`). The inset bottom is 1px `#202020`. Placeholder is white 40%. The caret is Purple 400 `#9452FF`. Focus outline is 2px solid `var(--topview-purple)` (`#731DFB`), offset 2px.
 
-The login field is the live `.field-input`. Fill is `#242424`. The inset bottom is 1px `#343434`. Radius is 3px. Padding is 12px. Text is 16px `#dfdfdf`. Placeholder is `#9c9c9c`. Focus outline is 2px `#614fb3` with offset 2px. Fields are 8px apart.
+The email and password fields sit in `.login-fields`, `--spacing-03` (8px) apart. The password field adds right padding `--spacing-08` (32px) for the show and hide control.
 
-Three glass fields sit on the module-card wash, with radius 8px. Card A is the locked micro-glass fill at 92% with blur 3px. Banner glass is the arrow fill at 60% with blur 6px, without the circle bevel. Daily is the candidate card at 82%. Focus outline is Purple 400 `#9452FF`.
+A second field on the same page puts `.form-field-label` `--spacing-04` (12px) above the input. The label is 14px / 20px, weight 500, `#ededed`.
 
 ### Example
 
-The login field class is `.field-input`.
+The field specimen uses `.login-input`.
 
 The field specimen is https://topview-design.vercel.app/#components-controls/controls-field.
 
@@ -102,7 +102,7 @@ pending.
 
 ### Allowed
 
-The title is 14px medium, `#ededed`, and sits 12px above the field. Field radius is 8px. Fill is `#242424`. The inset bottom is 1px `#202020`. Padding is 12px. Text is 14px `#fff`. Placeholder is white 40%. The caret is Purple 400 `#9452FF`. Focus outline is 2px Purple 400 `#9452FF`, with offset 2px.
+The title is 14px medium, `#ededed`, and sits 12px above the field. Field radius is 8px. Fill is `#242424`. The inset bottom is 1px `#202020`. Padding is 12px. Text is 14px `#fff`. Placeholder is white 40%. The caret is Purple 400 `#9452FF`. Focus outline is 2px solid `var(--topview-purple)` (`#731DFB`), with offset 2px.
 
 ## Native select
 
@@ -132,7 +132,7 @@ pending.
 
 ### Allowed
 
-Height is 36px and width is 160px. Radius is 28px. Border and fill match the input. The browser arrow is removed. The chevron is 16px, `#a1a1a1`, centered, and 14px from the right edge.
+The Select page renders `.select-trigger`, not a browser select. Width is 12rem. Padding is 6px `--spacing-04` (12px). Radius is `--radius-04` (12px). Border is 1px `rgba(255, 255, 255, 0.04)`. Fill is `rgba(255, 255, 255, 0.08)`. Text is 14px / 20px `#fff`. The chevron is 16px, white 40%.
 
 ### Example
 
@@ -238,7 +238,7 @@ pending.
 
 ### Allowed
 
-BoardSegmentedTabs uses 32px pills, a gap of 8px, 13px medium type, and horizontal padding of 12px. Inactive fill is white/3 and inactive text is white/72. Hover is `#3a3a3a` with no fill transition. The selected pill slides in 250ms on `cubic-bezier(0.22, 1, 0.36, 1)`.
+The Segment page renders `.home-mode-tabs`, `.home-mode-indicator`, `.home-mode-edge`, and `.home-mode-tab`. The track is 40px tall, radius `--radius-pill`, padding 2px. The track fill is `linear-gradient(180deg, #26262a 0%, #1e1e21 50%, #232326 100%)`. Each option is 36px tall, at least 128px wide, padding 0 20px, 13px / 16px, weight 500. Inactive text is white 60%. Selected text is `#fff`. The selected pill fill is `linear-gradient(180deg, #3a3a3f 0%, #2c2c30 50%, #333337 100%)`, with shadow `0 6px 18px rgba(0, 0, 0, 0.25)`. It slides on `left` and `width` in 420ms on `--ease-fast`.
 
 ### Example
 
