@@ -25,7 +25,7 @@ Radius sets `--radius-00` through `--radius-pill` for corners in the product.
 | Tooltip | `--radius-02` · 8px | The tooltip specimen `.tt`. |
 | Tab | pill / 8px / 20px | `.voice-tab` is `--radius-pill`. `.subtool-btn` is `--radius-02` (8px). `.home-tab-chip` is 20px. |
 | Button | `--radius-02` · 8px | The button specimen, except link, which uses `--radius-01` (6px). |
-| Icon | `--radius-02` · 8px | Community / Film Studio hover icons, 32×32. |
+| Icon | `--radius-02` · 8px | The hover icon specimen `.module-icon`, 32×32. |
 | Menu item | `--radius-02` · 8px | The dropdown specimen `.tv-menu-item`. |
 | Segment option | `--radius-pill` · 9999px | The segment specimen `.home-mode-tab`. |
 | Item | `--radius-04` · 12px | The select specimen `.select-trigger`, and the card cover. |
