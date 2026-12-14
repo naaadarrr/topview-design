@@ -120,7 +120,7 @@ pending. The registry description says the panel closes on Escape or an outside 
 
 ### Allowed
 
-The Board glass popover uses the same `PANEL_OVERLAY_*` set as BoardDropdownMenu. Fill is `#101010` to 65%, then `rgba(16,16,16,0.68)`. Backdrop blur is 40px. The masked edge is 1px, at white 6%, 4%, and 20%. The panel has a bottom glow. Radius is 16px. The shadow is inset 0 -1px 0 white/16 plus 0 16px 40px `rgba(0,0,0,0.55)`. Width is 288px. FilterMenu uses `w-72`. Body padding is 8px. The panel sits 8px below the trigger. Text size is 待定.
+The Board glass popover uses the same `PANEL_OVERLAY_*` set as BoardDropdownMenu. Fill is `#101010` to 65%, then `rgba(16,16,16,0.68)`. Backdrop blur is 40px. The masked edge is 1px, at white 6%, 4%, and 20%. The panel has a bottom glow. Radius is 16px. The shadow is inset 0 -1px 0 white/16 plus 0 16px 40px `rgba(0,0,0,0.55)`. Width is 288px (`18rem`). Body padding is 8px. The panel sits 8px below the trigger. Text size is 待定.
 
 ### Example
 
@@ -146,7 +146,7 @@ pending.
 
 ### States
 
-Product tooltip values stay 待定.
+The tooltip is hidden until `.tt-wrap` is hovered or focused, then opacity becomes 1. Disabled and error are pending.
 
 ### Accessibility
 
@@ -154,7 +154,7 @@ pending.
 
 ### Allowed
 
-No glass Tooltip exists on origin/develop. Product tooltips differ, so the values stay 待定. Hub uses `#252525` and rounded-md. Radix uses `rgb(30,30,30)` and 10px. Board and Drama V2 use 6px.
+The Tooltip page renders `.tt`. Height is 30px. Padding is 6px 10px. Radius is `--radius-02` (8px). Type is 12px / 16px, weight 500, at white 92%. Fill is `rgba(31, 31, 38, 0.72)`, with `blur(6px) saturate(1.2)`. It sits 8px from the icon. It can appear above, below, to the left, or to the right.
 
 ### Example
 

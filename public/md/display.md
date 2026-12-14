@@ -100,7 +100,7 @@ pending.
 
 ### Allowed
 
-Sidebar/UserAvatar.tsx with no photo is a circle with `shadow-sm`. The gradient runs yellow-400, orange-400, red-500, and purple-500. md is 24px, lg is 32px, and the ui/avatar default is 40px with the same gradient. The dock row in AppSidebar is 40px tall, with radius 10px, border `#232323`, padding 8px, and a 24px photo. The name is 14px medium `#e3e3e3`. The plan is 12px medium `#8A8A8A`. Hover fills `#2f2f2f` over 160ms on `cubic-bezier(0.23, 1, 0.32, 1)`, and the hover lengthens to 320ms. Press moves the row down 1px.
+The Avatar page renders `.avatar.is-user` at 24, 32, and 40px. It is a circle (`--radius-pill`) with `linear-gradient(to bottom right, #facc15, #fb923c, #ef4444, #a855f7)` and shadow `0 1px 2px rgb(0 0 0 / 0.05)`. `.dock-row` is 40px tall, radius `--radius-03` (10px), border 1px `--border-strong` (`#232323`), padding 0 `--spacing-03` (8px), with a 24px `.avatar`. `.dock-name` is 14px medium `#e3e3e3`. `.dock-plan` is 12px medium `--text-muted` (`#8A8A8A`). Hover fill is `--fill` (`#2F2F2F`) over `--dur-fast` (160ms) on `--ease-fast`, and the hover lengthens to 320ms. Press moves the row down 1px.
 
 Avatar group stacks 32px circles with a 4px overlap. Each circle has a 2px ring in the stage ground `--background`, and later circles sit on top. The overflow chip is last: 32px, `--surface-raised`, 11px semibold `--text-secondary`.
 

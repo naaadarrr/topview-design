@@ -272,7 +272,7 @@ pending.
 
 ### Allowed
 
-MentionReferenceMenu is 286px wide. The icon is 16px. Row gap is 8px. Padding is 8px 12px. The divider is white/10. The field is 14px. Placeholder is `#8A8A8A`. Empty copy is 12px `#8A8A8A`.
+The Select page renders `.select-menu.is-search` and `.select-search`. The menu is 286px wide. The icon is 16px. The field gap is `--spacing-03` (8px). Padding is `--spacing-03` `--spacing-04` (8px 12px). The divider is white 10%. The field is 14px. Placeholder and empty copy use `--text-muted` (`#8A8A8A`). Empty type is 12px.
 
 ### Example
 
