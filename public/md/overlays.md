@@ -72,7 +72,7 @@ A value stays in a select.
 
 ### States
 
-A submenu opens on hover and also on click, and it closes when the pointer enters a row of the parent level. Esc or an outside click closes the panel. Disabled and error item styles are pending beyond the registry description.
+A submenu opens on hover and also on click, and it closes when the pointer enters a row of the parent level. Esc or an outside click closes the panel. `.tv-menu-item:disabled` sets `cursor: not-allowed`, opacity 0.4, and a transparent background. An error item style is pending.
 
 ### Accessibility
 
@@ -180,11 +180,11 @@ That wide overlay is Modal.
 
 ### States
 
-Confirmation variants have no top-right close control. The form variant closes on Cancel, overlay click, and Escape. Disabled and error are pending.
+Confirmation variants have no top-right close control. The form variant closes on Cancel, overlay click, and Escape. `.tv-dialog-action:disabled` and its hover use background `rgba(255, 255, 255, 0.86)`, opacity 0.4, and `cursor: default`. `.product-button.tv-dialog-action:disabled` and its hover use background `--surface-raised` (`#242424`). `.danger-board.tv-dialog-action:disabled` and its hover use background `#dc2626`. Error is pending.
 
 ### Accessibility
 
-The form variant closes on Escape. A name and focus rule are pending.
+The form variant closes on Escape. `.tv-dialog-input:focus` uses a 2px `#9452ff` outline, offset 2px. A name for the dialog is pending.
 
 Generic variants only.
 

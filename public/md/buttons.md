@@ -22,13 +22,13 @@ pending.
 
 ## States
 
-Recorded from the specimen CSS. Disabled and loading are pending. There is no disabled or loading rule on these classes.
+Recorded from the specimen CSS. In light mode, under `html.light .buttonInventory[data-light-ready]`, `.product-button:disabled`, `.product-cta:disabled`, and `.cancel-board:disabled` use opacity 0.4 and `cursor: not-allowed`. A dark-mode disabled rule is not set on these classes. A loading rule is not set on these classes.
 
 `prefers-reduced-motion: reduce` removes the transitions on `.product-cta`, `.danger-board`, `.neutral-board`, `.auth-link`, and `.cancel-board`.
 
 ## Accessibility
 
-The specimen controls are native `<button type="button">` elements. The visible label is the word Button. A name, keyboard map, or disabled pattern beyond the native button is pending.
+The specimen controls are native `<button type="button">` elements. The visible label is the word Button. A name and a keyboard map beyond the native button are pending. The light-mode disabled style is recorded under States.
 
 Focus rules that exist in the specimen:
 

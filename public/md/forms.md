@@ -24,7 +24,7 @@ A choice of one value from several is a radio. See Radio.
 
 ### States
 
-Light checked fill is `#9452ff`. The light focus ring is `0 0 0 2px var(--surface), 0 0 0 4px rgba(148, 82, 255, 0.5)`. The light track is `--border-strong`. Disabled and error are pending.
+Light checked fill is `#9452ff`. The light focus ring is `0 0 0 2px var(--surface), 0 0 0 4px rgba(148, 82, 255, 0.5)`. The light track is `--border-strong`. `.board-switch:disabled` and `.board-switch.is-disabled` set `pointer-events: none`, `cursor: not-allowed`, and opacity 0.5. Error is pending.
 
 ### Accessibility
 
@@ -282,4 +282,12 @@ The search select specimen is on the Select page: https://topview-design.vercel.
 
 Under `html.light` and a `[data-light-ready]` ancestor, `index.css` sets `--background`, `--surface`, `--surface-raised`, `--fill`, `--text`, `--text-secondary`, `--text-muted`, `--border-subtle`, `--border-strong`, and `--overlay` to the light hexes in the Color role table. The `--tv-color-*` names in that table are not written into `index.css`. This chapter does not rename either set.
 
-Switch, checkbox, and radio light values are in those sections. They are copied from `pages/Components/light-mode.css`. A light value for field, title field, native select, segment, or search select is pending unless the control uses a Gray role variable, which follows the light column above.
+Switch, checkbox, and radio light values are in those sections. They are copied from `pages/Components/light-mode.css`.
+
+Field `.login-input`, under `html.light .controlsSpecimens [data-light-ready]`, uses fill `--fill`, text `--text`, and `box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06)`. Hover and focus keep that fill and that shadow. Placeholder is `--text-muted`. `.form-field-label` is `--text`. The password toggle is `--text-secondary`. A light value for `.text-input` and `.note-area` is pending.
+
+Native select `.select-trigger` uses border `--border-strong`, fill `--surface`, and text `--text`. Hover and open use fill `--fill`. The chevron is `--text-muted`. `.select-label` is `--text-muted`. `.select-menu` fill is `--surface`, with shadow `0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px -4px rgba(0, 0, 0, 0.10)`. Its edge is `--border-subtle`. Items use text `--text`, and hover, focus, and the active item use fill `--fill`.
+
+Search select `.select-search` uses a `--border-subtle` bottom border. Its icon is `--text-muted` and its input text is `--text`.
+
+A light value for the title field and for segment is pending.
