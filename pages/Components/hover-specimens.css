@@ -29,18 +29,37 @@
   flex-wrap: nowrap;
 }
 
-.hoverSpecimens .samples > .hover-seedance,
-.hoverSpecimens .samples > .hover-poster,
-.hoverSpecimens .samples > .hover-quickstart,
-.hoverSpecimens .samples > .hf-tile {
+.hoverSpecimens .samples > .sample {
   flex: 1 1 0;
-  width: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
   max-width: 240px;
+  min-width: 0;
+}
+
+.hoverSpecimens .samples > .sample > .hover-seedance,
+.hoverSpecimens .samples > .sample > .hover-poster,
+.hoverSpecimens .samples > .sample > .hover-quickstart,
+.hoverSpecimens .samples > .sample > .hf-tile {
+  width: 100%;
   height: auto;
   aspect-ratio: 240 / 136;
-  min-width: 0;
   min-height: 0;
   padding: 0;
+}
+
+.hoverSpecimens .sample-name {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+html.light [data-light-ready] .hoverSpecimens .sample-name {
+  color: var(--text-muted);
 }
 
 .hoverSpecimens .badge {

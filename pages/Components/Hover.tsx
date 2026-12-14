@@ -50,18 +50,30 @@ const Hover: React.FC<HoverProps> = ({ language }) => {
       <section>
         <div className="stage">
           <div className="row samples">
-            <button type="button" className="hover-seedance material-frost material-rim-own" aria-label={t.seedanceTitle} />
-            <button type="button" className="hover-poster" aria-label={t.posterTitle}>
-              <span className="art" aria-hidden="true" />
-              <span className="edge" aria-hidden="true" />
-            </button>
-            <button type="button" className="hover-quickstart" aria-label={t.quickStartTitle}>
-              <span className="media" aria-hidden="true" />
-              <span className="edge" aria-hidden="true" />
-              <span className="glow" aria-hidden="true" />
-              <span className="floor" aria-hidden="true" />
-            </button>
-            <div className="hf-tile" aria-hidden="true" />
+            <div className="sample">
+              <button type="button" className="hover-seedance material-frost material-rim-own" aria-label={t.frostTitle} />
+              <span className="sample-name">{t.frostTitle}</span>
+            </div>
+            <div className="sample">
+              <button type="button" className="hover-poster" aria-label={t.posterTitle}>
+                <span className="art" aria-hidden="true" />
+                <span className="edge" aria-hidden="true" />
+              </button>
+              <span className="sample-name">{t.posterTitle}</span>
+            </div>
+            <div className="sample">
+              <button type="button" className="hover-quickstart" aria-label={t.flatTitle}>
+                <span className="media" aria-hidden="true" />
+                <span className="edge" aria-hidden="true" />
+                <span className="glow" aria-hidden="true" />
+                <span className="floor" aria-hidden="true" />
+              </button>
+              <span className="sample-name">{t.flatTitle}</span>
+            </div>
+            <div className="sample">
+              <div className="hf-tile" role="img" aria-label={t.glassTitle} />
+              <span className="sample-name">{t.glassTitle}</span>
+            </div>
           </div>
         </div>
       </section>

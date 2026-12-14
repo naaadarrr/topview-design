@@ -589,18 +589,17 @@ html.light [data-light-ready] .displaySpecimens .board-card-cell {
   background: var(--border-subtle);
 }
 
-/* 1. .hover-seedance: softly raised tile. Dark = #131313 with a 0.5px top highlight and a dark bottom lip;
-   hover brightens it and a soft glow appears at the top center.
-   Light = near-white raised tile (#FAFAFA) with a crisp white top highlight, a fine gray lip at the bottom
-   and a soft lift; hover lifts it further and the top-center glow turns white. */
+/* 1. .hover-seedance. Dark frost is .material-frost (82% #131313, blur 24px saturate 1.5)
+   with a top highlight and a bottom lip: inset 0 0.5px rgba(255,255,255,0.2), inset 0 -1px rgba(0,0,0,0.85),
+   and 0 1px rgba(0,0,0,0.18). Light keeps the frost blur and the 76% translucency, but the fill
+   is a light neutral gray instead of white, so the card is not pure white on #FAFAFA. Same two edges:
+   a white top highlight and a light neutral-gray bottom shadow. */
 html.light [data-light-ready] .hover-seedance {
-  /* Fill comes from .material-frost (white 76%). */
-  /* Outer 1px rim, so the inner white top highlight can no longer paint over the top edge. */
+  background-color: rgba(238, 238, 238, 0.76);
   box-shadow:
-    0 0 0 1px var(--border-subtle),
     inset 0 1px 0 #FFFFFF,
-    0 1px 2px rgba(0, 0, 0, 0.05),
-    0 6px 16px rgba(0, 0, 0, 0.05);
+    inset 0 -1px 0 rgba(0, 0, 0, 0.10),
+    0 1px 0 rgba(0, 0, 0, 0.04);
   transition: box-shadow 300ms var(--ease-fast), filter 300ms var(--ease-fast);
 }
 html.light [data-light-ready] .hover-seedance::after {
@@ -655,22 +654,23 @@ html.light [data-light-ready] .hover-quickstart .floor {
   background: linear-gradient(to right, rgba(115, 115, 115, 0), rgba(115, 115, 115, 0.38), rgba(115, 115, 115, 0));
 }
 
-/* 4. .hf-tile: glass tile, the brightest and glossiest of the four. Dark = translucent fill, top-lit vertical
-   gradient, bright 1.5px specular line at the top and bottom edges, soft inner shade, drop shadow; hover brightens.
-   Light = translucent white glass with the same top-lit gradient, white specular top and bottom edges,
-   fine gray rim and a soft lift; hover brightens it toward white and sharpens the specular edges. */
+/* 4. .hf-tile. Dark glass, kept as the model:
+   fill rgba(31, 31, 38, 0.6), sheen white 6% dying at 50%, blur(6px) saturate(1.2),
+   1px rim white 7%, specular inset 0 3px 0 -1.5px and inset 0 -2.5px 0 -1.5px at white 40%,
+   a 4px inner shade, drop 0 4px 12px -3px.
+   Light uses the same layers. The fill is a neutral gray at 62%, with no blue cast, so it stays glass on #FAFAFA.
+   The sheen still dies at mid-height. The bottom edge is a white specular line, not a gray band. */
 html.light [data-light-ready] .hf-tile {
-  background-color: rgba(255, 255, 255, 0.7);
-  background-image: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.35) 50%, rgba(255, 255, 255, 0.35) 100%);
+  background-color: rgba(207, 207, 207, 0.62);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 50%);
   -webkit-backdrop-filter: blur(6px) saturate(1.2);
   backdrop-filter: blur(6px) saturate(1.2);
   box-shadow:
-    inset 0 0 0 1px var(--border-subtle),
     inset 0 3px 0 -1.5px #FFFFFF,
-    inset 0 -2.5px 0 -1.5px rgba(255, 255, 255, 0.95),
-    inset 0 -1px 4px 0 rgba(0, 0, 0, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.04),
-    0 4px 12px -3px rgba(0, 0, 0, 0.12);
+    inset 0 -2.5px 0 -1.5px rgba(255, 255, 255, 0.96),
+    inset 0 0 0 1px rgba(168, 168, 168, 0.9),
+    inset 0 -1px 4px 0 rgba(0, 0, 0, 0.06),
+    0 4px 12px -3px rgba(0, 0, 0, 0.16);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -686,12 +686,10 @@ html.light [data-light-ready] .hf-tile {
 
   html.light [data-light-ready] .hover-seedance:hover {
     filter: none;
-    background-color: var(--material-frost-thick-bg);
     box-shadow:
-      0 0 0 1px var(--border-strong),
       inset 0 1px 0 #FFFFFF,
-      0 2px 4px rgba(0, 0, 0, 0.05),
-      0 10px 24px -4px rgba(0, 0, 0, 0.10);
+      inset 0 -1px 0 rgba(0, 0, 0, 0.16),
+      0 1px 0 rgba(0, 0, 0, 0.06);
   }
   html.light [data-light-ready] .hover-seedance:hover::before {
     box-shadow: inset 0 1px 0 #FFFFFF;
@@ -719,15 +717,7 @@ html.light [data-light-ready] .hf-tile {
   }
 
   html.light [data-light-ready] .hf-tile:hover {
-    filter: none;
-    background-color: rgba(255, 255, 255, 0.92);
-    box-shadow:
-      inset 0 0 0 1px var(--border-strong),
-      inset 0 3px 0 -1.5px #FFFFFF,
-      inset 0 -2.5px 0 -1.5px #FFFFFF,
-      inset 0 -1px 4px 0 rgba(0, 0, 0, 0.05),
-      0 2px 4px rgba(0, 0, 0, 0.05),
-      0 6px 16px -3px rgba(0, 0, 0, 0.14);
+    filter: brightness(1.08);
   }
 }
 

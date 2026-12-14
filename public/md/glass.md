@@ -37,7 +37,7 @@ Foundation tokens live in index.css, dark in `:root` and light in `html.light`.
 
 Add one class to the element: `.material-frost-thin`, `.material-frost`, or `.material-frost-thick`. The class sets the fill, the blur (`backdrop-filter` and `-webkit-backdrop-filter`), the highlight, and the 1px edge. The edge is drawn on `::after`.
 
-A component that owns a locked edge on `::after` adds `.material-rim-own` and keeps its own edge. The board card and `.hover-seedance` do this.
+A component that owns a locked edge on `::after` adds `.material-rim-own` and keeps its own edge. The board card and the Frost hover card (`.hover-seedance`) do this.
 
 The carousel arrow and the module icon keep their top and bottom highlight bars. Their 1px edge is a ring that is brightest at the top and bottom and fades at the sides. In dark mode a white 3% layer sits on the thin fill. These belong to the arrow and the icon only.
 
@@ -49,7 +49,7 @@ When the user asks for less transparency (`prefers-reduced-transparency: reduce`
 
 - `.arrow-final` and `.module-icon`: frost-thin.
 - The board card on the Display page: frost.
-- `.hover-seedance` on the hover page: frost. `.hf-tile`, `.hover-poster`, and `.hover-quickstart` do not use it.
+- Frost hover card (`.hover-seedance`): frost. Glass (`.hf-tile`), Poster (`.hover-poster`), and Flat (`.hover-quickstart`) do not use it.
 
 ### Example
 

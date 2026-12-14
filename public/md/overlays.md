@@ -18,9 +18,9 @@ Hover is a behavior and material rule. It is not a color token, and it is not pa
 
 ### Example
 
-Use `.hover-seedance`, `.hover-poster`, `.hover-quickstart`, and `.hf-tile`.
+Four cards, named by type: Frost (`.hover-seedance`), Poster (`.hover-poster`), Flat (`.hover-quickstart`), and Glass (`.hf-tile`).
 
-`.hover-seedance` takes its fill and blur from `.material-frost` (copy registry/material.css too). `.hf-tile`, `.hover-poster`, and `.hover-quickstart` do not use the material.
+Frost takes its fill and blur from `.material-frost` (copy registry/material.css too). Glass, Poster, and Flat do not use the material.
 
 The hover page is https://topview-design.vercel.app/#components-overlays/overlays-hover-card.
 
