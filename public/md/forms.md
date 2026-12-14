@@ -64,7 +64,7 @@ The login email specimen sets `aria-label` to Email. The password specimen has s
 
 The Field page renders `.login-input`. Radius is `--radius-02` (8px). Padding is `--spacing-04` (12px). Text is 14px / 20px, weight 400, `#fff`. Fill is `--surface-raised` (`#242424`). The inset bottom is 1px `#202020`. Placeholder is white 40%. The caret is Purple 400 `#9452FF`. Focus outline is 2px solid `var(--topview-purple)` (`#731DFB`), offset 2px.
 
-The email and password fields sit in `.login-fields`, `--spacing-03` (8px) apart. The password field adds right padding `--spacing-08` (32px) for the show and hide control.
+The email and password fields sit in `.login-fields`, `--spacing-03` (8px) apart. The password field adds right padding `--spacing-08` (40px) for the show and hide control.
 
 A second field on the same page puts `.form-field-label` `--spacing-04` (12px) above the input. The label is 14px / 20px, weight 500, `#ededed`.
 

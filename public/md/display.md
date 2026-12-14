@@ -140,8 +140,6 @@ pending.
 
 BoardCard starts its grid column at 236px. Shell radius is 16px, padding is 4px, and fill is the frost material (`.material-frost`, `#131313` at 82%, blur 24px). Rest matches the Film Studio poster. The rest state has an inset highlight, a 0 10px 24px shadow, and the resting edge. The resting edge is an inset ring at white/8, a top of `rgba(217, 237, 254, 0.14)`, and a bottom of `rgba(217, 237, 254, 0.12)`. The cover is 4 by 3, with radius 12px and ground `#111214`. An empty board uses the three-cell mosaic at white/3.5 with a 2px gap. The title is 15px semibold Outfit. Meta is 11px medium. The count is white/58 and the rest is white/42. Hover uses the Film Studio poster edge. The hover edge is an inset ring at white/25, with top and bottom highlights at `rgba(217, 237, 254)`. The shadow lifts to 0 14px 30px over 200ms ease.
 
-The model row menu is up to 540px wide. Radius is 12px, gap is 12px, and padding is 12×10. The icon well is 40px, with radius 12px, border white/5, and fill white/8. The name is 14px semibold. The selected fill is `#333333` with a 16px check. The resting row is transparent and hovers to `#1a1a1a`.
-
 ### Example
 
 The card specimen is https://topview-design.vercel.app/#components-display/display-card.
@@ -174,9 +172,11 @@ pending.
 
 ### Allowed
 
-ui/tabs.tsx sets the list to h-9, radius 12px, white/5, and padding 4. The trigger uses radius 8px, px 12, py 6, and 14px medium at white/70. The active trigger is white with black text and `shadow-sm`.
+The Tabs page renders `.voice-tabs` and `.voice-tab`. The row gap is `--spacing-02` (4px). Each tab is a pill, padding 6px `--spacing-04` (12px), 14px / 20px, weight 500, text white 70%, fill transparent. The active tab is `#fff` with black text and shadow `0 1px 2px rgb(0 0 0 / 0.05)`.
 
-The page also shows a sub-tool switch and Home tabs.
+The same section renders `.subtool-btn`: height 32px, radius `--radius-02` (8px), padding 0 `--spacing-04` (12px), 14px, weight 500, text `--text-muted`. Hover text is `#fff`. The active fill is `#3d3d3d` with `#fff` text.
+
+It also renders `.home-tab-chip`: height 36px, radius 20px, 13px, weight 500. The face is radius 19px, padding 0 14px, text white 72%, fill white 3%. The active face is `linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.08) 100%)`.
 
 ### Example
 
