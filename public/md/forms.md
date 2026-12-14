@@ -230,7 +230,7 @@ That longer list is a select.
 
 ### States
 
-Hover on an inactive option is `#3a3a3a`, with no fill transition. Disabled and error are pending.
+The Segment page renders `.home-mode-tab`. An inactive `.home-mode-tab:not(.is-active):hover` sets the color to `rgba(255, 255, 255, 0.9)`. The color transition is `var(--dur-base)` on ease. `:focus-visible` uses a 2px outline at white 40%, offset 2px. Disabled and error are pending.
 
 ### Accessibility
 
@@ -290,4 +290,6 @@ Native select `.select-trigger` uses border `--border-strong`, fill `--surface`,
 
 Search select `.select-search` uses a `--border-subtle` bottom border. Its icon is `--text-muted` and its input text is `--text`.
 
-The title field specimen is the labeled field on the Field page: `.form-field-label` above `.login-input`. There is no separate title-field class. Its light values are the `.login-input` and `.form-field-label` values above. Segment has no light rule. A light value for segment is pending.
+The title field specimen is the labeled field on the Field page: `.form-field-label` above `.login-input`. There is no separate title-field class. Its light values are the `.login-input` and `.form-field-label` values above.
+
+The Segment specimen renders `.home-mode-tabs`, `.home-mode-indicator`, `.home-mode-edge`, and `.home-mode-tab`. In light mode `.home-mode-tabs` uses background `--fill` and `box-shadow: inset 0 0 0 1px var(--border-subtle)`. `.home-mode-indicator` uses background `--surface` and shadow `0 1px 3px rgba(0, 0, 0, 0.1), inset 0 0 0 1px var(--border-subtle)`. `.home-mode-edge` and `.home-mode-edge.is-soft` use background none. `.home-mode-tab` color is `--text-muted`. `.home-mode-tab.is-active` and `.home-mode-tab:not(.is-active):hover` use color `--text`. `.home-mode-tab:focus-visible` uses `outline: none` and `box-shadow: inset 0 0 0 2px var(--topview-purple)`.
