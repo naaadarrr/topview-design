@@ -290,4 +290,4 @@ Native select `.select-trigger` uses border `--border-strong`, fill `--surface`,
 
 Search select `.select-search` uses a `--border-subtle` bottom border. Its icon is `--text-muted` and its input text is `--text`.
 
-A light value for the title field and for segment is pending.
+The title field specimen is the labeled field on the Field page: `.form-field-label` above `.login-input`. There is no separate title-field class. Its light values are the `.login-input` and `.form-field-label` values above. Segment has no light rule. A light value for segment is pending.

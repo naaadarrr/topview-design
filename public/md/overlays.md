@@ -112,7 +112,7 @@ pending.
 
 ### States
 
-pending. Text size is 待定.
+`.overlaySpecimens .date-filter-star:disabled` uses opacity 0.3 and `cursor: not-allowed`. `PopoverDateFilter` sets `disabled` on that star when the rating mode is `>` and the star is 3. Text size is 待定. The share popover panel has no disabled rule.
 
 ### Accessibility
 
@@ -218,7 +218,7 @@ pending.
 
 ### States
 
-pending.
+`.guide-close:hover` sets the color to white 90% and the fill to white 10%. `.guide-back:hover` sets the text to white 90%. `.guide-action:hover` sets opacity 0.9. Disabled and error are pending.
 
 ### Accessibility
 
@@ -245,5 +245,7 @@ Copied from `pages/Components/light-mode.css`. Class names below are style hooks
 - Popover and modal panels use `--surface`. The popover stage uses `--surface-raised`.
 - Dialog panel fill is `rgba(255, 255, 255, 0.94)`. Description text is `#737373`.
 - Menu panel fill is `--surface`.
+- Tooltip `.tt` is `--text` fill, `#FFFFFF` text, and shadow `0 4px 12px rgba(0, 0, 0, 0.14)`.
+- Tour `.guide-bubble` uses `drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06))` and `drop-shadow(0 10px 24px rgba(0, 0, 0, 0.10))`. `.guide-surface` shadow is none. The stroke stops are `#D1D5DC`, and the first and last stops are `rgba(0, 0, 0, 0.14)`. Title is `#6819E3`. Body, step, and close are `--text-muted`. Highlight is `--text`. Close hover is `rgba(0, 0, 0, 0.06)` with text `--text`. The action fill is `--text`, text `#FFFFFF`. `.cover-tour` fill is `--surface`, border `--border-subtle`.
 
-Hover shadow stacks for the four cards, and the tour bubble, stay in that CSS file. A value not copied here is pending.
+Hover shadow stacks for the four cards, and the rest of the cover-tour light rules, stay in that CSS file.
