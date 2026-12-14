@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { handleMcpBody, mcpCorsHeaders, mcpInfo } from './mcp.ts';
+import { handleMcpBody, mcpCorsHeaders, mcpInfo } from './mcp.js';
 
 function readBody(req: IncomingMessage): Promise<string> {
   return new Promise((resolve, reject) => {

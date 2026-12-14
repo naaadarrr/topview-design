@@ -1,5 +1,5 @@
 import catalog from './catalog.json' with { type: 'json' };
-import { MCP_URL, ORIGIN, pageUrl, sectionByIdOrTitle, type AgentSectionId } from './sections.ts';
+import { MCP_URL, ORIGIN, pageUrl, sectionByIdOrTitle, type AgentSectionId } from './sections.js';
 
 export const PROTOCOL_VERSION = '2025-03-26';
 export const SERVER_NAME = 'topview-design';
