@@ -32,9 +32,7 @@ pending.
 
 ### Allowed
 
-HOT and NEW come from ModelSelector/Badges.tsx. The wrapper is 1px with radius 8px. The face uses px 6, radius 8px, 10px semibold white, and line-height 14px. HOT steps from `#eb0000` to `#95008a` to `#3300fc`. NEW is `#FF0000`.
-
-The status badge is a 16px pill with 12px medium type and 8px padding. Fill is a flat 15% and glow is 50%. Purple is Purple 300 `#A873FF`. Gold is Enterprise Gold `#FFD666`. HOT is `#EB0000` and NEW is `#FF0000`.
+The Badge page renders four `.hf-badge` pills: Purple, Gold, HOT, and NEW. Each is 16px tall, radius `--radius-pill`, padding 0 `--spacing-03` (8px), 12px medium. Fill is a flat 15% and glow is 50%. Purple is Purple 300 `#A873FF`. Gold is Enterprise Gold `#FFD666`. HOT is `#EB0000` and NEW is `#FF0000`.
 
 ### Example
 
@@ -68,7 +66,7 @@ pending.
 
 ### Allowed
 
-ModelSelector/Tags.tsx uses a 1px `#4e4e52` border, a transparent fill, and radius 5px. Padding is px 6 and py 4. Type is 11px at white/85, with line-height 14px and a gap of 4.
+The Tag page renders `.model-tag`. The border is 1px `#4e4e52`, the fill is transparent, and the radius is `--radius-01` (6px). Padding is 6px by `--spacing-02` (4px). Type is 11px / 14px at white 85%. The row gap is `--spacing-02` (4px).
 
 ### Example
 

@@ -168,7 +168,7 @@ pending.
 
 ### Allowed
 
-The box is 16×16, with padding 2px and radius 2px. Border is white/70. Checked fill is the current brand primary `#731DFB`, the checked border is transparent, and the check is `hsl(210 40% 98%)`. Disabled opacity is 0.5. BackupCodesPanel pairs the box with a 13px white/70 label and a 10px gap. Activity forms override the checked fill to `#d7b56d` and the radius to 4px.
+The Checkbox page renders `.form-checkbox` in `.choice-row`. The box is 16×16, with padding 2px and radius 2px. Border is white/70. Checked fill is the current brand primary `#731DFB`, the checked border is transparent, and the check is `hsl(210 40% 98%)`. Disabled opacity is 0.5. The label row gap is `--spacing-03` (8px). The label is 13px, white 70%.
 
 ### Example
 
@@ -284,7 +284,7 @@ Under `html.light` and a `[data-light-ready]` ancestor, `index.css` sets `--back
 
 Switch, checkbox, and radio light values are in those sections. They are copied from `pages/Components/light-mode.css`.
 
-Field `.login-input`, under `html.light .controlsSpecimens [data-light-ready]`, uses fill `--fill`, text `--text`, and `box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06)`. Hover and focus keep that fill and that shadow. Placeholder is `--text-muted`. `.form-field-label` is `--text`. The password toggle is `--text-secondary`. A light value for `.text-input` and `.note-area` is pending.
+Field `.login-input`, under `html.light .controlsSpecimens [data-light-ready]`, uses fill `--fill`, text `--text`, and `box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06)`. Hover and focus keep that fill and that shadow. Placeholder is `--text-muted`. `.form-field-label` is `--text`. The password toggle is `--text-secondary`. `.text-input` and `.note-area` are not rendered on the Field page.
 
 Native select `.select-trigger` uses border `--border-strong`, fill `--surface`, and text `--text`. Hover and open use fill `--fill`. The chevron is `--text-muted`. `.select-label` is `--text-muted`. `.select-menu` fill is `--surface`, with shadow `0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px -4px rgba(0, 0, 0, 0.10)`. Its edge is `--border-subtle`. Items use text `--text`, and hover, focus, and the active item use fill `--fill`.
 
