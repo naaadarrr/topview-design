@@ -21,7 +21,7 @@ Radius sets `--radius-00` through `--radius-pill` for corners in the product.
 
 | Duty | Value | Used |
 |---|---|---|
-| Icon tile | `--radius-00` · 4px | Alert B icon tile 36×36 and close 28×28. |
+| Icon tile | `--radius-00` · 4px | The spacing page diagram `.space-nest-icon`, 16×16. |
 | Tooltip | `--radius-02` · 8px | The tooltip specimen `.tt`. |
 | Tab | pill / 8px / 20px | `.voice-tab` is `--radius-pill`. `.subtool-btn` is `--radius-02` (8px). `.home-tab-chip` is 20px. |
 | Button | `--radius-02` · 8px | The button specimen, except link, which uses `--radius-01` (6px). |
