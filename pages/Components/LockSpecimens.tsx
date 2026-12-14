@@ -138,13 +138,13 @@ const LockSpecimens: React.FC<LockSpecimensProps> = ({ lockId, language }) => {
       <div className="glassSpecimens">
         <div className="stage">
           <div className="row" style={{ gap: 20, alignItems: 'center' }}>
-            <span className="module-icon" aria-hidden="true" style={{ position: 'relative' }}>
+            <span className="module-icon material-frost-thin" aria-hidden="true" style={{ position: 'relative' }}>
               <ArrowUpRightIcon />
             </span>
-            <button type="button" className="module-icon" aria-label={t.soundOn} style={{ position: 'relative' }}>
+            <button type="button" className="module-icon material-frost-thin" aria-label={t.soundOn} style={{ position: 'relative' }}>
               <Volume2Icon />
             </button>
-            <button type="button" className="module-icon" aria-label={t.muted} style={{ position: 'relative' }}>
+            <button type="button" className="module-icon material-frost-thin" aria-label={t.muted} style={{ position: 'relative' }}>
               <VolumeXIcon />
             </button>
           </div>
@@ -178,7 +178,7 @@ const LockSpecimens: React.FC<LockSpecimensProps> = ({ lockId, language }) => {
           <div className="row" style={{ gap: 28, alignItems: 'center' }}>
             <div>
               <div className="state-label">{t.interactive}</div>
-              <button className="arrow-final" type="button" aria-label="Next">
+              <button className="arrow-final material-frost-thin" type="button" aria-label="Next">
                 <ChevronRightIcon />
               </button>
             </div>
@@ -194,7 +194,7 @@ const LockSpecimens: React.FC<LockSpecimensProps> = ({ lockId, language }) => {
                 ).map(([cls, label]) => (
                   <figure key={label}>
                     <button
-                      className={`arrow-final ${cls}`}
+                      className={`arrow-final material-frost-thin ${cls}`}
                       type="button"
                       tabIndex={-1}
                       aria-hidden="true"

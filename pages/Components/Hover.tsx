@@ -5,7 +5,7 @@ import '../../registry/hover.css';
 import './button-inventory.css';
 import './hover-specimens.css';
 
-const HOVER_PROMPT = `Add a Topview hover card to this project. Read https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/hover.css. Copy those treatments. Use only .hover-seedance, .hover-poster, .hover-quickstart, and .hf-tile. Hover is an edge highlight or sheen, plus glow and a bottom highlight. Do not substitute a brighter gray. Do not invent a new hover.`;
+const HOVER_PROMPT = `Add a Topview hover card to this project. Read https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/hover.css. Copy those treatments. Use only .hover-seedance, .hover-poster, .hover-quickstart, and .hf-tile. .hover-seedance also takes .material-frost .material-rim-own, so copy registry/material.css too. Hover is an edge highlight or sheen, plus glow and a bottom highlight. Do not substitute a brighter gray. Do not invent a new hover.`;
 
 const HoverPrompt: React.FC<{ language: Language }> = ({ language }) => {
   const t = translations[language].buttonInventory;
@@ -50,7 +50,7 @@ const Hover: React.FC<HoverProps> = ({ language }) => {
       <section>
         <div className="stage">
           <div className="row samples">
-            <button type="button" className="hover-seedance" aria-label={t.seedanceTitle} />
+            <button type="button" className="hover-seedance material-frost material-rim-own" aria-label={t.seedanceTitle} />
             <button type="button" className="hover-poster" aria-label={t.posterTitle}>
               <span className="art" aria-hidden="true" />
               <span className="edge" aria-hidden="true" />

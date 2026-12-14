@@ -4,8 +4,7 @@ import { Language, translations } from '../translations';
 import GlassSpecimens from './Components/Glass';
 import './Components/button-inventory.css';
 
-const GLASS_PROMPT = `Add Topview glass to this project. Read https://raw.githubusercontent.com/naaadarrr/topview-design/main/pages/Components/glass-specimens.css. Copy only .arrow-final, .card-micro.a, .card-micro.daily, .g, and .module-icon. frost-thin is .g (fill 60%, blur 6px). frost is .card-micro.daily (fill 82%, blur 3px). frost-thick is .card-micro.a (fill 92%, blur 3px). Do not copy .material-plate or the toast dock. Do not invent new ones.`;
-
+const GLASS_PROMPT = `Add Topview glass to this project. Read https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/material.css and the --material-frost-* tokens in index.css. Pick one tier: .material-frost-thin for small controls over images or media, .material-frost for cards (the default), .material-frost-thick for floating panels that must keep text readable. Do not use a tier on a Modal, Dialog, menu, or Popover. Do not invent a new glass.`;
 const GlassPrompt: React.FC<{ language: Language }> = ({ language }) => {
   const t = translations[language].buttonInventory;
   const [copied, setCopied] = useState(false);

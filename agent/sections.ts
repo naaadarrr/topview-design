@@ -79,7 +79,7 @@ export const AGENT_SECTIONS: readonly AgentSection[] = [
     id: 'glass',
     title: 'Glass',
     summary:
-      'Glass names the five allowed glass classes and the specs for frost-thin, frost, and frost-thick.',
+      'Glass sets the three frost material tiers, their --material-frost-* tokens, the classes, and where each tier is used.',
     hash: '#glass',
     pageId: 'glass',
     file: 'glass.md',

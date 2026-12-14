@@ -6,15 +6,12 @@ interface GlassProps {
   language: Language;
 }
 
-type MaterialStatus = 'locked' | 'candidate';
-
 type GlassMaterial = {
   id: 'banner' | 'card-a' | 'daily';
   plateClass: string;
   name: string;
   spec: string;
   use: string;
-  status: MaterialStatus;
 };
 
 // lucide chevron-left, as TopviewBanner.tsx imports it (lucide-react 0.468.0, origin/develop b0c5a29).
@@ -65,33 +62,30 @@ const Glass: React.FC<GlassProps> = ({ language }) => {
   const materials: GlassMaterial[] = [
     {
       id: 'banner',
-      plateClass: 'material-plate g',
+      plateClass: 'material-plate material-frost-thin',
       name: t.materialBanner,
       spec: t.materialBannerSpec,
       use: t.materialBannerUse,
-      status: 'locked',
     },
     {
       id: 'daily',
-      plateClass: 'material-plate card-micro daily',
+      plateClass: 'material-plate material-frost',
       name: t.materialDaily,
       spec: t.materialDailySpec,
       use: t.materialDailyUse,
-      status: 'candidate',
     },
     {
       id: 'card-a',
-      plateClass: 'material-plate card-micro a',
+      plateClass: 'material-plate material-frost-thick',
       name: t.materialCardA,
       spec: t.materialCardASpec,
       use: t.materialCardAUse,
-      status: 'locked',
     },
   ];
   const selected = materials.find((material) => material.id === selectedId);
 
   return (
-    <div className="glassSpecimens space-y-24">
+    <div className="glassSpecimens space-y-24" data-light-ready="">
       <section>
         <SectionHeading title={t.materialsTitle} />
         <div className="stage">
@@ -117,10 +111,10 @@ const Glass: React.FC<GlassProps> = ({ language }) => {
         <SectionHeading title={t.arrowTitle} />
         <div className="stage">
           <div className="row" style={{ gap: 28, alignItems: 'center' }}>
-            <button className="arrow-final" type="button" aria-label="Previous">
+            <button className="arrow-final material-frost-thin" type="button" aria-label="Previous">
               <ChevronLeftIcon />
             </button>
-            <button className="arrow-final" type="button" aria-label="Next">
+            <button className="arrow-final material-frost-thin" type="button" aria-label="Next">
               <ChevronRightIcon />
             </button>
           </div>
@@ -131,8 +125,16 @@ const Glass: React.FC<GlassProps> = ({ language }) => {
         <SectionHeading title={t.cardsTitle} />
         <div className="stage">
           <div className="cards">
-            <div className="card-micro a is-plate" />
-            <div className="card-micro daily is-plate" />
+            {([
+              ['material-frost-thick', t.materialCardA],
+              ['material-frost', t.materialDaily],
+            ] as const).map(([tier, name]) => (
+              <div key={tier} className={'card-micro is-plate ' + tier}>
+                <div className="cap">{name}</div>
+                <h3>{t.cardHeading}</h3>
+                <p>{t.cardBody}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -141,13 +143,13 @@ const Glass: React.FC<GlassProps> = ({ language }) => {
         <SectionHeading title={t.hoverIconsTitle} />
         <div className="stage">
           <div className="row" style={{ gap: 20, alignItems: 'center' }}>
-            <span className="module-icon" aria-hidden="true" style={{ position: 'relative' }}>
+            <span className="module-icon material-frost-thin" aria-hidden="true" style={{ position: 'relative' }}>
               <ArrowUpRightIcon />
             </span>
-            <button type="button" className="module-icon" aria-label={t.soundOn} style={{ position: 'relative' }}>
+            <button type="button" className="module-icon material-frost-thin" aria-label={t.soundOn} style={{ position: 'relative' }}>
               <Volume2Icon />
             </button>
-            <button type="button" className="module-icon" aria-label={t.muted} style={{ position: 'relative' }}>
+            <button type="button" className="module-icon material-frost-thin" aria-label={t.muted} style={{ position: 'relative' }}>
               <VolumeXIcon />
             </button>
           </div>

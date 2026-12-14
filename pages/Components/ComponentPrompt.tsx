@@ -4,7 +4,7 @@ import { Language, translations } from '../../translations';
 import { BUTTON_PROMPT } from './ButtonInventory';
 import './button-inventory.css';
 
-const HOVER_PROMPT = `Add a Topview hover card to this project. Read https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/hover.css. Copy those treatments. Use only .hover-seedance, .hover-poster, .hover-quickstart, and .hf-tile. Hover is an edge highlight or sheen, plus glow and a bottom highlight. Do not substitute a brighter gray. Do not invent a new hover.`;
+const HOVER_PROMPT = `Add a Topview hover card to this project. Read https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/hover.css. Copy those treatments. Use only .hover-seedance, .hover-poster, .hover-quickstart, and .hf-tile. .hover-seedance also takes .material-frost .material-rim-own, so copy registry/material.css too. Hover is an edge highlight or sheen, plus glow and a bottom highlight. Do not substitute a brighter gray. Do not invent a new hover.`;
 
 const specimen = (name: string, hash: string, rules: string) =>
   `Add a Topview ${name} to this project. Read the ${name} rules in the Topview design system and match the specimen at https://topview-design.vercel.app/#${hash}. ${rules} Do not invent a color, size, or control.`;
@@ -24,7 +24,7 @@ export const COMPONENT_PROMPTS: Record<string, string> = {
   'display-badge': specimen('Badge', 'components-display/display-badge', 'Use only the badge treatments shown on that page.'),
   'display-tag': specimen('Tag', 'components-display/display-tag', 'ModelSelector tags use a 1px #4e4e52 border, a transparent fill, and radius 5px.'),
   'display-avatar': specimen('Avatar', 'components-display/display-avatar', 'Use only the avatar shown on that page.'),
-  'display-card': specimen('Card', 'components-display/display-card', 'Shell radius is 16px, padding is 4px, and fill is #101010. The card page also shows the hover treatments. Read https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/hover.css. Use only .hover-seedance, .hover-poster, .hover-quickstart, and .hf-tile. Hover is an edge highlight or sheen, plus glow and a bottom highlight. Do not substitute a brighter gray.'),
+  'display-card': specimen('Card', 'components-display/display-card', 'Shell radius is 16px, padding is 4px, and fill is the frost material (.material-frost with .material-rim-own: #131313 at 82%, blur 24px). The card page also shows the hover treatments. Read https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/hover.css. Use only .hover-seedance, .hover-poster, .hover-quickstart, and .hf-tile. Hover is an edge highlight or sheen, plus glow and a bottom highlight. Do not substitute a brighter gray.'),
   'display-tabs': specimen('Tabs', 'components-display/display-tabs', 'Use only the tabs shown on that page.'),
   'display-breadcrumb': specimen('Breadcrumb', 'components-display/display-breadcrumb', 'Use only the breadcrumb shown on that page.'),
   'overlays-popover': specimen('Popover', 'components-overlays/overlays-popover', 'Radius is 16px. Width is 288px. Body padding is 8px. The panel sits 8px below the trigger.'),

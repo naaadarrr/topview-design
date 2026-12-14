@@ -163,7 +163,8 @@ The product body defaults to Inter. Board and Canvas use the system font.
 ### Glass
 
 [Glass](${chapter('glass')}) is a material, not a layer. It needs content behind it.
-Copy only \`.arrow-final\`, \`.card-micro.a\`, \`.card-micro.daily\`, \`.g\`, and \`.module-icon\`.
+Pick one frost tier: \`.material-frost-thin\` for small controls over images or media, \`.material-frost\` for cards (the default), \`.material-frost-thick\` for floating panels that must keep text readable.
+Use the \`--material-frost-*\` tokens. Modal, Dialog, menus, and Popover keep their own backgrounds and do not take a tier.
 The circular glass arrow is banner-only. Do not reuse it as a general control.
 
 ### Motion
@@ -187,7 +188,7 @@ Do not invent a new variant, height, or radius.
 ### Overlays
 
 [Overlays](${chapter('overlays')}) covers dropdown menu, popover, tooltip, dialog, tour, and hover on dark product surfaces.
-Product overlays use a solid fill or locked glass. They do not use light frost.
+Product overlays use a solid fill or their own locked glass. They do not take the frost material tiers.
 Hover is not a color token.
 
 ### Display

@@ -1,4 +1,5 @@
-/* Same values as the Hover card specimen. Variables fall back so a product
+/* Same values as the Hover card specimen. .hover-seedance takes its fill and blur from
+   .material-frost (registry/material.css); copy that file too. Variables fall back so a product
    repo can render these treatments before it defines the tokens.
    Four treatments only. Do not invent a brighter gray. */
 
@@ -16,7 +17,6 @@
   border: 0;
   border-radius: var(--radius-05);
   color: #fff;
-  background: var(--surface, #131313);
   box-shadow:
     inset 0 0.5px 0 rgba(255, 255, 255, 0.2),
     0 0 24px rgba(255, 255, 255, 0.03),

@@ -16,7 +16,7 @@ Read in this order.
 - [Spacing](https://topview-design.vercel.app/md/spacing.md): Spacing sets the scale from 2px to 40px and how space grows from inside an element out to page modules.
 - [Radius](https://topview-design.vercel.app/md/radius.md): Radius sets `--radius-00` through `--radius-pill` for corners in the product.
 - [Typography](https://topview-design.vercel.app/md/typography.md): Typography sets Darker Grotesque for titles, Instrument Sans for body, and the six text styles on this page.
-- [Glass](https://topview-design.vercel.app/md/glass.md): Glass names the five allowed glass classes and the specs for frost-thin, frost, and frost-thick.
+- [Glass](https://topview-design.vercel.app/md/glass.md): Glass sets the three frost material tiers, their --material-frost-* tokens, the classes, and where each tier is used.
 - [Motion](https://topview-design.vercel.app/md/motion.md): Motion names the duration and ease tokens already in the product.
 
 ## Components

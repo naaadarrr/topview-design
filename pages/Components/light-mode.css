@@ -57,20 +57,48 @@ html.light [data-light-ready] .product-cta.cta-white:hover {
 }
 
 /* ---------- Controls ---------- */
-html.light [data-light-ready] .prompt-surface,
+/* Search: the light counterpart of the second hover card (.hover-poster). White base with a soft lift,
+   art in a light vertical gray gradient on ::before, fine gray rim with a white top edge on ::after. */
 html.light [data-light-ready] .search-field {
-  border-color: var(--border-strong);
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  border-color: transparent;
+  background-color: var(--surface);
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -1px 0 var(--border-subtle),
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 10px 24px rgba(0, 0, 0, 0.07);
+}
+html.light [data-light-ready] .search-field::before {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface) 55%, var(--surface-raised) 100%);
+}
+html.light [data-light-ready] .search-field::after {
+  background: none;
+  box-shadow:
+    inset 0 0 0 1px var(--border-subtle),
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -1px 0 rgba(209, 213, 220, 0.6);
+}
+/* Input area: a light gray fill (--fill #F5F5F5) and a faint 1px black 6% edge.
+   Focus keeps the same fill and the same faint edge. */
+html.light [data-light-ready] .prompt-surface {
+  border-color: rgba(0, 0, 0, 0.06);
+  background: var(--fill);
+  box-shadow: none;
 }
 html.light [data-light-ready] .prompt-surface::before {
   display: none;
 }
-html.light [data-light-ready] .prompt-surface:focus-within,
 html.light [data-light-ready] .search-field:hover,
-html.light [data-light-ready] .search-field:focus-within {
-  background: var(--surface);
-  border-color: var(--text-muted);
+html.light [data-light-ready] .search-field:focus-within,
+html.light [data-light-ready] .search-field.show-focus {
+  background-color: var(--surface);
+  border-color: transparent;
+}
+html.light [data-light-ready] .prompt-surface:focus-within {
+  background: var(--fill);
 }
 html.light [data-light-ready] .prompt-surface textarea,
 html.light [data-light-ready] .search-field input {
@@ -84,7 +112,7 @@ html.light [data-light-ready] .search-field .icon {
   color: var(--text-muted);
 }
 html.light [data-light-ready] .search-field kbd {
-  background: var(--fill);
+  background: var(--surface);
   color: var(--text-muted);
   box-shadow: inset 0 0 0 1px var(--border-subtle);
 }
@@ -545,7 +573,7 @@ html.light [data-light-ready] .skel-dock {
 
 /* New Project board card: white shell, light gray empty cover, cells one step deeper. */
 html.light [data-light-ready] .displaySpecimens .board-card-shell {
-  background: var(--surface);
+  /* Fill comes from .material-frost (white 76%). */
   box-shadow:
     inset 0 0 0 1px var(--border-subtle),
     0 1px 2px rgba(0, 0, 0, 0.04),
@@ -566,7 +594,7 @@ html.light [data-light-ready] .displaySpecimens .board-card-cell {
    Light = near-white raised tile (#FAFAFA) with a crisp white top highlight, a fine gray lip at the bottom
    and a soft lift; hover lifts it further and the top-center glow turns white. */
 html.light [data-light-ready] .hover-seedance {
-  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-raised) 100%);
+  /* Fill comes from .material-frost (white 76%). */
   /* Outer 1px rim, so the inner white top highlight can no longer paint over the top edge. */
   box-shadow:
     0 0 0 1px var(--border-subtle),
@@ -591,8 +619,9 @@ html.light [data-light-ready] .hover-poster {
     0 1px 2px rgba(0, 0, 0, 0.05),
     0 10px 24px rgba(0, 0, 0, 0.07);
 }
+/* Clean light poster: the art stays near white and only eases to --surface-raised at the bottom, no gray band. */
 html.light [data-light-ready] .hover-poster .art {
-  background: linear-gradient(180deg, var(--surface-raised) 0%, var(--fill) 55%, var(--border-subtle) 100%);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface) 55%, var(--surface-raised) 100%);
 }
 html.light [data-light-ready] .hover-poster .edge {
   box-shadow:
@@ -603,8 +632,9 @@ html.light [data-light-ready] .hover-poster .edge {
 
 /* 3. .hover-quickstart: calm flat base, no resting bevel. Dark = #090A0A (deepest of the four);
    hover draws a thin rim, a soft glow rises from the bottom center and a 1px highlight line runs along the bottom.
-   Light = calm flat --fill #F5F5F5, distinct from the near-white neighbors by its flat mid-light gray.
-   Hover keeps the same three cues, translated: fine --border-strong rim, a soft gray glow (rgb 115 115 115)
+   Light = calm flat --fill #F5F5F5, distinct from the near-white neighbors by its flat mid-light gray,
+   with a fine --border-subtle gray rim at rest.
+   Hover keeps the same three cues, translated: the rim deepens to --border-strong, a soft gray glow (rgb 115 115 115)
    from the bottom center, and a soft gray bottom line. Gray, not white, and not dark. */
 html.light [data-light-ready] .hover-quickstart,
 html.light [data-light-ready] .hover-quickstart .media {
@@ -614,9 +644,7 @@ html.light [data-light-ready] .hover-quickstart {
   box-shadow: none;
 }
 html.light [data-light-ready] .hover-quickstart .edge {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
 }
 html.light [data-light-ready] .hover-quickstart .glow {
   background:
@@ -633,7 +661,7 @@ html.light [data-light-ready] .hover-quickstart .floor {
    fine gray rim and a soft lift; hover brightens it toward white and sharpens the specular edges. */
 html.light [data-light-ready] .hf-tile {
   background-color: rgba(255, 255, 255, 0.7);
-  background-image: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.35) 50%, rgba(229, 229, 229, 0.35) 100%);
+  background-image: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.35) 50%, rgba(255, 255, 255, 0.35) 100%);
   -webkit-backdrop-filter: blur(6px) saturate(1.2);
   backdrop-filter: blur(6px) saturate(1.2);
   box-shadow:
@@ -658,7 +686,7 @@ html.light [data-light-ready] .hf-tile {
 
   html.light [data-light-ready] .hover-seedance:hover {
     filter: none;
-    background: var(--surface);
+    background-color: var(--material-frost-thick-bg);
     box-shadow:
       0 0 0 1px var(--border-strong),
       inset 0 1px 0 #FFFFFF,
@@ -727,3 +755,73 @@ html.light [data-light-ready] .toast-dock .pt-icon[data-tone="warning"] { color:
 html.light [data-light-ready] .toast-dock .pt-icon[data-tone="error"],
 html.light [data-light-ready] .toast-dock .pt-icon[data-tone="danger"] { color: var(--tv-danger-ink, #DC2626); }
 html.light [data-light-ready] .toast-dock .pt-icon[data-tone="info"] { color: #1D4ED8; }
+
+/* ---------- Material: frost, light (arrow, icons, cards) ----------
+   Fill, blur, and the 1px edge come from the .material-frost-* classes. These rules keep each part's character:
+   the arrow and icons keep their top and bottom bars and hover sheen, turned from white to a light gray lip,
+   and ink is --text. Dark mode is untouched. */
+html.light [data-light-ready] .arrow-final,
+html.light [data-light-ready] .module-icon {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 55%);
+  box-shadow:
+    inset 0 3px 0 -1.5px #FFFFFF,
+    inset 0 -2.5px 0 -1.5px rgba(209, 213, 220, 0.7),
+    inset 0 -1px 4px 0 rgba(0, 0, 0, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 4px 12px -3px rgba(0, 0, 0, 0.14);
+}
+html.light [data-light-ready] .arrow-final:hover,
+html.light [data-light-ready] .arrow-final.show-hover,
+html.light [data-light-ready] .module-icon:hover,
+html.light [data-light-ready] .module-card.is-forced .module-icon.show-hover {
+  box-shadow:
+    inset 0 3px 0 -1.5px #FFFFFF,
+    inset 0 -2.5px 0 -1.5px rgba(209, 213, 220, 1),
+    inset 0 -1px 4px 0 rgba(0, 0, 0, 0.06),
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    0 6px 16px -3px rgba(0, 0, 0, 0.16),
+    0 0 18px rgba(115, 115, 115, 0.16);
+}
+html.light [data-light-ready] .arrow-final:active,
+html.light [data-light-ready] .arrow-final.show-press,
+html.light [data-light-ready] .module-icon:active,
+html.light [data-light-ready] .module-icon.show-press {
+  box-shadow:
+    inset 0 3px 0 -1.5px #FFFFFF,
+    inset 0 -2.5px 0 -1.5px rgba(209, 213, 220, 1),
+    inset 0 -1px 4px 0 rgba(0, 0, 0, 0.07),
+    0 1px 3px rgba(0, 0, 0, 0.08),
+    0 0 14px rgba(115, 115, 115, 0.18);
+}
+html.light [data-light-ready] .arrow-final::before,
+html.light [data-light-ready] .module-icon::before {
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 100%, rgba(115, 115, 115, 0.16), transparent 62%),
+    radial-gradient(120% 18% at 50% 100%, rgba(115, 115, 115, 0.12) 0%, rgba(115, 115, 115, 0.04) 40%, transparent 100%);
+}
+html.light [data-light-ready] .glassSpecimens .card-micro[class*="material-frost"] {
+  box-shadow:
+    var(--material-frost-highlight),
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 8px 24px -4px rgba(0, 0, 0, 0.10);
+}
+
+/* Material micro cards: the muted caption needs 4.5:1 on the lightest tier over the purple field. */
+html.light .glassSpecimens .card-micro[class*="material-frost"] .cap {
+  color: #525252;
+}
+
+/* Light: the ring uses the light edge grays (#D1D5DC top and bottom, #E5E5E5 at the sides) so the top and bottom stay visible on the light fill. */
+html.light [data-light-ready] .arrow-final.material-frost-thin::after,
+html.light [data-light-ready] .module-icon.material-frost-thin::after {
+  background: conic-gradient(from 0deg,
+    #C4C9D1 0deg,
+    #D1D5DC 45deg,
+    #E5E5E5 90deg,
+    #D1D5DC 135deg,
+    #C4C9D1 180deg,
+    #D1D5DC 225deg,
+    #E5E5E5 270deg,
+    #D1D5DC 315deg,
+    #C4C9D1 360deg);
+}

@@ -171,7 +171,7 @@ const Display: React.FC<DisplayProps> = ({ language }) => {
         <SectionHeading title={t.cardTitle} />
         <div className="stage">
           <div className="board-card">
-            <div className="board-card-shell">
+            <div className="board-card-shell material-frost material-rim-own">
               <div className="board-card-cover">
                 <div className="board-card-cover-inner">
                   <div className="board-card-mosaic">

@@ -128,13 +128,8 @@
   padding: 0;
   border-radius: var(--radius-pill);
   cursor: pointer;
-  color: #fff;
-  background-color: rgba(31, 31, 38, 0.6);
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 50%);
-  -webkit-backdrop-filter: blur(6px) saturate(1.2);
-  backdrop-filter: blur(6px) saturate(1.2);
   box-shadow:
-    inset 0 0 0 1px var(--border-subtle),
     inset 0 3px 0 -1.5px rgba(255, 255, 255, 0.4),
     inset 0 -2.5px 0 -1.5px rgba(255, 255, 255, 0.4),
     inset 0 -1px 4px 0 rgba(0, 0, 0, 0.24),
@@ -170,7 +165,6 @@
 .glassSpecimens .arrow-final:hover,
 .glassSpecimens .arrow-final.show-hover {
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
     inset 0 3px 0 -1.5px rgba(255, 255, 255, 0.5),
     inset 0 -2.5px 0 -1.5px rgba(255, 255, 255, 0.5),
     inset 0 -1px 4px 0 rgba(0, 0, 0, 0.2),
@@ -187,12 +181,33 @@
 .glassSpecimens .arrow-final.show-press {
   transform: scale(0.97);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
     inset 0 3px 0 -1.5px rgba(255, 255, 255, 0.55),
     inset 0 -2.5px 0 -1.5px rgba(255, 255, 255, 0.55),
     inset 0 -1px 4px 0 rgba(0, 0, 0, 0.22),
     0 2px 8px -3px rgba(0, 0, 0, 0.5),
     0 0 14px rgba(255, 255, 255, 0.16);
+}
+
+/* Arrow and module icon: the thin material plus a white 3% layer, so the fill over the #101010 page
+   reads as light as the previous arrow. The 1px edge becomes a ring that is brightest at the top and bottom. */
+.glassSpecimens .arrow-final,
+.glassSpecimens .module-icon {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 50%),
+    linear-gradient(rgb(255 255 255 / 0.03), rgb(255 255 255 / 0.03));
+}
+.glassSpecimens .arrow-final.material-frost-thin::after,
+.glassSpecimens .module-icon.material-frost-thin::after {
+  background: conic-gradient(from 0deg,
+    rgb(255 255 255 / 0.34) 0deg,
+    rgb(255 255 255 / 0.19) 45deg,
+    rgb(255 255 255 / 0.06) 90deg,
+    rgb(255 255 255 / 0.19) 135deg,
+    rgb(255 255 255 / 0.34) 180deg,
+    rgb(255 255 255 / 0.19) 225deg,
+    rgb(255 255 255 / 0.06) 270deg,
+    rgb(255 255 255 / 0.19) 315deg,
+    rgb(255 255 255 / 0.34) 360deg);
 }
 
 .glassSpecimens .tt-wrap {
@@ -579,6 +594,23 @@
 .glassSpecimens .card-micro.is-plate {
   min-height: 108px;
 }
+/* Micro-glass cards built on the frost tiers: the tier supplies fill, blur, and edge. */
+.glassSpecimens .card-micro[class*="material-frost"] {
+  color: var(--material-frost-text);
+  box-shadow: var(--material-frost-highlight), 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+.glassSpecimens .card-micro[class*="material-frost"]::before {
+  display: none;
+}
+.glassSpecimens .card-micro[class*="material-frost"] .cap {
+  color: var(--text-muted);
+}
+.glassSpecimens .card-micro[class*="material-frost"] h3 {
+  color: var(--text);
+}
+.glassSpecimens .card-micro[class*="material-frost"] p {
+  color: var(--text-secondary);
+}
 .glassSpecimens .card-micro .cap {
   font-size: 11px;
   line-height: 14px;
@@ -622,7 +654,6 @@
   justify-content: flex-end;
   gap: var(--spacing-01);
   text-align: left;
-  color: #fff;
   font: inherit;
   font-size: 14px;
   line-height: 20px;
@@ -631,33 +662,6 @@
   border: 0;
   border-radius: var(--radius-05);
   position: relative;
-}
-
-.glassSpecimens .material-plate.g:active {
-  transform: none;
-}
-
-/* The banner bevel is a 3px, 40% bar meant for the 36px arrow.
-   On this 200px plate it reads as a bright top and bottom edge.
-   Keep the fill and blur; use a 1px hairline like the other plates. */
-.glassSpecimens .material-plate.g {
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.10),
-    inset 0 1px 0 rgba(255, 255, 255, 0.10),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    0 4px 12px -3px rgba(0, 0, 0, 0.5);
-}
-
-.glassSpecimens button.material-plate.g {
-  padding: var(--spacing-05);
-  font: inherit;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
-}
-
-.glassSpecimens .material-plate.card-micro {
-  width: 200px;
 }
 
 .glassSpecimens .material-plate.is-selected,
@@ -673,14 +677,14 @@
   font-size: 12px;
   line-height: 16px;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--text-secondary);
 }
 .glassSpecimens .material-use {
   margin: var(--spacing-05) 0 0;
   min-height: 18px;
   font-size: 13px;
   line-height: 18px;
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--text-muted);
   text-align: center;
   width: 100%;
 }
@@ -721,13 +725,10 @@
   justify-content: center;
   overflow: hidden;
   border-radius: var(--radius-02);
-  color: #fff;
-  background-color: rgba(31, 31, 38, 0.6);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 50%);
-  -webkit-backdrop-filter: blur(6px) saturate(1.2);
-  backdrop-filter: blur(6px) saturate(1.2);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 50%),
+    linear-gradient(rgb(255 255 255 / 0.03), rgb(255 255 255 / 0.03));
   box-shadow:
-    inset 0 0 0 1px var(--border-subtle),
     inset 0 3px 0 -1.5px rgba(255, 255, 255, 0.4),
     inset 0 -2.5px 0 -1.5px rgba(255, 255, 255, 0.4),
     inset 0 -1px 4px 0 rgba(0, 0, 0, 0.24),
@@ -782,7 +783,6 @@
 .glassSpecimens .module-icon:hover,
 .glassSpecimens .module-card.is-forced .module-icon.show-hover {
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
     inset 0 3px 0 -1.5px rgba(255, 255, 255, 0.5),
     inset 0 -2.5px 0 -1.5px rgba(255, 255, 255, 0.5),
     inset 0 -1px 4px 0 rgba(0, 0, 0, 0.2),
@@ -799,7 +799,6 @@
 .glassSpecimens .module-icon.show-press {
   transform: scale(0.97);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
     inset 0 3px 0 -1.5px rgba(255, 255, 255, 0.55),
     inset 0 -2.5px 0 -1.5px rgba(255, 255, 255, 0.55),
     inset 0 -1px 4px 0 rgba(0, 0, 0, 0.22),

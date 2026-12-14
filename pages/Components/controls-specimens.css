@@ -145,10 +145,59 @@
   padding-right: var(--spacing-04);
 }
 
+/* Hover and focus keep the resting fill. */
 .controlsSpecimens .search-field:hover,
 .controlsSpecimens .search-field:focus-within,
 .controlsSpecimens .search-field.show-focus {
-  background: rgba(255, 255, 255, 0.1);
+  background-color: var(--background, #101010);
+}
+
+/* Search field: the second hover card's background (.hover-poster), default state. The base fill and the
+   top/bottom bevel come from .hover-poster, the art gradient is drawn on ::before, and the rim and the
+   top/bottom edge lines from .hover-poster .edge are drawn on ::after. No blur. Radius, height, icon,
+   placeholder, and shortcut chip stay the search field's own. */
+.controlsSpecimens .search-field {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background-color: var(--background, #101010);
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.68),
+    0 10px 24px rgba(0, 0, 0, 0.22);
+}
+.controlsSpecimens .search-field::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.55) 100%),
+    #181818;
+}
+.controlsSpecimens .search-field::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(217, 237, 254, 0.12),
+    inset 0 1px 0 rgba(217, 237, 254, 0.14);
+}
+.controlsSpecimens .search-field > * {
+  position: relative;
+  z-index: 2;
 }
 
 .controlsSpecimens .search-field.is-disabled {
@@ -1244,18 +1293,19 @@
 html.light .controlsSpecimens [data-light-ready] .form-field-label {
   color: var(--text);
 }
+/* Field input: same treatment as the light input area. The 1px edge is an inset shadow, so the size stays. */
 html.light .controlsSpecimens [data-light-ready] .login-input {
-  background: var(--surface-raised);
+  background: var(--fill);
   color: var(--text);
-  box-shadow: inset 0 0 0 1px var(--border-subtle);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
 }
 html.light .controlsSpecimens [data-light-ready] .login-input:hover {
-  box-shadow: inset 0 0 0 1px var(--border-strong);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
 }
 html.light .controlsSpecimens [data-light-ready] .login-input:focus,
 html.light .controlsSpecimens [data-light-ready] .login-input.show-focus {
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--border-strong);
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
 }
 html.light .controlsSpecimens [data-light-ready] .login-input::placeholder {
   color: var(--text-muted);

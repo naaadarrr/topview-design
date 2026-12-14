@@ -36,6 +36,33 @@ export const RADIUS_SCALE = [
   { token: '--radius-pill', px: 9999 },
 ] as const;
 
+/* Material: frost. Same names and values as index.css (dark in :root, light in html.light). */
+export const MATERIAL_FROST = {
+  dark: {
+    '--material-frost-thin-bg': 'rgb(19 19 19 / 0.6)',
+    '--material-frost-bg': 'rgb(19 19 19 / 0.82)',
+    '--material-frost-thick-bg': 'rgb(19 19 19 / 0.92)',
+    '--material-frost-edge': 'linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.05))',
+    '--material-frost-highlight': 'inset 0 1px 0 rgb(255 255 255 / 0.08)',
+    '--material-frost-text': '#FFFFFF',
+    '--material-frost-solid': '#131313',
+  },
+  light: {
+    '--material-frost-thin-bg': 'rgb(255 255 255 / 0.56)',
+    '--material-frost-bg': 'rgb(255 255 255 / 0.76)',
+    '--material-frost-thick-bg': 'rgb(255 255 255 / 0.9)',
+    '--material-frost-edge': 'linear-gradient(180deg, #D1D5DC, #E5E5E5)',
+    '--material-frost-highlight': 'inset 0 1px 0 rgb(255 255 255 / 0.9)',
+    '--material-frost-text': '#0A0A0A',
+    '--material-frost-solid': '#FFFFFF',
+  },
+  filter: {
+    '--material-frost-thin-filter': 'blur(12px) saturate(1.3)',
+    '--material-frost-filter': 'blur(24px) saturate(1.5)',
+    '--material-frost-thick-filter': 'blur(40px) saturate(1.6)',
+  },
+} as const;
+
 export function spacingPx(token: (typeof SPACING_SCALE)[number]['token']): number {
   const row = SPACING_SCALE.find((item) => item.token === token);
   if (!row) throw new Error(token);
