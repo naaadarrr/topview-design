@@ -28,7 +28,7 @@ export const COMPONENT_PROMPTS: Record<string, string> = {
   'display-tabs': specimen('Tabs', 'components-display/display-tabs', 'Use only the tabs shown on that page.'),
   'display-breadcrumb': specimen('Breadcrumb', 'components-display/display-breadcrumb', 'Read https://topview-design.vercel.app/md/breadcrumb.md. Type is 14px. The separator is /. Ancestors use text-muted. The open folder is white in dark mode.'),
   'overlays-popover': specimen('Popover', 'components-overlays/overlays-popover', 'Radius is 16px. Width is 288px. Body padding is 8px. The panel sits 8px below the trigger.'),
-  'overlays-tooltip': specimen('Tooltip', 'components-overlays/overlays-tooltip', 'The page renders .tt. Height is 30px, padding is 6px 10px, and radius is --radius-02 (8px). It can appear above, below, to the left, or to the right.'),
+  'overlays-tooltip': specimen('Tooltip', 'components-overlays/overlays-tooltip', 'The page renders .tt. The short label is one line, 30px tall, padding is 6px 10px, and radius is --radius-02 (8px). It can appear above, below, to the left, or to the right. The longer note keeps that background, highlight, radius, type, and padding. Its height grows, the text wraps, and the maximum width is 256px. It is plain text, with no title, link, or button.'),
   'overlays-tour': specimen('Tour', 'components-overlays/overlays-tour', 'The step sits bottom-left. Type is 11px medium, at white 35%.'),
   'overlays-hover-card': HOVER_PROMPT,
   'overlays-dialog': specimen('Dialog', 'components-overlays/overlays-dialog', 'Dialog titles use Instrument Sans at 16px / 22px / weight 600. Padding is 24px on all sides. Radius is 16px. Footer buttons are 32px tall. Confirmation variants have no top-right close control.'),
