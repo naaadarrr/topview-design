@@ -789,6 +789,8 @@ html.light [data-light-ready] .module-icon::before {
     radial-gradient(ellipse 90% 80% at 50% 100%, rgba(115, 115, 115, 0.16), transparent 62%),
     radial-gradient(120% 18% at 50% 100%, rgba(115, 115, 115, 0.12) 0%, rgba(115, 115, 115, 0.04) 40%, transparent 100%);
 }
+/* The Glass page puts data-light-ready on .glassSpecimens itself. The descendant form never reached these cards, so they kept the dark shadow. */
+html.light .glassSpecimens[data-light-ready] .card-micro[class*="material-frost"],
 html.light [data-light-ready] .glassSpecimens .card-micro[class*="material-frost"] {
   box-shadow:
     var(--material-frost-highlight),
