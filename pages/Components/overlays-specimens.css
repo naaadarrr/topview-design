@@ -555,6 +555,31 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 .overlaySpecimens .guide-back:hover {
   color: rgb(255 255 255 / 0.9);
 }
+/* Extra small tier .size-h24, labeled 24 / 8. Same box as the original tour action.
+   Fills stay the current tour action: white on dark, black on light. */
+.overlaySpecimens .guide-action {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-02);
+  background: #ffffff;
+  color: var(--background);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity var(--dur-fast) var(--ease-fast);
+}
+.overlaySpecimens .guide-action:hover { opacity: 0.88; }
+.overlaySpecimens .guide-action:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
 .overlaySpecimens .guide-surface {
   position: absolute;
   z-index: -1;
@@ -707,8 +732,8 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 }
 .overlaySpecimens .cover-tour-dot:hover { background: rgba(255, 255, 255, 0.4); }
 .overlaySpecimens .cover-tour-dot.is-active { width: 12px; background: #ffffff; }
-/* Smallest button tier: .size-h32, labeled 32 / 8. Height 32, padding 0 --spacing-05,
-   type 16px / 600, radius --radius-02. Not the pill. Fills stay the tour action's own. */
+/* Small tier .size-h32, labeled 32 / 8. The guide action uses the smaller .size-h24.
+   Height 32, padding 0 --spacing-05, type 16px / 600, radius --radius-02. Not the pill. */
 .overlaySpecimens .cover-tour-cta {
   box-sizing: border-box;
   display: inline-flex;
@@ -747,7 +772,8 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   .overlaySpecimens .cover-tour-dot,
   .overlaySpecimens .cover-tour-cta,
   .overlaySpecimens .cover-tour-close,
-  .overlaySpecimens .guide-close { transition: none; }
+  .overlaySpecimens .guide-close,
+  .overlaySpecimens .guide-action { transition: none; }
 }
 
 /* Modal specimen content. The shell is registry/modal.css. Foundation tokens only. */

@@ -143,7 +143,7 @@ const GuideBubbleSpecimen: React.FC<{ language: Language }> = ({ language }) => 
               ) : null}
               <button
                 type="button"
-                className="cover-tour-cta"
+                className="guide-action"
                 onClick={() => {
                   if (last) {
                     setOpen(false);

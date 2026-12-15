@@ -186,7 +186,7 @@ A switch takes effect as soon as it is flipped.
 ### Buttons
 
 [Buttons](${chapter('buttons')}) lists 7 variants: primary, white, neutral, outline, ghost, danger, and link.
-The unsized primary specimen is 39px tall. Sized primary heights are 32, 36, 40, and 48.
+The unsized primary specimen is 39px tall. Sized primary heights are 24, 32, 36, 40, and 48. The 24px size uses padding 0 10px, type 12px / 16px, and weight 500.
 Radius is 8px (\`--radius-02\`) on those sizes and on white, neutral, outline, ghost, and danger.
 Link uses \`--radius-01\`, which is 6px.
 Do not invent a new variant, height, or radius.

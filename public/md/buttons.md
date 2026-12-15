@@ -54,16 +54,19 @@ The 7 variants are primary, white, neutral, outline, ghost, danger, and link. Th
 
 `--radius-01` is 6px and `--radius-02` is 8px in `index.css`.
 
-The sized primary rows on the page are separate from the first row. Their labels are `32 / 8`, `36 / 8`, `40 / 8`, and `48 / 8`.
+The sized primary rows on the page are separate from the first row. Their labels are `24 / 8`, `32 / 8`, `36 / 8`, `40 / 8`, and `48 / 8`.
 
-| Size class | Height |
-|---|---|
-| `.size-h32` | 32px |
-| `.size-h36` | 36px |
-| `.size-h40` | 40px |
-| `.size-h48` | 48px |
+| Size class | Height | Padding | Type |
+|---|---|---|---|
+| `.size-h24` | 24px | 0 10px | 12px / 16px, weight 500 |
+| `.size-h32` | 32px | 0 `--spacing-05` (16px) | 16px, weight 600 |
+| `.size-h36` | 36px | 0 `--spacing-05` (16px) | 16px, weight 600 |
+| `.size-h40` | 40px | 0 `--spacing-05` (16px) | 16px, weight 600 |
+| `.size-h48` | 48px | 0 `--spacing-05` (16px) | 16px, weight 600 |
 
-`registry/button.tsx` maps `sm` / `md` / `lg` / `xl` to those four classes. `size` is optional. When it is omitted, primary stays 39px.
+`.size-h24` is the extra-small tier. Its box matches the original tour action: height 24px, side padding 10px, radius `--radius-02` (8px), type 12px / 16px, weight 500. The 32, 36, 40, and 48 rows keep the primary padding and 16px type.
+
+`registry/button.tsx` maps `xs` / `sm` / `md` / `lg` / `xl` to those five classes. `size` is optional. When it is omitted, primary stays 39px.
 
 The white button uses `rgba(255, 255, 255, 0.86)` and `backdrop-filter: blur(4px)`.
 

@@ -114,7 +114,7 @@ export const AGENT_SECTIONS: readonly AgentSection[] = [
     id: 'buttons',
     title: 'Buttons',
     summary:
-      'Buttons lists the 7 variants. The unsized primary is 39px. Sized primary heights are 32, 36, 40, and 48. Link radius is 6px. The other variants use 8px.',
+      'Buttons lists the 7 variants. The unsized primary is 39px. Sized primary heights are 24, 32, 36, 40, and 48. The 24px size uses 12px type and 10px side padding. Link radius is 6px. The other variants use 8px.',
     hash: '#components-button',
     pageId: 'components-button',
     file: 'buttons.md',

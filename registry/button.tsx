@@ -2,7 +2,7 @@ import './button.css';
 import type { ButtonHTMLAttributes } from 'react';
 
 type Variant = 'primary' | 'white' | 'neutral' | 'outline' | 'ghost' | 'danger' | 'link';
-type Size = 'sm' | 'md' | 'lg' | 'xl';
+type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 const variantClass: Record<Variant, string> = {
   primary: 'product-cta cta-primary',
@@ -15,6 +15,7 @@ const variantClass: Record<Variant, string> = {
 };
 
 const sizeClass: Record<Size, string> = {
+  xs: 'size-h24',
   sm: 'size-h32',
   md: 'size-h36',
   lg: 'size-h40',
