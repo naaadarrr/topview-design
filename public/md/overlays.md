@@ -130,11 +130,11 @@ The popover specimen is https://topview-design.vercel.app/#components-overlays/o
 
 ### Purpose
 
-A short label that appears when its icon is hovered.
+A short label, or a longer plain-text note, from an info icon.
 
 ### When to use
 
-The tooltip appears when the icon is hovered. It can appear above, below, to the left, or to the right.
+The short label appears when its icon is hovered. It can appear above, below, to the left, or to the right. The longer note is the same tooltip. Hover or keyboard focus on the info icon opens it. The pointer can move into the note and it stays open. Escape closes it. A touch tap opens it.
 
 ### When not to use
 
@@ -146,15 +146,17 @@ pending.
 
 ### States
 
-The tooltip is hidden until `.tt-wrap` is hovered or focused, then opacity becomes 1. Disabled and error are pending.
+The tooltip is hidden until `.tt-wrap` is hovered or focused, then opacity becomes 1. Escape closes the longer note until the pointer leaves and focus leaves. Disabled and error are pending.
 
 ### Accessibility
 
-pending.
+The longer note opens on keyboard focus and closes on Escape. Disabled and error are pending.
 
 ### Allowed
 
-The Tooltip page renders `.tt`. Height is 30px. Padding is 6px 10px. Radius is `--radius-02` (8px). Type is 12px / 16px, weight 500, at white 92%. Fill is `rgba(31, 31, 38, 0.72)`, with `blur(6px) saturate(1.2)`. It sits 8px from the icon. It can appear above, below, to the left, or to the right.
+The Tooltip page renders `.tt`. The short label is one line and 30px tall. Padding is 6px 10px. Radius is `--radius-02` (8px). Type is 12px / 16px, weight 500, at white 92%. Fill is `rgba(31, 31, 38, 0.72)`, with `blur(6px) saturate(1.2)`. It sits 8px from the icon. It can appear above, below, to the left, or to the right.
+
+The longer note keeps that background, highlight, radius, type, and padding. The bubble grows in height. The text wraps. The maximum width is 256px. It is two paragraphs of plain text, with no title, link, or button.
 
 ### Example
 
@@ -245,7 +247,7 @@ Copied from `pages/Components/light-mode.css`. Class names below are style hooks
 - Popover and modal panels use `--surface`. The popover stage uses `--surface-raised`.
 - Dialog panel fill is `rgba(255, 255, 255, 0.94)`. Description text is `#737373`.
 - Menu panel fill is `--surface`.
-- Tooltip `.tt` is `--text` fill, `#FFFFFF` text, and shadow `0 4px 12px rgba(0, 0, 0, 0.14)`.
+- Tooltip `.tt` is `--text` fill, `#FFFFFF` text, and shadow `0 4px 12px rgba(0, 0, 0, 0.14)`. The longer note keeps that inverted bubble.
 - Tour `.guide-bubble` uses `drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06))` and `drop-shadow(0 10px 24px rgba(0, 0, 0, 0.10))`. `.guide-surface` shadow is none. The stroke stops are `#D1D5DC`, and the first and last stops are `rgba(0, 0, 0, 0.14)`. Title is `#6819E3`. Body, step, and close are `--text-muted`. Highlight is `--text`. Close hover is `rgba(0, 0, 0, 0.06)` with text `--text`. The action fill is `--text`, text `#FFFFFF`. `.cover-tour` fill is `--surface`, border `--border-subtle`.
 
 Hover shadow stacks for the four cards, and the rest of the cover-tour light rules, stay in that CSS file.

@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Info } from 'lucide-react';
 import { Language, translations } from '../../translations';
 import './overlays-specimens.css';
@@ -26,6 +26,94 @@ const SectionHeading: React.FC<{ title: string }> = ({ title }) => (
 // so Save stays disabled until the value differs, as canRenameSharedAsset requires.
 const DIALOG_NAME_INITIAL = 'Untitled';
 const noop = () => {};
+
+// Longer note on the same .tt bubble. Hover and keyboard focus open it.
+// The pointer can rest on the note. Escape dismisses it until the pointer
+// leaves. A touch tap pins it open until a tap outside or Escape.
+const LongTooltip: React.FC<{ label: string; paragraphs: readonly string[] }> = ({ label, paragraphs }) => {
+  const tooltipId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [dismissed, setDismissed] = useState(false);
+  const [pinned, setPinned] = useState(false);
+
+  const pinOpen = () => {
+    setDismissed(false);
+    setPinned(true);
+  };
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      const root = rootRef.current;
+      if (!root) return;
+      const open = root.classList.contains('is-pinned')
+        || root.matches(':hover')
+        || root.contains(document.activeElement);
+      if (!open) return;
+      event.preventDefault();
+      setDismissed(true);
+      setPinned(false);
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && root.contains(active)) active.blur();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  useEffect(() => {
+    if (!pinned) return;
+    const onDown = (event: PointerEvent) => {
+      const root = rootRef.current;
+      if (!root) return;
+      if (event.target instanceof Node && root.contains(event.target)) return;
+      setPinned(false);
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && root.contains(active)) active.blur();
+    };
+    document.addEventListener('pointerdown', onDown, true);
+    return () => document.removeEventListener('pointerdown', onDown, true);
+  }, [pinned]);
+
+  return (
+    <div
+      ref={rootRef}
+      className={`tt-wrap is-note${dismissed ? ' is-dismissed' : ''}${pinned ? ' is-pinned' : ''}`}
+      data-side="top"
+      onMouseLeave={() => {
+        const root = rootRef.current;
+        if (!root?.contains(document.activeElement)) setDismissed(false);
+      }}
+      onBlur={(event) => {
+        const next = event.relatedTarget;
+        if (next instanceof Node && rootRef.current?.contains(next)) return;
+        requestAnimationFrame(() => {
+          const root = rootRef.current;
+          if (!root) return;
+          const focused = root.contains(document.activeElement);
+          const hovered = root.matches(':hover');
+          if (!focused && !hovered) setDismissed(false);
+        });
+      }}
+      onPointerUp={(event) => {
+        if (event.pointerType === 'touch') pinOpen();
+      }}
+    >
+      <div className="tt" id={tooltipId} role="tooltip">
+        {paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
+      <button
+        type="button"
+        className="overlay-trigger tt-icon"
+        aria-label={label}
+        aria-describedby={tooltipId}
+      >
+        <Info size={16} strokeWidth={1.75} aria-hidden="true" />
+      </button>
+    </div>
+  );
+};
 
 const Overlays: React.FC<OverlaysProps> = ({ language }) => {
   const t = translations[language].overlays;
@@ -99,6 +187,12 @@ const Overlays: React.FC<OverlaysProps> = ({ language }) => {
                 </div>
               ))}
             </div>
+          </div>
+          <div className="stage is-tooltip component-module-gap">
+            <LongTooltip
+              label={t.tooltipTrigger}
+              paragraphs={[t.tooltipLongFirst, t.tooltipLongSecond]}
+            />
           </div>
         </div>
       </section>
