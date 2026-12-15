@@ -13,7 +13,7 @@ export const translations = {
       motion: "Motion",
       icons: "Icons",
       components: "Components",
-      workingWithAi: "Working with AI",
+      workingWithAi: "For AI",
       juhuoColors: "Color"
     },
     overview: {
@@ -212,6 +212,7 @@ export const translations = {
       groupTitle: "Button group",
       pageLine: "Button styles in use on the main path, grouped by role.",
       controlHeightLabel: "Size",
+      ctrlXSmall: "Extra small",
       ctrlSmall: "Small",
       ctrlMedium: "Medium",
       ctrlLarge: "Large",
@@ -926,7 +927,7 @@ export const translations = {
       motion: "动效",
       icons: "图标",
       components: "组件",
-      workingWithAi: "和 AI 一起用",
+      workingWithAi: "给 AI",
       juhuoColors: "颜色"
     },
     overview: {
@@ -1125,6 +1126,7 @@ export const translations = {
       groupTitle: "按钮组",
       pageLine: "主路径在用的按钮样式，按角色分组。",
       controlHeightLabel: "尺寸",
+      ctrlXSmall: "超小",
       ctrlSmall: "小",
       ctrlMedium: "中",
       ctrlLarge: "大",

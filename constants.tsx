@@ -300,7 +300,7 @@ export const ALL_NAV_ITEMS: NavItem[] = [
   },
   {
     id: 'working-with-ai',
-    label: 'Working with AI',
+    label: 'For AI',
     path: '/working-with-ai',
   },
 ];
@@ -368,7 +368,7 @@ const componentSidebarChildren = (pages: NavItem[]): NavItem[] => {
   return rules ? [rules, ...COMPONENT_SIDEBAR_ENTRIES] : COMPONENT_SIDEBAR_ENTRIES;
 };
 
-/** Left rail: page links, plus Foundations / Components as group headings. Components lists each component. Working with AI sits under Overview. */
+/** Left rail: page links, plus Foundations / Components as group headings. Components lists each component. For AI sits under Overview. */
 export const FLAT_NAV_PAGES: NavItem[] = (() => {
   const pages = NAV_ITEMS.flatMap((item) => {
     if (item.group) {

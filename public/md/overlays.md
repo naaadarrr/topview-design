@@ -220,7 +220,7 @@ pending.
 
 ### States
 
-`.guide-close:hover` sets the color to white 90% and the fill to white 10%. `.guide-back:hover` sets the text to white 90%. `.guide-action:hover` sets opacity 0.9. Disabled and error are pending.
+`.guide-close` is 28×28, the same hit area as `.tv-modal-close`. `.guide-close:hover` sets the color to white 90% and the fill to white 10%. `.guide-back` is 28px tall. `.guide-back:hover` sets the text to white 90%. Next and Got it are the Button component at `size="xs"` (`.product-cta.cta-primary.size-h28`): height 28px, padding 0 `--spacing-03` (8px), radius `--radius-02` (8px), type 12px / 16px, weight 500. Continue and Done are the same Button at `size="md"` (`.size-h36`): height 36px, padding 0 `--spacing-05`, radius `--radius-02` (8px), type 16px weight 600. `.tour-ink` only replaces the purple fill: dark `#ffffff` with text `--background`, light `--text` with text `#FFFFFF` and an inset top of `rgba(255, 255, 255, 0.32)`. Disabled and error are pending.
 
 ### Accessibility
 
@@ -248,6 +248,6 @@ Copied from `pages/Components/light-mode.css`. Class names below are style hooks
 - Dialog panel fill is `rgba(255, 255, 255, 0.94)`. Description text is `#737373`.
 - Menu panel fill is `--surface`.
 - Tooltip `.tt` is `--text` fill, `#FFFFFF` text, and shadow `0 4px 12px rgba(0, 0, 0, 0.14)`. The longer note keeps that inverted bubble.
-- Tour `.guide-bubble` uses `drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06))` and `drop-shadow(0 10px 24px rgba(0, 0, 0, 0.10))`. `.guide-surface` shadow is none. The stroke stops are `#D1D5DC`, and the first and last stops are `rgba(0, 0, 0, 0.14)`. Title is `#6819E3`. Body, step, and close are `--text-muted`. Highlight is `--text`. Close hover is `rgba(0, 0, 0, 0.06)` with text `--text`. The action fill is `--text`, text `#FFFFFF`. `.cover-tour` fill is `--surface`, border `--border-subtle`.
+- Tour `.guide-bubble` uses `drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06))` and `drop-shadow(0 10px 24px rgba(0, 0, 0, 0.10))`. `.guide-surface` shadow is none. The stroke stops are `#D1D5DC`, and the first and last stops are `rgba(0, 0, 0, 0.14)`. Title is `#6819E3`. Body, step, and close are `--text-muted`. Highlight is `--text`. Close hover is `rgba(0, 0, 0, 0.06)` with text `--text`, on the 28×28 target. Next, Got it, Continue, and Done use `.tour-ink` on the Button: fill `--text`, text `#FFFFFF`, and an inset top of `rgba(255, 255, 255, 0.32)`. Next and Got it stay 28px. Continue and Done stay 36px. `.cover-tour` fill is `--surface`, border `--border-subtle`.
 
 Hover shadow stacks for the four cards, and the rest of the cover-tour light rules, stay in that CSS file.

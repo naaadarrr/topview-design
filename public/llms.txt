@@ -27,7 +27,7 @@ Read in this order.
 - [Search](https://topview-design.vercel.app/md/search.md): Search is a 40px pill field. One variant shows the shortcut chip. The other leaves it out.
 - [Upload](https://topview-design.vercel.app/md/upload.md): Upload is a 32px toolbar icon and a 96px drop tile.
 - [Slider](https://topview-design.vercel.app/md/slider.md): Slider sets a value on a range. The page shows a medium track, a ticked track, and a small track.
-- [Buttons](https://topview-design.vercel.app/md/buttons.md): Buttons lists the 7 variants. The unsized primary is 39px. Sized primary heights are 32, 36, 40, and 48. Link radius is 6px. The other variants use 8px.
+- [Buttons](https://topview-design.vercel.app/md/buttons.md): Buttons lists the 7 variants. The unsized primary is 39px. Sized primary heights are 28, 32, 36, 40, and 48. The 28px size uses 12px type and 8px side padding. Link radius is 6px. The other variants use 8px.
 - [Overlays](https://topview-design.vercel.app/md/overlays.md): Overlays covers dropdown menu, popover, tooltip, dialog, tour, and hover. Modal has its own chapter.
 - [Modal](https://topview-design.vercel.app/md/modal.md): Modal is a 540px overlay with 20px radius, a title, and a close icon. One variant applies on click. Another has Cancel and Apply. A third has one Apply button.
 - [Display](https://topview-design.vercel.app/md/display.md): Display covers badge, tag, avatar, card, and tab specs already in the product. Breadcrumb has its own chapter.

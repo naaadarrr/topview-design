@@ -104,6 +104,15 @@
 .product-cta.cta-primary.size-h48 {
   padding: 0 var(--spacing-05, 16px);
 }
+/* Extra small. 28px tall, side padding --spacing-03 (8px),
+   12px / 16px type, weight 500, radius --radius-02. */
+.product-cta.cta-primary.size-h28 {
+  height: 28px;
+  padding: 0 var(--spacing-03, 8px);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
 .product-cta.cta-primary.size-h32 { height: 32px; }
 .product-cta.cta-primary.size-h36 { height: 36px; }
 .product-cta.cta-primary.size-h40 { height: 40px; }

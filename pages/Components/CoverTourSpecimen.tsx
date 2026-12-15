@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
+import { Button } from '../../registry/button';
 import { Language, translations } from '../../translations';
 
 const STEP_COUNT = 3;
@@ -64,9 +65,9 @@ const CoverTourSpecimen: React.FC<{ language: Language }> = ({ language }) => {
             />
           ))}
         </div>
-        <button
-          type="button"
-          className="cover-tour-cta"
+        <Button
+          size="md"
+          className="tour-ink"
           onClick={() => {
             if (last) {
               setOpen(false);
@@ -77,7 +78,7 @@ const CoverTourSpecimen: React.FC<{ language: Language }> = ({ language }) => {
           }}
         >
           {last ? t.coverGuideDone : t.coverGuideContinue}
-        </button>
+        </Button>
       </div>
     </div>
   );
