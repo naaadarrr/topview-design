@@ -142,7 +142,7 @@ const ComponentsPage: React.FC<ComponentsPageProps> = ({ language, page, activeS
             <div className="component-siblings">
               <button
                 type="button"
-                className="component-sibling"
+                className="component-sibling material-frost-thin"
                 aria-label={t.prevComponent}
                 disabled={!previous}
                 onClick={() => previous?.section && onNavigate?.(previous.section, previous.subId)}
@@ -151,7 +151,7 @@ const ComponentsPage: React.FC<ComponentsPageProps> = ({ language, page, activeS
               </button>
               <button
                 type="button"
-                className="component-sibling"
+                className="component-sibling material-frost-thin"
                 aria-label={t.nextComponent}
                 disabled={!next}
                 onClick={() => next?.section && onNavigate?.(next.section, next.subId)}
