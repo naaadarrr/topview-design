@@ -13,7 +13,7 @@ export const translations = {
       motion: "Motion",
       icons: "Icons",
       components: "Components",
-      workingWithAi: "For AI",
+      workingWithAi: "With AI",
       juhuoColors: "Color"
     },
     overview: {
@@ -29,7 +29,7 @@ export const translations = {
       foundationsBody: "Color, spacing, radius, type, glass, and motion.",
       components: "Components",
       componentsBody: "Forms, buttons, overlays, display, and feedback.",
-      ai: "Working with AI",
+      ai: "With AI",
       aiBody: "A prompt, a skill, and optional MCP. All start at llms.txt."
     },
     ai: {
@@ -143,7 +143,12 @@ export const translations = {
       toggleTheme: "Toggle theme",
       modeSwitch: "View mode",
       modeHuman: "Human",
-      modeAgent: "Agent"
+      modeAgent: "Agent",
+      searchPlaceholder: "Search",
+      searchShortcut: "⌘K",
+      searchEmpty: "No matches",
+      searchFoundations: "Foundations",
+      searchComponents: "Components"
     },
     components: {
       title: "Components",
@@ -390,6 +395,11 @@ export const translations = {
       segmentActivity: "Activity",
       segmentFiles: "Files",
       segmentSettings: "Settings",
+      segmentOfficial: "Topview Official",
+      segmentThirdParty: "Third-party",
+      segmentMySkills: "My Skills",
+      segmentSkillLibrary: "Skill Library",
+      segmentCreateSkill: "Create Skill",
       segmentNote: "A segment and a select are both single choice. Use a segment for 2–5 short options so every option stays visible. BoardSegmentedTabs: 32px pills, gap 8px, 13px medium, horizontal padding 12px. Inactive fill white/3, text white/72; hover #3a3a3a with no fill transition. The selected pill slides in 250ms, cubic-bezier(0.22, 1, 0.36, 1).",
       searchSelectTitle: "Select with search",
       searchSelectPlaceholder: "Search",
@@ -525,6 +535,10 @@ export const translations = {
       projectMenuLabel: "Project actions",
       moreActions: "More actions",
       dotsMenuLabel: "More actions",
+      labeledTrigger: "Open labeled menu",
+      labeledMenuLabel: "Labeled actions",
+      labelRecent: "Recent",
+      labelOrganize: "Organize",
     },
     display: {
       pageLine: "Badges, tags, avatars, cards, tabs, and breadcrumb. Product examples sit at the end.",
@@ -927,7 +941,7 @@ export const translations = {
       motion: "动效",
       icons: "图标",
       components: "组件",
-      workingWithAi: "给 AI",
+      workingWithAi: "With AI",
       juhuoColors: "颜色"
     },
     overview: {
@@ -943,7 +957,7 @@ export const translations = {
       foundationsBody: "颜色、间距、圆角、字体、玻璃和动效。",
       components: "组件",
       componentsBody: "表单、按钮、浮层、展示和反馈。",
-      ai: "和 AI 一起用",
+      ai: "With AI",
       aiBody: "提示词、skill，以及可选的 MCP。都从 llms.txt 开始。"
     },
     ai: {
@@ -1057,7 +1071,12 @@ export const translations = {
       toggleTheme: "切换主题",
       modeSwitch: "视图模式",
       modeHuman: "Human",
-      modeAgent: "Agent"
+      modeAgent: "Agent",
+      searchPlaceholder: "搜索",
+      searchShortcut: "⌘K",
+      searchEmpty: "无匹配",
+      searchFoundations: "基础",
+      searchComponents: "组件"
     },
     components: {
       title: "组件",
@@ -1304,6 +1323,11 @@ export const translations = {
       segmentActivity: "动态",
       segmentFiles: "文件",
       segmentSettings: "设置",
+      segmentOfficial: "Topview Official",
+      segmentThirdParty: "Third-party",
+      segmentMySkills: "My Skills",
+      segmentSkillLibrary: "Skill Library",
+      segmentCreateSkill: "Create Skill",
       segmentNote: "分段选择和下拉选择都是单选。2–5 个简短选项用分段，所有选项一目了然。BoardSegmentedTabs：32px 胶囊，间距 8px，13px medium，左右内边距 12px。未选填充白 3%、字白 72%；悬停 #3a3a3a，填充不做过渡。选中胶囊 250ms 滑过去，cubic-bezier(0.22, 1, 0.36, 1)。文案来自看板视图切换。",
       searchSelectTitle: "带搜索的选择",
       searchSelectPlaceholder: "搜索",
@@ -1439,6 +1463,10 @@ export const translations = {
       projectMenuLabel: "项目操作",
       moreActions: "更多操作",
       dotsMenuLabel: "更多操作",
+      labeledTrigger: "打开带小标题菜单",
+      labeledMenuLabel: "带小标题的操作",
+      labelRecent: "最近",
+      labelOrganize: "整理",
     },
     display: {
       pageLine: "徽章、标签、头像、卡片、Tab 和面包屑。产品示例放在最后。",

@@ -80,11 +80,12 @@ The dots trigger uses aria-label "More actions". Esc closes the panel. A fuller 
 
 ### Example
 
-The menu specimens are https://topview-design.vercel.app/#components-overlays/overlays-menu. The page has three stacked modules, 8px apart, each collapsed by default with its trigger centered.
+The menu specimens are https://topview-design.vercel.app/#components-overlays/overlays-menu. The page has four stacked modules, 8px apart, each collapsed by default with its trigger centered.
 
 1. **Select.** A control that holds a value. The choice stays on the trigger.
-2. **Project menu (submenus).** A text trigger, "Actions", opens the first level: Duplicate, Export, Move to, a separator, and Delete in the danger tone. Export opens 1080p MP4 and 4K MP4 as radio rows with a check, and More formats, which opens GIF and Audio only. Move to opens Campaigns, Brand kit, and Archive. A submenu opens to the right of its row, top-aligned with it, 12px clear of the parent panel. It opens on hover and also on click, and it closes when the pointer enters a row of the parent level. There is no separate Submenu page: submenus live in the dropdown menu, as in Radix, shadcn/ui, Base UI, and Chakra.
+2. **Project menu (submenus).** A text trigger, "Actions", opens the first level: Duplicate, Export, Move to, a separator, and Delete in the danger tone. Export opens 1080p MP4 and 4K MP4 as radio rows with a check, and More formats, which opens GIF and Audio only. Move to opens Campaigns, Brand kit, and Archive. A submenu opens to the right of its row, top-aligned with it, 12px clear of the parent panel. It opens on hover and also on click, and it closes when the pointer enters a row of the parent level. There is no separate Submenu page: submenus live in the dropdown menu.
 3. **Dots menu.** An icon button with three horizontal dots (32px frame, aria-label "More actions") opens quick actions for a card or a project row: Rename, Duplicate, Copy link, a separator, and Delete in the danger tone. The menu is right-aligned to the button.
+4. **Labeled menu.** A text trigger opens a menu with section titles (.tv-menu-heading) above groups of actions. The specimen uses Recent and Organize as titles, then a danger Delete after a separator. Titles are not action rows: 12px / 16px, weight 500, --text-muted, with 4px 8px padding (8px top on the first title). Add them with type: "label" on a registry menu item.
 
 Every panel uses the Board glass panel from the registry (registry/dropdown-menu): 192px wide, radius 16px, 8px body padding, 8px item radius, 16px icons, and Esc or an outside click closes it.
 

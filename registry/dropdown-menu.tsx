@@ -39,7 +39,13 @@ export interface DropdownMenuSeparator {
   id: string;
 }
 
-export type DropdownMenuItem = DropdownMenuActionItem | DropdownMenuSubmenuItem | DropdownMenuSeparator;
+export interface DropdownMenuLabelItem {
+  type: 'label';
+  id: string;
+  label: ReactNode;
+}
+
+export type DropdownMenuItem = DropdownMenuActionItem | DropdownMenuSubmenuItem | DropdownMenuSeparator | DropdownMenuLabelItem;
 
 /** hover opens a submenu on pointer enter and keeps it open on click. click toggles it. */
 export type SubmenuTrigger = 'hover' | 'click';
@@ -129,6 +135,13 @@ function MenuLevel({ items, level, path, setPath, submenuTrigger, popup, onItemS
       {items.map((item) => {
         if (item.type === 'separator') {
           return <div key={item.id} className="tv-menu-separator" role="separator" />;
+        }
+        if (item.type === 'label') {
+          return (
+            <div key={item.id} id={item.id} className="tv-menu-heading" role="presentation">
+              {item.label}
+            </div>
+          );
         }
         if (item.type === 'submenu') {
           const open = path[depth] === item.id;

@@ -267,11 +267,25 @@ const DefaultSelect: React.FC<{
 
 const SEGMENTED = ['segmentOverview', 'segmentActivity', 'segmentFiles', 'segmentSettings'] as const;
 
-const SegmentedTabs: React.FC<{ labels: Record<(typeof SEGMENTED)[number], string>; ariaLabel: string }> = ({
-  labels,
-  ariaLabel,
-}) => {
-  const [value, setValue] = useState<(typeof SEGMENTED)[number]>('segmentOverview');
+type SegmentOption = {
+  id: string;
+  label: string;
+  icon?: React.ReactNode;
+};
+
+const SegmentIcon: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <svg className="home-mode-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+    {children}
+  </svg>
+);
+
+const SegmentedTabs: React.FC<{
+  options: SegmentOption[];
+  defaultValue: string;
+  ariaLabel: string;
+  size?: 'regular' | 'small';
+}> = ({ options, defaultValue, ariaLabel, size = 'regular' }) => {
+  const [value, setValue] = useState(defaultValue);
   const listRef = useRef<HTMLDivElement>(null);
   const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
 
@@ -290,7 +304,12 @@ const SegmentedTabs: React.FC<{ labels: Record<(typeof SEGMENTED)[number], strin
   }, [value]);
 
   return (
-    <div ref={listRef} className="home-mode-tabs" role="tablist" aria-label={ariaLabel}>
+    <div
+      ref={listRef}
+      className={`home-mode-tabs${size === 'small' ? ' is-small' : ''}`}
+      role="tablist"
+      aria-label={ariaLabel}
+    >
       <span aria-hidden="true" className="home-mode-edge is-soft" />
       {indicator ? (
         <span
@@ -301,17 +320,18 @@ const SegmentedTabs: React.FC<{ labels: Record<(typeof SEGMENTED)[number], strin
           <span aria-hidden="true" className="home-mode-edge" />
         </span>
       ) : null}
-      {SEGMENTED.map((id) => (
+      {options.map((option) => (
         <button
-          key={id}
+          key={option.id}
           type="button"
           role="tab"
-          data-tab-id={id}
-          aria-selected={value === id}
-          className={`home-mode-tab${value === id ? ' is-active' : ''}`}
-          onClick={() => setValue(id)}
+          data-tab-id={option.id}
+          aria-selected={value === option.id}
+          className={`home-mode-tab${value === option.id ? ' is-active' : ''}`}
+          onClick={() => setValue(option.id)}
         >
-          {labels[id]}
+          {option.icon}
+          {option.label}
         </button>
       ))}
     </div>
@@ -609,12 +629,63 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
         <div className="stage">
           <SegmentedTabs
             ariaLabel={t.segmentTitle}
-            labels={{
-              segmentOverview: t.segmentOverview,
-              segmentActivity: t.segmentActivity,
-              segmentFiles: t.segmentFiles,
-              segmentSettings: t.segmentSettings,
-            }}
+            defaultValue="segmentOverview"
+            options={[
+              { id: 'segmentOverview', label: t.segmentOverview },
+              { id: 'segmentActivity', label: t.segmentActivity },
+              { id: 'segmentFiles', label: t.segmentFiles },
+              { id: 'segmentSettings', label: t.segmentSettings },
+            ]}
+          />
+        </div>
+        <div className="stage component-module-gap">
+          <SegmentedTabs
+            ariaLabel={t.segmentOfficial}
+            defaultValue="official"
+            size="small"
+            options={[
+              { id: 'official', label: t.segmentOfficial },
+              { id: 'thirdParty', label: t.segmentThirdParty },
+            ]}
+          />
+        </div>
+        <div className="stage component-module-gap">
+          <SegmentedTabs
+            ariaLabel={t.segmentSkillLibrary}
+            defaultValue="library"
+            size="small"
+            options={[
+              {
+                id: 'mySkills',
+                label: t.segmentMySkills,
+                icon: (
+                  <SegmentIcon>
+                    <circle cx="12" cy="8" r="3.5" />
+                    <path d="M5 19c1.2-3.2 3.6-5 7-5s5.8 1.8 7 5" />
+                  </SegmentIcon>
+                ),
+              },
+              {
+                id: 'library',
+                label: t.segmentSkillLibrary,
+                icon: (
+                  <SegmentIcon>
+                    <path d="M4 5h7v14H4z" />
+                    <path d="M13 5h7v14h-7z" />
+                  </SegmentIcon>
+                ),
+              },
+              {
+                id: 'create',
+                label: t.segmentCreateSkill,
+                icon: (
+                  <SegmentIcon>
+                    <path d="M12 5v14" />
+                    <path d="M5 12h14" />
+                  </SegmentIcon>
+                ),
+              },
+            ]}
           />
         </div>
       </section>

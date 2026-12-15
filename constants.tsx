@@ -300,7 +300,7 @@ export const ALL_NAV_ITEMS: NavItem[] = [
   },
   {
     id: 'working-with-ai',
-    label: 'For AI',
+    label: 'With AI',
     path: '/working-with-ai',
   },
 ];

@@ -133,7 +133,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               type="button"
               onClick={() => onNavigate(item.id)}
               data-nav-id={item.id}
-              className={`nav-page font-sans w-full text-left px-3 py-2 text-[24px] leading-[32px] transition-colors ${
+              className={`nav-page font-sans w-full text-left px-3 py-1 text-[24px] leading-[28px] transition-colors ${
                 isActive ? 'is-active' : ''
               }`}
             >

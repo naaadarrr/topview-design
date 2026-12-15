@@ -175,6 +175,12 @@ html.light .site-sidebar .text-neutral-500 {
 .site-sidebar .nav-rail {
   position: relative;
 }
+
+/* Top-level rail pages (Overview, With AI, Logo) use the same item rhythm as Components pages.
+   Cancel the rail gap only between those consecutive pages, so the space before Foundations stays. */
+.site-sidebar .nav-rail > .nav-page:has(+ .nav-page) {
+  margin-bottom: -2px;
+}
 .site-sidebar .nav-page {
   color: #8A8A8A;
   background: transparent;

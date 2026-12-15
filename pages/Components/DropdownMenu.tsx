@@ -140,6 +140,39 @@ const DotsMenu: React.FC<{ language: Language }> = ({ language }) => {
   );
 };
 
+
+// Labeled menu: section titles group actions inside one panel.
+const LabeledMenu: React.FC<{ language: Language }> = ({ language }) => {
+  const t = translations[language].menu;
+  const items: DropdownMenuItem[] = [
+    { type: 'label', id: 'label-recent', label: t.labelRecent },
+    { id: 'rename', label: t.rename, icon: <Pencil size={16} /> },
+    { id: 'duplicate', label: t.duplicate, icon: <Copy size={16} /> },
+    { type: 'separator', id: 'separator-labeled' },
+    { type: 'label', id: 'label-organize', label: t.labelOrganize },
+    { id: 'copy-link', label: t.copyLink, icon: <Link2 size={16} /> },
+    { id: 'archive', label: t.archive, icon: <FolderInput size={16} /> },
+    { type: 'separator', id: 'separator-labeled-danger' },
+    { id: 'delete', label: t.delete, icon: <Trash2 size={16} />, tone: 'danger' },
+  ];
+
+  return (
+    <Menu
+      className="labeled-menu"
+      align="center"
+      items={items}
+      ariaLabel={t.labeledMenuLabel}
+      triggerId="menu-labeled-trigger"
+      contentId="menu-labeled-content"
+      trigger={(props) => (
+        <button type="button" className={MENU_TRIGGER_CLASS} {...props}>
+          {t.labeledTrigger}
+        </button>
+      )}
+    />
+  );
+};
+
 const DropdownMenu: React.FC<DropdownMenuProps> = ({ language }) => {
   const t = translations[language].menu;
   const c = translations[language].controls;
@@ -161,6 +194,9 @@ const DropdownMenu: React.FC<DropdownMenuProps> = ({ language }) => {
       </div>
       <div className="stage is-popover component-module-gap">
         <DotsMenu language={language} />
+      </div>
+      <div className="stage is-popover component-module-gap">
+        <LabeledMenu language={language} />
       </div>
     </div>
   );

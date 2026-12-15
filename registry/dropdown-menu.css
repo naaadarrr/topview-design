@@ -209,6 +209,25 @@
   align-items: center;
   gap: var(--spacing-03, 8px);
 }
+/* Section title inside a menu. Not an action row. */
+.tv-menu-heading {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: var(--spacing-02, 4px) var(--spacing-03, 8px);
+  color: var(--text-muted, #8A8A8A);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  user-select: none;
+  pointer-events: none;
+}
+.tv-menu-heading:first-child {
+  padding-top: var(--spacing-03, 8px);
+}
 .tv-menu-icon {
   display: inline-flex;
   flex: none;
