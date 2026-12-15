@@ -66,7 +66,7 @@ const CoverTourSpecimen: React.FC<{ language: Language }> = ({ language }) => {
         </div>
         <button
           type="button"
-          className="cover-tour-cta"
+          className="cover-tour-cta cover-tour-continue"
           onClick={() => {
             if (last) {
               setOpen(false);

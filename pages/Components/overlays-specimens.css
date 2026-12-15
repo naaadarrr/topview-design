@@ -730,6 +730,12 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   transition: opacity var(--dur-fast) var(--ease-fast);
 }
 .overlaySpecimens .cover-tour-cta:hover { opacity: 0.88; }
+/* Cover Continue only. Medium tier .size-h36, labeled 36 / 8.
+   Padding, 16px / 600 type, and --radius-02 already match that tier on .cover-tour-cta.
+   Height is the only step up from the small tour action. */
+.overlaySpecimens .cover-tour-continue {
+  height: 36px;
+}
 .overlaySpecimens .cover-tour-close:focus-visible,
 .overlaySpecimens .cover-tour-dot:focus-visible,
 .overlaySpecimens .cover-tour-cta:focus-visible {
