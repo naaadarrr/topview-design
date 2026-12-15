@@ -201,7 +201,7 @@ export const AGENT_SECTIONS: readonly AgentSection[] = [
     id: 'modal',
     title: 'Modal',
     summary:
-      'Modal is a 540px overlay with 20px radius, a title, and a close icon. One variant applies on click. The other has Cancel and Apply.',
+      'Modal is a 540px overlay with 20px radius, a title, and a close icon. One variant applies on click. Another has Cancel and Apply. A third has one Apply button.',
     hash: '#components-overlays/overlays-modal',
     pageId: 'components-overlays',
     file: 'modal.md',

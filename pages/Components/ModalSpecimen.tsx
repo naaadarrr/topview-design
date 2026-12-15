@@ -5,7 +5,7 @@ import { Language, translations } from '../../translations';
 import { Modal } from '../../registry/modal';
 import { Button } from '../../registry/button';
 
-export type ModalVariant = 'select' | 'confirm';
+export type ModalVariant = 'select' | 'confirm' | 'single';
 
 interface ModalItem {
   id: string;
@@ -26,6 +26,7 @@ const ITEMS: ModalItem[] = [
  * Specimen content for the shared Modal (registry/modal).
  * select: no footer, choosing a row applies it and closes.
  * confirm: footer with the current choice, Cancel and Apply.
+ * single: that same footer, with one Apply button on the right.
  */
 const ModalSpecimen: React.FC<{ language: Language; variant: ModalVariant }> = ({ language, variant }) => {
   const t = translations[language].overlays;
@@ -37,6 +38,10 @@ const ModalSpecimen: React.FC<{ language: Language; variant: ModalVariant }> = (
   const selected = variant === 'select' ? applied : draft;
 
   const close = () => setOpen(false);
+  const apply = () => {
+    setApplied(draft);
+    setOpen(false);
+  };
   const pick = (id: string) => {
     if (variant === 'select') {
       setApplied(id);
@@ -72,26 +77,20 @@ const ModalSpecimen: React.FC<{ language: Language; variant: ModalVariant }> = (
   };
 
   const footer =
-    variant === 'confirm' ? (
+    variant === 'select' ? undefined : (
       <>
         <p className="modal-selected" aria-live="polite">
           <span className="modal-selected-label">{t.modalSelected}</span>
           <span className="modal-selected-name">{copy[draft].title}</span>
         </p>
         <div className="modal-actions">
-          <Button variant="neutral" onClick={close}>{t.dialogCancel}</Button>
-          <Button
-            variant="white"
-            onClick={() => {
-              setApplied(draft);
-              setOpen(false);
-            }}
-          >
-            {t.modalApply}
-          </Button>
+          {variant === 'confirm' ? (
+            <Button variant="neutral" onClick={close}>{t.dialogCancel}</Button>
+          ) : null}
+          <Button variant="white" onClick={apply}>{t.modalApply}</Button>
         </div>
       </>
-    ) : undefined;
+    );
 
   return (
     <>

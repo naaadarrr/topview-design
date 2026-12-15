@@ -29,7 +29,7 @@ Read in this order.
 - [Slider](https://topview-design.vercel.app/md/slider.md): Slider sets a value on a range. The page shows a medium track, a ticked track, and a small track.
 - [Buttons](https://topview-design.vercel.app/md/buttons.md): Buttons lists the 7 variants. The unsized primary is 39px. Sized primary heights are 32, 36, 40, and 48. Link radius is 6px. The other variants use 8px.
 - [Overlays](https://topview-design.vercel.app/md/overlays.md): Overlays covers dropdown menu, popover, tooltip, dialog, tour, and hover. Modal has its own chapter.
-- [Modal](https://topview-design.vercel.app/md/modal.md): Modal is a 540px overlay with 20px radius, a title, and a close icon. One variant applies on click. The other has Cancel and Apply.
+- [Modal](https://topview-design.vercel.app/md/modal.md): Modal is a 540px overlay with 20px radius, a title, and a close icon. One variant applies on click. Another has Cancel and Apply. A third has one Apply button.
 - [Display](https://topview-design.vercel.app/md/display.md): Display covers badge, tag, avatar, card, and tab specs already in the product. Breadcrumb has its own chapter.
 - [Breadcrumb](https://topview-design.vercel.app/md/breadcrumb.md): Breadcrumb is the folder path: 14px, ancestors muted, the open folder white, separator /.
 - [Toast](https://topview-design.vercel.app/md/toast.md): Toast places feedback at the top of the page. Skeleton is drawn from the content's own layout with a white 4.5% fill and a slow shimmer. Empty has its own chapter.

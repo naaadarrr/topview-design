@@ -292,6 +292,9 @@ export const translations = {
       modalSelected: "Selected",
       modalApply: "Apply",
       modalOpen: "Open modal",
+      modalTypeSelect: "No footer",
+      modalTypeConfirm: "Cancel and Apply",
+      modalTypeSingle: "One button",
       modalItems: [
         { id: "grid", title: "Minimal Grid", tags: "Grid · Spacious", body: "Even tiles with generous spacing." },
         { id: "split", title: "Editorial Split", tags: "Columns · Balanced", body: "Two balanced columns with a lead." },
@@ -1202,6 +1205,9 @@ export const translations = {
       modalSelected: "已选择",
       modalApply: "应用",
       modalOpen: "打开弹窗",
+      modalTypeSelect: "无页脚",
+      modalTypeConfirm: "取消与应用",
+      modalTypeSingle: "单按钮",
       modalItems: [
         { id: "grid", title: "极简网格", tags: "网格 · 宽松", body: "间距宽松的均匀卡片。" },
         { id: "split", title: "图文分栏", tags: "分栏 · 均衡", body: "主次分明的双栏布局。" },
