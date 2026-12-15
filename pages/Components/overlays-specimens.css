@@ -555,6 +555,10 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 .overlaySpecimens .guide-back:hover {
   color: rgb(255 255 255 / 0.9);
 }
+/* Same action as the cover tour Continue. The bubble sets a system font; keep the label on the overlay face. */
+.overlaySpecimens .guide-bubble .cover-tour-cta {
+  font-family: Inter, "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+}
 .overlaySpecimens .guide-surface {
   position: absolute;
   z-index: -1;
