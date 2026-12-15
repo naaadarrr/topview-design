@@ -519,9 +519,7 @@ html.light { --site-heading-color: #111111; }
   .site-h1 { font-size: 88px; }
   .site-h2 { font-size: 56px; line-height: 72px; }
 }
-@media (min-width: 1024px) {
-  .site-h1 { font-size: 112px; }
-}
+/* Desktop stays on the 88px step. The page title does not grow again at 1024. */
 
 /* Dark-mode specimen boards use #101010 so they sit darker than the #131313 panel. Fill only; stroke and contents unchanged. */
 html.dark .site-docs .stage,
