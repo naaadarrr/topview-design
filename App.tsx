@@ -16,6 +16,7 @@ import { Language, translations } from './translations';
 import { ALL_NAV_ITEMS, JUHUO_NAV_ITEMS, NAV_ITEMS, isHiddenSection } from './constants';
 import { markdownPath, sectionByPageId } from './agent/sections';
 import SiteThemeToggle, { TopviewWordmark } from './components/SiteThemeToggle';
+import SiteSearch from './components/SiteSearch';
 
 type ViewState = 'splash' | 'content';
 type BrandLine = 'topview' | 'juhuo';
@@ -350,6 +351,7 @@ const App: React.FC = () => {
         <div className="site-shell fixed inset-0 flex flex-col text-white overflow-hidden">
           <div className="site-shell-header shrink-0">
             <header className="site-header h-[80px] w-full flex items-center justify-between gap-3 px-5 md:px-6">
+              <div className="flex items-center gap-3 min-w-0">
               <div
                 className="flex items-center justify-self-start cursor-pointer gap-3 min-w-0"
                 onClick={goHome}
@@ -376,8 +378,10 @@ const App: React.FC = () => {
                   </>
                 )}
               </div>
-              <div className="justify-self-end flex items-center gap-3">
-                <span className="site-header-status">Under construction</span>
+              <span className="site-header-status">Under construction</span>
+              </div>
+              <div className="justify-self-end flex items-center gap-3 min-w-0">
+                <SiteSearch language={language} onNavigate={handleNavigate} />
                 <SiteThemeToggle language={language} />
               </div>
             </header>

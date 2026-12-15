@@ -328,6 +328,9 @@ html.light .site-docs .prompt-copy:hover {
 }
 .buttonInventory .size-row .cta-primary.size-h28 {
   height: 28px;
+  width: max-content;
+  max-width: 100%;
+  justify-self: center;
   padding: 0 var(--spacing-03);
   font-size: 12px;
   line-height: 16px;
