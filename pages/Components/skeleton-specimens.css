@@ -97,12 +97,13 @@
   border-radius: var(--radius-03);
 }
 
-.skel-account-text {
+/* The skeleton draws a text bar from the glyphs, so a short title left the row empty on the right.
+   This line is a block the width of the row, so each bar ends on the card's inner padding.
+   Height matches the text bar the specimen used to measure: 20px type × 0.95. */
+.skel-account-line {
   flex: 1;
   min-width: 0;
-  margin: 0;
-  font-size: 20px;
-  line-height: 44px;
+  height: calc(20px * 0.95);
 }
 
 @keyframes skel-pulse {

@@ -8,8 +8,8 @@ import { Skeleton } from '../../registry/skeleton';
 
 import EmptyState from './EmptyState';
 
-const SKELETON_SAMPLE_ROWS = ['Loading item title', 'Loading item title', 'Loading item title'];
 const SKELETON_SAMPLE_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const SKELETON_ACCOUNT_ROWS = 3;
 
 interface FeedbackProps {
   language: Language;
@@ -260,10 +260,10 @@ const Feedback: React.FC<FeedbackProps> = ({ language }) => {
             <div className="skel-account">
               <Skeleton loading label={t.skeletonAccount}>
                 <div className="skel-account-rows">
-                  {SKELETON_SAMPLE_ROWS.map((row, index) => (
+                  {Array.from({ length: SKELETON_ACCOUNT_ROWS }, (_, index) => (
                     <div className="skel-account-row" key={index}>
                       <img className="skel-account-icon" alt="" src={SKELETON_SAMPLE_IMAGE} />
-                      <p className="skel-account-text">{row}</p>
+                      <span className="skel-account-line" data-tv-skeleton-block />
                     </div>
                   ))}
                 </div>

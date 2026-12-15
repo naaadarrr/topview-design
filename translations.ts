@@ -13,7 +13,7 @@ export const translations = {
       motion: "Motion",
       icons: "Icons",
       components: "Components",
-      workingWithAi: "Working with AI",
+      workingWithAi: "For AI",
       juhuoColors: "Color"
     },
     overview: {
@@ -921,7 +921,7 @@ export const translations = {
       motion: "动效",
       icons: "图标",
       components: "组件",
-      workingWithAi: "和 AI 一起用",
+      workingWithAi: "给 AI",
       juhuoColors: "颜色"
     },
     overview: {

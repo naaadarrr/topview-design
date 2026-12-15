@@ -470,7 +470,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 }
 .overlaySpecimens .guide-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--spacing-04);
 }
 .overlaySpecimens .guide-title {
@@ -495,17 +495,30 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   font-weight: 500;
 }
 .overlaySpecimens .guide-close {
-  margin: calc(var(--spacing-01) * -1) calc(var(--spacing-01) * -1) 0 0;
-  padding: var(--spacing-01);
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
   border: 0;
   border-radius: var(--radius-pill, 999px);
   background: transparent;
   color: rgb(255 255 255 / 0.6);
   cursor: pointer;
+  transition:
+    background-color var(--dur-fast, 160ms) var(--ease-fast, cubic-bezier(0.23, 1, 0.32, 1)),
+    color var(--dur-fast, 160ms) var(--ease-fast, cubic-bezier(0.23, 1, 0.32, 1));
 }
 .overlaySpecimens .guide-close:hover {
   color: rgb(255 255 255 / 0.9);
   background: rgb(255 255 255 / 0.1);
+}
+.overlaySpecimens .guide-close:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
 }
 .overlaySpecimens .guide-footer {
   display: flex;
@@ -541,21 +554,6 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 }
 .overlaySpecimens .guide-back:hover {
   color: rgb(255 255 255 / 0.9);
-}
-.overlaySpecimens .guide-action {
-  height: 24px;
-  padding: 0 10px;
-  border: 1px solid rgb(255 255 255 / 0.03);
-  border-radius: var(--radius-02);
-  background: #3a3a3a;
-  color: #fff;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.overlaySpecimens .guide-action:hover {
-  opacity: 0.9;
 }
 .overlaySpecimens .guide-surface {
   position: absolute;
@@ -733,7 +731,8 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   .overlaySpecimens .cover-tour-block,
   .overlaySpecimens .cover-tour-dot,
   .overlaySpecimens .cover-tour-cta,
-  .overlaySpecimens .cover-tour-close { transition: none; }
+  .overlaySpecimens .cover-tour-close,
+  .overlaySpecimens .guide-close { transition: none; }
 }
 
 /* Modal specimen content. The shell is registry/modal.css. Foundation tokens only. */

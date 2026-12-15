@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { FLAT_JUHUO_NAV_PAGES, FLAT_NAV_PAGES } from '../constants';
 import { Language, translations } from '../translations';
 
@@ -37,6 +37,23 @@ const Sidebar: React.FC<SidebarProps> = ({
   const t = translations[language].sidebar;
   const c = translations[language].components;
   const navItems = brandLine === 'juhuo' ? FLAT_JUHUO_NAV_PAGES : FLAT_NAV_PAGES;
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav || nav.clientHeight < 1) return;
+    const active = nav.querySelector<HTMLElement>('.nav-page.is-active');
+    if (!active) return;
+    const navBox = nav.getBoundingClientRect();
+    const itemBox = active.getBoundingClientRect();
+    const pad = 12;
+    let delta = 0;
+    if (itemBox.top < navBox.top + pad) delta = itemBox.top - navBox.top - pad;
+    else if (itemBox.bottom > navBox.bottom - pad) delta = itemBox.bottom - navBox.bottom + pad;
+    if (delta === 0) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    nav.scrollTo({ top: nav.scrollTop + delta, behavior: reduce ? 'auto' : 'smooth' });
+  }, [activeId, activeSubId, language, brandLine]);
 
   const getLabel = (id: string, fallback: string) => {
     switch (id) {
@@ -66,7 +83,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <nav className="site-side-nav w-full h-full px-3 pt-[35px] pb-6 overflow-y-auto overflow-x-hidden overscroll-contain" aria-label="Pages">
+    <nav ref={navRef} className="site-side-nav w-full h-full px-3 pt-[35px] pb-6 overflow-y-auto overflow-x-hidden overscroll-contain" aria-label="Pages">
       <div className="nav-rail flex flex-col gap-0.5">
         {navItems.map((item) => {
           if (item.group) {
