@@ -555,30 +555,18 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 .overlaySpecimens .guide-back:hover {
   color: rgb(255 255 255 / 0.9);
 }
-/* Extra small tier .size-h28, labeled 28 / 8.
-   Fills stay the current tour action: white on dark, black on light. */
-.overlaySpecimens .guide-action {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-  padding: 0 var(--spacing-03);
-  border: 0;
-  border-radius: var(--radius-02);
-  background: #ffffff;
+/* Fill only. Height, padding, radius, and type come from Button size xs / md. */
+.overlaySpecimens .product-cta.cta-primary.tour-ink,
+.overlaySpecimens .product-cta.cta-primary.tour-ink:hover,
+.overlaySpecimens .product-cta.cta-primary.tour-ink:active {
+  background-color: #ffffff;
+  background-image: none;
   color: var(--background);
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: opacity var(--dur-fast) var(--ease-fast);
+  box-shadow: none;
 }
-.overlaySpecimens .guide-action:hover { opacity: 0.88; }
-.overlaySpecimens .guide-action:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.6);
-  outline-offset: 2px;
+.overlaySpecimens .product-cta.cta-primary.tour-ink::before,
+.overlaySpecimens .product-cta.cta-primary.tour-ink:hover::before {
+  opacity: 0;
 }
 .overlaySpecimens .guide-surface {
   position: absolute;
@@ -732,48 +720,17 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 }
 .overlaySpecimens .cover-tour-dot:hover { background: rgba(255, 255, 255, 0.4); }
 .overlaySpecimens .cover-tour-dot.is-active { width: 12px; background: #ffffff; }
-/* Small tier .size-h32, labeled 32 / 8. The guide action uses the smaller .size-h28.
-   Height 32, padding 0 --spacing-05, type 16px / 600, radius --radius-02. Not the pill. */
-.overlaySpecimens .cover-tour-cta {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 32px;
-  padding: 0 var(--spacing-05);
-  border: 0;
-  border-radius: var(--radius-02);
-  background: #ffffff;
-  color: var(--background);
-  font-family: Inter, -apple-system, system-ui, sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: normal;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: opacity var(--dur-fast) var(--ease-fast);
-}
-.overlaySpecimens .cover-tour-cta:hover { opacity: 0.88; }
-/* Cover Continue only. Medium tier .size-h36, labeled 36 / 8.
-   Padding, 16px / 600 type, and --radius-02 already match that tier on .cover-tour-cta.
-   Height is the only step up from the small tour action. */
-.overlaySpecimens .cover-tour-continue {
-  height: 36px;
-}
 .overlaySpecimens .cover-tour-close:focus-visible,
 .overlaySpecimens .cover-tour-dot:focus-visible,
-.overlaySpecimens .cover-tour-cta:focus-visible {
+.overlaySpecimens .product-cta.cta-primary.tour-ink:focus-visible {
   outline: 2px solid rgba(255, 255, 255, 0.6);
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
   .overlaySpecimens .cover-tour-block,
   .overlaySpecimens .cover-tour-dot,
-  .overlaySpecimens .cover-tour-cta,
   .overlaySpecimens .cover-tour-close,
-  .overlaySpecimens .guide-close,
-  .overlaySpecimens .guide-action { transition: none; }
+  .overlaySpecimens .guide-close { transition: none; }
 }
 
 /* Modal specimen content. The shell is registry/modal.css. Foundation tokens only. */

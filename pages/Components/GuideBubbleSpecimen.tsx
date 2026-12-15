@@ -1,5 +1,6 @@
 import React, { useId, useLayoutEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
+import { Button } from '../../registry/button';
 import { Language, translations } from '../../translations';
 
 type Point = [number, number];
@@ -141,9 +142,9 @@ const GuideBubbleSpecimen: React.FC<{ language: Language }> = ({ language }) => 
                   {t.tourBack}
                 </button>
               ) : null}
-              <button
-                type="button"
-                className="guide-action"
+              <Button
+                size="xs"
+                className="tour-ink"
                 onClick={() => {
                   if (last) {
                     setOpen(false);
@@ -154,7 +155,7 @@ const GuideBubbleSpecimen: React.FC<{ language: Language }> = ({ language }) => 
                 }}
               >
                 {last ? t.tourAction : t.tourNext}
-              </button>
+              </Button>
             </div>
           </div>
         </div>
