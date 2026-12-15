@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Language, translations } from '../../translations';
 import './glass-specimens.css';
 
@@ -56,9 +56,78 @@ const SectionHeading: React.FC<{ title: string }> = ({ title }) => (
   </h3>
 );
 
+const FROST_TIERS = ['thin', 'frost', 'thick'] as const;
+type FrostTier = (typeof FROST_TIERS)[number];
+
+const TIER_CLASS: Record<FrostTier, string> = {
+  thin: 'material-frost-thin',
+  frost: 'material-frost',
+  thick: 'material-frost-thick',
+};
+
+/* Same segment as Controls (home-mode-tabs): one track, a sliding selected pill, 2–5 short options. */
+const GlassDegreeTabs: React.FC<{
+  value: FrostTier;
+  onChange: (value: FrostTier) => void;
+  labels: Record<FrostTier, string>;
+  ariaLabel: string;
+}> = ({ value, onChange, labels, ariaLabel }) => {
+  const listRef = useRef<HTMLDivElement>(null);
+  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const update = () => {
+      const active = list.querySelector<HTMLButtonElement>(`[data-tab-id="${value}"]`);
+      if (!active) return;
+      const next = { left: active.offsetLeft, width: active.offsetWidth };
+      setIndicator((prev) => (prev && prev.left === next.left && prev.width === next.width ? prev : next));
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [value, labels.thin, labels.frost, labels.thick]);
+
+  return (
+    <div ref={listRef} className="home-mode-tabs" role="tablist" aria-label={ariaLabel}>
+      <span aria-hidden="true" className="home-mode-edge is-soft" />
+      {indicator ? (
+        <span
+          aria-hidden="true"
+          className="home-mode-indicator"
+          style={{ left: indicator.left, width: indicator.width }}
+        >
+          <span aria-hidden="true" className="home-mode-edge" />
+        </span>
+      ) : null}
+      {FROST_TIERS.map((id) => (
+        <button
+          key={id}
+          type="button"
+          role="tab"
+          data-tab-id={id}
+          aria-selected={value === id}
+          className={`home-mode-tab${value === id ? ' is-active' : ''}`}
+          onClick={() => onChange(id)}
+        >
+          {labels[id]}
+        </button>
+      ))}
+    </div>
+  );
+};
+
 const Glass: React.FC<GlassProps> = ({ language }) => {
   const t = translations[language].glass;
   const [selectedId, setSelectedId] = useState<GlassMaterial['id'] | null>(null);
+  const [tier, setTier] = useState<FrostTier>('frost');
+  const tierLabels: Record<FrostTier, string> = {
+    thin: t.materialBanner,
+    frost: t.materialDaily,
+    thick: t.materialCardA,
+  };
   const materials: GlassMaterial[] = [
     {
       id: 'banner',
@@ -124,17 +193,18 @@ const Glass: React.FC<GlassProps> = ({ language }) => {
       <section>
         <SectionHeading title={t.cardsTitle} />
         <div className="stage">
-          <div className="cards">
-            {([
-              ['material-frost-thick', t.materialCardA],
-              ['material-frost', t.materialDaily],
-            ] as const).map(([tier, name]) => (
-              <div key={tier} className={'card-micro is-plate ' + tier}>
-                <div className="cap">{name}</div>
-                <h3>{t.cardHeading}</h3>
-                <p>{t.cardBody}</p>
-              </div>
-            ))}
+          <div className="card-degree">
+            <GlassDegreeTabs
+              value={tier}
+              onChange={setTier}
+              labels={tierLabels}
+              ariaLabel={t.degreeLabel}
+            />
+            <div className={`card-micro is-plate ${TIER_CLASS[tier]}`}>
+              <div className="cap">{tierLabels[tier]}</div>
+              <h3>{t.cardHeading}</h3>
+              <p>{t.cardBody}</p>
+            </div>
           </div>
         </div>
       </section>

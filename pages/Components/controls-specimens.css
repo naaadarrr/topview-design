@@ -1203,8 +1203,10 @@
 }
 
 
-/* Homepage mode tabs: 40px capsule track, selected pill slides inside. */
-.controlsSpecimens .home-mode-tabs {
+/* Homepage mode tabs: 40px capsule track, selected pill slides inside.
+   The Glass page degree switch uses this same segment. */
+.controlsSpecimens .home-mode-tabs,
+.glassSpecimens .home-mode-tabs {
   position: relative;
   display: inline-flex;
   height: 40px;
@@ -1214,7 +1216,8 @@
   background: linear-gradient(180deg, #26262a 0%, #1e1e21 50%, #232326 100%);
 }
 
-.controlsSpecimens .home-mode-indicator {
+.controlsSpecimens .home-mode-indicator,
+.glassSpecimens .home-mode-indicator {
   position: absolute;
   top: 2px;
   bottom: 2px;
@@ -1224,7 +1227,8 @@
   transition: left 420ms var(--ease-fast), width 420ms var(--ease-fast);
 }
 
-.controlsSpecimens .home-mode-tab {
+.controlsSpecimens .home-mode-tab,
+.glassSpecimens .home-mode-tab {
   position: relative;
   z-index: 1;
   height: 36px;
@@ -1243,16 +1247,19 @@
   transition: color var(--dur-base) ease;
 }
 
-.controlsSpecimens .home-mode-tab.is-active {
+.controlsSpecimens .home-mode-tab.is-active,
+.glassSpecimens .home-mode-tab.is-active {
   color: #fff;
 }
 
-.controlsSpecimens .home-mode-tab:focus-visible {
+.controlsSpecimens .home-mode-tab:focus-visible,
+.glassSpecimens .home-mode-tab:focus-visible {
   outline: 2px solid rgba(255, 255, 255, 0.4);
   outline-offset: 2px;
 }
 
-.controlsSpecimens .home-mode-edge {
+.controlsSpecimens .home-mode-edge,
+.glassSpecimens .home-mode-edge {
   pointer-events: none;
   position: absolute;
   inset: 0;
@@ -1267,18 +1274,21 @@
   mask-composite: exclude;
 }
 
-.controlsSpecimens .home-mode-edge.is-soft {
+.controlsSpecimens .home-mode-edge.is-soft,
+.glassSpecimens .home-mode-edge.is-soft {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.16) 100%);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .controlsSpecimens .home-mode-tab:not(.is-active):hover {
+  .controlsSpecimens .home-mode-tab:not(.is-active):hover,
+  .glassSpecimens .home-mode-tab:not(.is-active):hover {
     color: rgba(255, 255, 255, 0.9);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .controlsSpecimens .home-mode-indicator {
+  .controlsSpecimens .home-mode-indicator,
+  .glassSpecimens .home-mode-indicator {
     transition: none;
   }
 }
