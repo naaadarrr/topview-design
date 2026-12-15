@@ -218,7 +218,7 @@ pending.
 
 ### States
 
-`.guide-close` is 28×28, the same hit area as `.tv-modal-close`. `.guide-close:hover` sets the color to white 90% and the fill to white 10%. `.guide-back:hover` sets the text to white 90%. Next and Got it use `.guide-action`, the extra-small tier (`.size-h28`, labeled 28 / 8): height 28px, padding 0 10px, radius `--radius-02` (8px), type 12px / 16px, weight 500. Dark fill is `#ffffff` and the text is `--background`. The cover tour Continue uses `.cover-tour-continue` for the medium tier (`.size-h36`, labeled 36 / 8): height 36px, padding 0 `--spacing-05`, radius `--radius-02` (8px), type 16px weight 600. Hover sets opacity 0.88. Disabled and error are pending.
+`.guide-close` is 28×28, the same hit area as `.tv-modal-close`. `.guide-close:hover` sets the color to white 90% and the fill to white 10%. `.guide-back` is 28px tall. `.guide-back:hover` sets the text to white 90%. Next and Got it use `.guide-action`, the extra-small tier (`.size-h28`, labeled 28 / 8): height 28px, padding 0 10px, radius `--radius-02` (8px), type 12px / 16px, weight 500. Dark fill is `#ffffff` and the text is `--background`. The cover tour Continue uses `.cover-tour-continue` for the medium tier (`.size-h36`, labeled 36 / 8): height 36px, padding 0 `--spacing-05`, radius `--radius-02` (8px), type 16px weight 600. Hover sets opacity 0.88. Disabled and error are pending.
 
 ### Accessibility
 

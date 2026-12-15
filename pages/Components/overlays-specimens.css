@@ -542,7 +542,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   gap: var(--spacing-03);
 }
 .overlaySpecimens .guide-back {
-  height: 24px;
+  height: 28px;
   padding: 0 4px;
   border: 0;
   background: transparent;
