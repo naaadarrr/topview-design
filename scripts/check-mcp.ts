@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { AGENT_SECTIONS } from '../agent/sections.ts';
 import { handleMcpBody } from '../agent/mcp.ts';
 
 function call(method: string, params?: unknown, id: number | null = 1) {
@@ -24,7 +25,11 @@ const sections = call('tools/call', { name: 'list_sections', arguments: {} });
 if (!('json' in sections) || !('result' in sections.json)) throw new Error('list_sections failed');
 const listedText = (sections.json.result as { content: { text: string }[] }).content[0].text;
 const parsed = JSON.parse(listedText) as { id: string; title: string; page: string; markdown: string }[];
-if (parsed.length !== 12) throw new Error(`sections ${parsed.length}`);
+if (parsed.length !== AGENT_SECTIONS.length) throw new Error(`sections ${parsed.length}`);
+const ids = new Set(parsed.map((section) => section.id));
+for (const section of AGENT_SECTIONS) {
+  if (!ids.has(section.id)) throw new Error(`missing section ${section.id}`);
+}
 
 const color = call('tools/call', { name: 'get_section', arguments: { id: 'Color' } });
 if (!('json' in color) || !('result' in color.json)) throw new Error('get_section failed');
@@ -36,6 +41,11 @@ const search = call('tools/call', { name: 'search_docs', arguments: { query: 'su
 if (!('json' in search) || !('result' in search.json)) throw new Error('search_docs failed');
 const hits = JSON.parse((search.json.result as { content: { text: string }[] }).content[0].text) as { id: string }[];
 if (!hits.some((hit) => hit.id === 'color')) throw new Error('search missed Color');
+
+const modal = call('tools/call', { name: 'search_docs', arguments: { query: '540px' } });
+if (!('json' in modal) || !('result' in modal.json)) throw new Error('modal search failed');
+const modalHits = JSON.parse((modal.json.result as { content: { text: string }[] }).content[0].text) as { id: string }[];
+if (!modalHits.some((hit) => hit.id === 'modal')) throw new Error('search missed Modal');
 
 const unknown = call('nope');
 if (!('json' in unknown) || !('error' in unknown.json)) throw new Error('unknown method');

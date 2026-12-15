@@ -53,7 +53,7 @@ Space grows from inside an element out to page modules.
 ### Radius
 
 [Radius](https://topview-design.vercel.app/md/radius.md) sets `--radius-00` through `--radius-06` and `--radius-pill`.
-Menu item, pill, toast, and sheet stay pending.
+The tooltip specimen is `--radius-02` (8px). Menu item is `--radius-02` (8px). Segment track and option are `--radius-pill`. The toast specimen is `--radius-05` (16px). Switch and badge use `--radius-pill`. Sheet stays pending.
 
 ### Typography
 
@@ -79,23 +79,28 @@ Do not invent a duration or easing.
 
 [Forms](https://topview-design.vercel.app/md/forms.md) covers field, title field, select, search select, segment, switch, checkbox, and radio.
 A switch takes effect as soon as it is flipped.
+[Input area](https://topview-design.vercel.app/md/input.md), [Search](https://topview-design.vercel.app/md/search.md), [Upload](https://topview-design.vercel.app/md/upload.md), and [Slider](https://topview-design.vercel.app/md/slider.md) are separate chapters.
 
 ### Buttons
 
 [Buttons](https://topview-design.vercel.app/md/buttons.md) lists 7 variants: primary, white, neutral, outline, ghost, danger, and link.
-Heights are 32, 36, 40, and 48. Radius stays 8px on every size.
+The unsized primary specimen is 39px tall. Sized primary heights are 32, 36, 40, and 48.
+Radius is 8px (`--radius-02`) on those sizes and on white, neutral, outline, ghost, and danger.
+Link uses `--radius-01`, which is 6px.
 Do not invent a new variant, height, or radius.
 
 ### Overlays
 
-[Overlays](https://topview-design.vercel.app/md/overlays.md) covers dropdown menu, popover, tooltip, dialog, tour, and hover on dark product surfaces.
+[Overlays](https://topview-design.vercel.app/md/overlays.md) covers dropdown menu, popover, tooltip, dialog, tour, and hover.
 Product overlays use a solid fill or their own locked glass. They do not take the frost material tiers.
 Hover is not a color token.
+[Modal](https://topview-design.vercel.app/md/modal.md) is a separate chapter.
 
 ### Display
 
 [Display](https://topview-design.vercel.app/md/display.md) covers badge, tag, avatar, card, and tab specs already in the product.
 Do not invent a badge, tag, or card.
+[Breadcrumb](https://topview-design.vercel.app/md/breadcrumb.md) is a separate chapter.
 
 ### Toast
 
@@ -103,6 +108,26 @@ Do not invent a badge, tag, or card.
 Tones are Success, Error, Warning, and Info.
 Skeleton is drawn from the content's own layout: a bar for each line of text, a block for each image or control. Fill white 4.5%, highlight white 9%, slow shimmer that holds still under reduced motion. No border. Radius is --radius-03. On a light stage the fill is black 6% and the highlight black 11%.
 Do not copy the toast dock as glass.
+[Empty](https://topview-design.vercel.app/md/empty.md) is a separate chapter.
+
+### Icons
+
+[Icons](https://topview-design.vercel.app/md/icons.md) lists the sizes on the Icons page. Do not invent an icon.
+
+### Rules
+
+[Rules](https://topview-design.vercel.app/md/rules.md) copies `whenToUse`, `never`, and `notFor` from the contract so an agent can read them.
+The Rules page stays hidden. This file does not change the contract.
+
+## Files on this site
+
+Read these published files. `/agents/*.md` is not a second spec. Each of those files points at one chapter here.
+
+- https://topview-design.vercel.app/llms.txt
+- https://topview-design.vercel.app/design.md
+- https://topview-design.vercel.app/tokens/neutral.json
+- https://topview-design.vercel.app/md/*.md
+- https://topview-design.vercel.app/.well-known/skills/topview-design-system/SKILL.md
 
 ## Not this round
 

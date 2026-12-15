@@ -1,6 +1,8 @@
 # Overlays
 
-Overlays covers dropdown menu, popover, tooltip, dialog, tour, and hover on dark product surfaces.
+Overlays covers dropdown menu, popover, tooltip, dialog, tour, and hover.
+
+Modal has its own chapter: [Modal](https://topview-design.vercel.app/md/modal.md).
 
 Product overlays use a solid fill or their own locked glass. They do not take the frost material tiers.
 
@@ -8,9 +10,29 @@ Product overlays use a solid fill or their own locked glass. They do not take th
 
 ## Hover
 
+### Purpose
+
+pending.
+
 ### When to use
 
 Product hover uses an edge highlight or sheen, plus glow and a bottom highlight.
+
+### When not to use
+
+Do not substitute a brighter gray.
+
+### What to use instead
+
+pending.
+
+### States
+
+Values vary by surface and context. Disabled and error are pending. Light fills are under Light mode.
+
+### Accessibility
+
+The specimen buttons use the type name as `aria-label`: Frost, Poster, Flat, and Glass. A keyboard map is pending.
 
 ### Allowed
 
@@ -32,9 +54,29 @@ Do not substitute a brighter gray.
 
 ## Dropdown menu
 
+### Purpose
+
+A menu of actions opened from a trigger, including nested submenus and a dots menu for quick actions.
+
 ### When to use
 
 A dropdown menu holds actions. Clicking one runs it, so use a menu to tuck toolbar or page-header buttons. It often opens from an icon button beside a primary button.
+
+### When not to use
+
+A control that holds a value is a select, not a menu. The choice stays on the trigger. Do not open submenus on pointer enter alone with no click path, and do not stack placeholder labels such as "Item" or "Option" in a menu.
+
+### What to use instead
+
+A value stays in a select.
+
+### States
+
+A submenu opens on hover and also on click, and it closes when the pointer enters a row of the parent level. Esc or an outside click closes the panel. `.tv-menu-item:disabled` sets `cursor: not-allowed`, opacity 0.4, and a transparent background. An error item style is pending.
+
+### Accessibility
+
+The dots trigger uses aria-label "More actions". Esc closes the panel. A fuller keyboard map is pending.
 
 ### Example
 
@@ -52,9 +94,33 @@ A control that holds a value is a select, not a menu. The choice stays on the tr
 
 ## Popover
 
+### Purpose
+
+A small panel that opens from its trigger.
+
+### When to use
+
+pending.
+
+### When not to use
+
+pending. Do not use a frost tier. Popover keeps its own background.
+
+### What to use instead
+
+pending.
+
+### States
+
+The Popover page renders the share panel. It has no disabled control. `.share-copy:hover` sets the color to `#ededed` and the fill to white 6%.
+
+### Accessibility
+
+pending. The registry description says the panel closes on Escape or an outside click.
+
 ### Allowed
 
-The Board glass popover uses the same `PANEL_OVERLAY_*` set as BoardDropdownMenu. Fill is `#101010` to 65%, then `rgba(16,16,16,0.68)`. Backdrop blur is 40px. The masked edge is 1px, at white 6%, 4%, and 20%. The panel has a bottom glow. Radius is 16px. The shadow is inset 0 -1px 0 white/16 plus 0 16px 40px `rgba(0,0,0,0.55)`. Width is 288px. FilterMenu uses `w-72`. Body padding is 8px. The panel sits 8px below the trigger. Text size is 待定.
+The Board glass popover uses the same `PANEL_OVERLAY_*` set as BoardDropdownMenu. Fill is `#101010` to 65%, then `rgba(16,16,16,0.68)`. Backdrop blur is 40px. The masked edge is 1px, at white 6%, 4%, and 20%. The panel has a bottom glow. Radius is 16px. The shadow is inset 0 -1px 0 white/16 plus 0 16px 40px `rgba(0,0,0,0.55)`. Width is 288px (`18rem`). Body padding is 8px. The panel sits 8px below the trigger. `.share-title` is 14px / 20px, weight 600, `#fff`. `.share-desc` is 14px / 20px, `rgba(237, 237, 237, 0.55)`. The link input is 14px / 20px, `#ededed`. `.share-copy` is 13px / 20px.
 
 ### Example
 
@@ -62,15 +128,63 @@ The popover specimen is https://topview-design.vercel.app/#components-overlays/o
 
 ## Tooltip
 
+### Purpose
+
+A short label that appears when its icon is hovered.
+
+### When to use
+
+The tooltip appears when the icon is hovered. It can appear above, below, to the left, or to the right.
+
+### When not to use
+
+pending.
+
+### What to use instead
+
+pending.
+
+### States
+
+The tooltip is hidden until `.tt-wrap` is hovered or focused, then opacity becomes 1. Disabled and error are pending.
+
+### Accessibility
+
+pending.
+
 ### Allowed
 
-No glass Tooltip exists on origin/develop. Product tooltips differ, so the values stay 待定. Hub uses `#252525` and rounded-md. Radix uses `rgb(30,30,30)` and 10px. Board and Drama V2 use 6px.
+The Tooltip page renders `.tt`. Height is 30px. Padding is 6px 10px. Radius is `--radius-02` (8px). Type is 12px / 16px, weight 500, at white 92%. Fill is `rgba(31, 31, 38, 0.72)`, with `blur(6px) saturate(1.2)`. It sits 8px from the icon. It can appear above, below, to the left, or to the right.
 
 ### Example
 
 The tooltip specimen is https://topview-design.vercel.app/#components-overlays/overlays-tooltip.
 
 ## Dialog
+
+### Purpose
+
+A panel that asks for confirmation, or for a short input, before continuing.
+
+### When to use
+
+Use a dialog for a short confirmation or input.
+
+### When not to use
+
+pending. A wide list for browsing and selecting is a modal, not this dialog.
+
+### What to use instead
+
+That wide overlay is Modal.
+
+### States
+
+Confirmation variants have no top-right close control. The form variant closes on Cancel, overlay click, and Escape. `.tv-dialog-action:disabled` and its hover use background `rgba(255, 255, 255, 0.86)`, opacity 0.4, and `cursor: default`. `.product-button.tv-dialog-action:disabled` and its hover use background `--surface-raised` (`#242424`). `.danger-board.tv-dialog-action:disabled` and its hover use background `#dc2626`. Error is pending.
+
+### Accessibility
+
+The form variant closes on Escape. `.tv-dialog-input:focus` uses a 2px `#9452ff` outline, offset 2px. A name for the dialog is pending.
 
 Generic variants only.
 
@@ -86,6 +200,30 @@ The dialog specimen is https://topview-design.vercel.app/#components-overlays/ov
 
 ## Tour
 
+### Purpose
+
+A short guided step that points at one part of the interface.
+
+### When to use
+
+pending.
+
+### When not to use
+
+pending.
+
+### What to use instead
+
+pending.
+
+### States
+
+`.guide-close:hover` sets the color to white 90% and the fill to white 10%. `.guide-back:hover` sets the text to white 90%. `.guide-action:hover` sets opacity 0.9. Disabled and error are pending.
+
+### Accessibility
+
+pending.
+
 ### Allowed
 
 The step sits bottom-left. Type is 11px medium, at white 35%.
@@ -93,3 +231,21 @@ The step sits bottom-left. Type is 11px medium, at white 35%.
 ### Example
 
 The tour specimen is https://topview-design.vercel.app/#components-overlays/overlays-tour.
+
+## Light mode
+
+Under `html.light` and a `[data-light-ready]` ancestor, `index.css` sets `--background`, `--surface`, `--surface-raised`, `--fill`, `--text`, `--text-secondary`, `--text-muted`, `--border-subtle`, `--border-strong`, and `--overlay` to the light hexes in the Color role table. The `--tv-color-*` names in that table are not written into `index.css`. This chapter does not rename either set.
+
+Copied from `pages/Components/light-mode.css`. Class names below are style hooks. The visible type names stay Frost, Poster, Flat, and Glass.
+
+- Frost (`.hover-seedance`) resting fill is `rgba(238, 238, 238, 0.76)`.
+- Poster (`.hover-poster`) resting fill is `--surface`. The art gradient runs `--surface` to `--surface-raised`.
+- Flat (`.hover-quickstart`) resting fill is `--fill`.
+- Glass (`.hf-tile`) resting fill is `rgba(207, 207, 207, 0.62)`, with `blur(6px) saturate(1.2)`.
+- Popover and modal panels use `--surface`. The popover stage uses `--surface-raised`.
+- Dialog panel fill is `rgba(255, 255, 255, 0.94)`. Description text is `#737373`.
+- Menu panel fill is `--surface`.
+- Tooltip `.tt` is `--text` fill, `#FFFFFF` text, and shadow `0 4px 12px rgba(0, 0, 0, 0.14)`.
+- Tour `.guide-bubble` uses `drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06))` and `drop-shadow(0 10px 24px rgba(0, 0, 0, 0.10))`. `.guide-surface` shadow is none. The stroke stops are `#D1D5DC`, and the first and last stops are `rgba(0, 0, 0, 0.14)`. Title is `#6819E3`. Body, step, and close are `--text-muted`. Highlight is `--text`. Close hover is `rgba(0, 0, 0, 0.06)` with text `--text`. The action fill is `--text`, text `#FFFFFF`. `.cover-tour` fill is `--surface`, border `--border-subtle`.
+
+Hover shadow stacks for the four cards, and the rest of the cover-tour light rules, stay in that CSS file.

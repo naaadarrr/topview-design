@@ -18,6 +18,92 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "modal",
+      "type": "registry:ui",
+      "title": "Modal",
+      "description": "Topview large modal on a dimmed backdrop, with an optional footer.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/modal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/modal.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Topview 448px dialog for a confirm message or a short form, with Cancel and Confirm actions and a danger tone.",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/dialog.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Topview skeleton: wrap the real content and it draws a bar for every line of text and a block for every image and control, with a slow shimmer.",
+      "files": [
+        {
+          "path": "registry/skeleton.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/skeleton.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Topview glass popover: a trigger and a floating panel that closes on Escape or an outside click.",
+      "files": [
+        {
+          "path": "registry/popover.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/popover.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "Topview glass dropdown menu with icons, shortcuts, disabled and danger items, separators, and nested submenus.",
+      "files": [
+        {
+          "path": "registry/dropdown-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/dropdown-menu.css",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

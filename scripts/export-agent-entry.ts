@@ -9,6 +9,9 @@ import {
   AGENT_SECTIONS,
   DESIGN_PATH,
   DESIGN_URL,
+  LLMS_COMPONENT_IDS,
+  LLMS_FOUNDATION_IDS,
+  LLMS_RULE_IDS,
   MCP_TOOLS,
   MCP_URL,
   ORIGIN,
@@ -152,7 +155,7 @@ Space grows from inside an element out to page modules.
 ### Radius
 
 [Radius](${chapter('radius')}) sets \`--radius-00\` through \`--radius-06\` and \`--radius-pill\`.
-Menu item, pill, toast, and sheet stay pending.
+The tooltip specimen is \`--radius-02\` (8px). Menu item is \`--radius-02\` (8px). Segment track and option are \`--radius-pill\`. The toast specimen is \`--radius-05\` (16px). Switch and badge use \`--radius-pill\`. Sheet stays pending.
 
 ### Typography
 
@@ -178,23 +181,28 @@ Do not invent a duration or easing.
 
 [Forms](${chapter('forms')}) covers field, title field, select, search select, segment, switch, checkbox, and radio.
 A switch takes effect as soon as it is flipped.
+[Input area](${chapter('input')}), [Search](${chapter('search')}), [Upload](${chapter('upload')}), and [Slider](${chapter('slider')}) are separate chapters.
 
 ### Buttons
 
 [Buttons](${chapter('buttons')}) lists 7 variants: primary, white, neutral, outline, ghost, danger, and link.
-Heights are 32, 36, 40, and 48. Radius stays 8px on every size.
+The unsized primary specimen is 39px tall. Sized primary heights are 32, 36, 40, and 48.
+Radius is 8px (\`--radius-02\`) on those sizes and on white, neutral, outline, ghost, and danger.
+Link uses \`--radius-01\`, which is 6px.
 Do not invent a new variant, height, or radius.
 
 ### Overlays
 
-[Overlays](${chapter('overlays')}) covers dropdown menu, popover, tooltip, dialog, tour, and hover on dark product surfaces.
+[Overlays](${chapter('overlays')}) covers dropdown menu, popover, tooltip, dialog, tour, and hover.
 Product overlays use a solid fill or their own locked glass. They do not take the frost material tiers.
 Hover is not a color token.
+[Modal](${chapter('modal')}) is a separate chapter.
 
 ### Display
 
 [Display](${chapter('display')}) covers badge, tag, avatar, card, and tab specs already in the product.
 Do not invent a badge, tag, or card.
+[Breadcrumb](${chapter('breadcrumb')}) is a separate chapter.
 
 ### Toast
 
@@ -202,6 +210,26 @@ Do not invent a badge, tag, or card.
 Tones are Success, Error, Warning, and Info.
 Skeleton is drawn from the content's own layout: a bar for each line of text, a block for each image or control. Fill white 4.5%, highlight white 9%, slow shimmer that holds still under reduced motion. No border. Radius is --radius-03. On a light stage the fill is black 6% and the highlight black 11%.
 Do not copy the toast dock as glass.
+[Empty](${chapter('empty')}) is a separate chapter.
+
+### Icons
+
+[Icons](${chapter('icons')}) lists the sizes on the Icons page. Do not invent an icon.
+
+### Rules
+
+[Rules](${chapter('rules')}) copies \`whenToUse\`, \`never\`, and \`notFor\` from the contract so an agent can read them.
+The Rules page stays hidden. This file does not change the contract.
+
+## Files on this site
+
+Read these published files. \`/agents/*.md\` is not a second spec. Each of those files points at one chapter here.
+
+- ${ORIGIN}/llms.txt
+- ${DESIGN_URL}
+- ${ORIGIN}/tokens/neutral.json
+- ${ORIGIN}/md/*.md
+- ${ORIGIN}/.well-known/skills/topview-design-system/SKILL.md
 
 ## Not this round
 
@@ -217,12 +245,78 @@ Tools: ${MCP_TOOLS.join(', ')}.
 `;
 }
 
+type Bilingual = { en?: string; zh?: string };
+
+function englishLines(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((item) => (item && typeof item === 'object' ? (item as Bilingual).en : undefined))
+    .filter((line): line is string => Boolean(line));
+}
+
+function rulesMd(): string {
+  const contract = JSON.parse(readFileSync(join(ROOT, 'contracts/locked-system.json'), 'utf8')) as {
+    reviewNote?: Bilingual;
+    locks: {
+      id: string;
+      status: string;
+      title: Bilingual;
+      whenToUse?: Bilingual;
+      never?: unknown;
+      page?: { usage?: { notFor?: unknown } };
+    }[];
+    productLocksNotOnSite?: {
+      id: string;
+      status: string;
+      title: Bilingual;
+      never?: unknown;
+    }[];
+  };
+  const blocks: string[] = [
+    '# Rules',
+    '',
+    `From the contract: ${contract.reviewNote?.en ?? ''}`,
+    '',
+    'This chapter copies `whenToUse`, `never`, and `notFor` so an agent can read them. The Rules page stays hidden. This chapter does not change the contract. The contract stores the same sentences in Chinese.',
+    '',
+  ];
+  for (const lock of contract.locks) {
+    blocks.push(`## ${lock.title.en ?? lock.id}`, '');
+    blocks.push(`Status: \`${lock.status}\`. Id: \`${lock.id}\`.`, '');
+    blocks.push('### When to use', '', lock.whenToUse?.en ?? 'pending', '');
+    blocks.push('### Never', '');
+    const never = englishLines(lock.never);
+    blocks.push(...(never.length ? never.map((line) => `- ${line}`) : ['- pending']), '');
+    blocks.push('### Not for', '');
+    const notFor = englishLines(lock.page?.usage?.notFor);
+    blocks.push(...(notFor.length ? notFor.map((line) => `- ${line}`) : ['- pending']), '');
+  }
+  for (const lock of contract.productLocksNotOnSite ?? []) {
+    blocks.push(`## ${lock.title.en ?? lock.id}`, '');
+    blocks.push(
+      `Status: \`${lock.status}\`. Id: \`${lock.id}\`. This entry has \`never\`. It has no \`whenToUse\` or \`notFor\`.`,
+      '',
+    );
+    blocks.push('### When to use', '', 'pending', '');
+    blocks.push('### Never', '');
+    const never = englishLines(lock.never);
+    blocks.push(...(never.length ? never.map((line) => `- ${line}`) : ['- pending']), '');
+    blocks.push('### Not for', '', 'pending', '');
+  }
+  return `${blocks.join('\n').replace(/\n{3,}/g, '\n\n')}\n`;
+}
+
 function llmsTxt(): string {
-  const componentIds = new Set<AgentSectionId>(['forms', 'buttons', 'overlays', 'display', 'toast']);
-  const line = (section: (typeof AGENT_SECTIONS)[number]) =>
-    `- [${section.title}](${markdownUrl(section.id)}): ${section.summary}`;
-  const foundations = AGENT_SECTIONS.filter((section) => !componentIds.has(section.id)).map(line);
-  const components = AGENT_SECTIONS.filter((section) => componentIds.has(section.id)).map(line);
+  const byId = new Map(AGENT_SECTIONS.map((section) => [section.id, section]));
+  const line = (id: AgentSectionId) => {
+    const section = byId.get(id);
+    if (!section) throw new Error(`missing section ${id}`);
+    return `- [${section.title}](${markdownUrl(section.id)}): ${section.summary}`;
+  };
+  const listed = [...LLMS_FOUNDATION_IDS, ...LLMS_COMPONENT_IDS, ...LLMS_RULE_IDS];
+  if (listed.length !== AGENT_SECTIONS.length || new Set(listed).size !== listed.length) {
+    throw new Error('llms groups must list each section once');
+  }
   return `Topview Design System
 
 This file is the directory for agents.
@@ -236,11 +330,25 @@ Read in this order.
 
 ## Foundations
 
-${foundations.join('\n')}
+${LLMS_FOUNDATION_IDS.map(line).join('\n')}
 
 ## Components
 
-${components.join('\n')}
+${LLMS_COMPONENT_IDS.map(line).join('\n')}
+
+## Rules
+
+${LLMS_RULE_IDS.map(line).join('\n')}
+
+## Aliases
+
+These addresses are not a second spec. Each file points at the chapter to read.
+
+- [Agent directory alias](${ORIGIN}/agents/topview.md): points at this file.
+- [Button alias](${ORIGIN}/agents/button.md): points at Buttons.
+- [Glass alias](${ORIGIN}/agents/glass.md): points at Glass.
+- [Hover alias](${ORIGIN}/agents/hover.md): points at Overlays.
+- [Type alias](${ORIGIN}/agents/type.md): points at Typography.
 
 Optional MCP: ${MCP_URL}
 Tools: ${MCP_TOOLS.join(', ')}.
@@ -256,14 +364,11 @@ export function exportAgentEntry() {
   if (names.includes('ink') || names.includes('muted')) {
     throw new Error('ink and muted are not roles');
   }
-  if (AGENT_SECTIONS.length !== 12) {
-    throw new Error(`expected 12 agent sections, got ${AGENT_SECTIONS.length}`);
-  }
-
   const colorPath = join(ROOT, 'public/md/color.md');
   const filledColor = fillGrayRoles(readFileSync(colorPath, 'utf8'), grayRolesTable(roles));
   const colorBody = filledColor.endsWith('\n') ? filledColor : `${filledColor}\n`;
   writeIfChanged(colorPath, colorBody);
+  writeIfChanged(join(ROOT, 'public/md/rules.md'), rulesMd());
 
   const sections: CatalogSection[] = AGENT_SECTIONS.map((section) => {
     const filePath = join(ROOT, 'public/md', section.file);

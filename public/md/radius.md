@@ -2,18 +2,18 @@
 
 Radius sets `--radius-00` through `--radius-pill` for corners in the product.
 
-`--radius-00` through `--radius-06` and `--radius-pill` are in `:root`. `--radius-06` is 20px for modals. Menu item, pill, toast, and sheet stay 待定.
+`--radius-00` through `--radius-06` and `--radius-pill` are in `:root`. `--radius-06` is 20px for modals. Sheet stays 待定.
 
 ## Scale
 
 | Token | Value | Use |
 |---|---|---|
 | `--radius-00` | 4px | Tight corner |
-| `--radius-01` | 6px | Tab / tooltip |
-| `--radius-02` | 8px | Button / icon |
-| `--radius-03` | 10px | Segment option |
-| `--radius-04` | 12px | Item / track |
-| `--radius-05` | 16px | Panel |
+| `--radius-01` | 6px | Link / search chip |
+| `--radius-02` | 8px | Button / icon / tooltip |
+| `--radius-03` | 10px | Dock row |
+| `--radius-04` | 12px | Select / cover |
+| `--radius-05` | 16px | Panel / toast |
 | `--radius-06` | 20px | Modal |
 | `--radius-pill` | 9999px | Pill |
 
@@ -21,17 +21,17 @@ Radius sets `--radius-00` through `--radius-pill` for corners in the product.
 
 | Duty | Value | Used |
 |---|---|---|
-| Icon tile | `--radius-00` · 4px | Alert B icon tile 36×36 and close 28×28. |
-| Tooltip | `--radius-01` · 6px | Board `--panel-tooltip-radius`. |
-| Tab | `--radius-01` · 6px | Board `--panel-tab-radius`, ToolTab. |
-| Button | `--radius-02` · 8px | Board `--panel-button-radius`; Generate `rounded-lg`. |
-| Icon | `--radius-02` · 8px | Community / Film Studio hover icons, 32×32. |
-| Menu item | 待定 | Board `--panel-menu-item-radius` is 8px in global.css and 10px in the Tailwind fallback. |
-| Segment option | `--radius-03` · 10px | Board `--panel-segment-item-radius`. |
-| Item | `--radius-04` · 12px | Board `--panel-item-radius`, model list items. |
-| Segment track | `--radius-04` · 12px | Board `--panel-segment-radius`. |
-| Panel | `--radius-05` · 16px | Board `--panel-radius` (triggers and overlays); homepage cards `rounded-[16px]`. |
-| Modal | `--radius-06` · 20px | Plugin modal radius 20px, and MCP result cards 20px. |
-| Pill | 待定 | Switches, chips, and badges use full or 50px pills. No single token. |
-| Toast | 待定 | Locked Alert D is 16px; several product UIs use 18px with no Board token. |
-| Sheet | 待定 | Some Film Studio shells and dialogs use 24px; no Board token. |
+| Icon tile | `--radius-00` · 4px | The spacing page diagram `.space-nest-icon`, 16×16. |
+| Tooltip | `--radius-02` · 8px | The tooltip specimen `.tt`. |
+| Tab | pill / 8px / 20px | `.voice-tab` is `--radius-pill`. `.subtool-btn` is `--radius-02` (8px). `.home-tab-chip` is 20px. |
+| Button | `--radius-02` · 8px | The button specimen, except link, which uses `--radius-01` (6px). |
+| Icon | `--radius-02` · 8px | The hover icon specimen `.module-icon`, 32×32. |
+| Menu item | `--radius-02` · 8px | The dropdown specimen `.tv-menu-item`. |
+| Segment option | `--radius-pill` · 9999px | The segment specimen `.home-mode-tab`. |
+| Item | `--radius-04` · 12px | The select specimen `.select-trigger`, and the card cover. |
+| Segment track | `--radius-pill` · 9999px | The segment specimen `.home-mode-tabs` and `.home-mode-indicator`. |
+| Panel | `--radius-05` · 16px | The card shell. |
+| Modal | `--radius-06` · 20px | The modal specimen. |
+| Pill | `--radius-pill` · 9999px | The switch specimen `.board-switch` and the badge specimen `.hf-badge`. |
+| Toast | `--radius-05` · 16px | The toast specimen `.glass-toast`. |
+| Sheet | 待定 | No sheet specimen on this site sets one radius. |
