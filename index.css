@@ -541,6 +541,11 @@ html.dark .site-docs .product-toast-stage {
   width: 100%;
   margin-bottom: 5rem;
 }
+/* Copy prompt pages already space the prompt with .button-page-intro.
+   The 5rem below stays on Foundation pages, which have no prompt. */
+.button-page-intro .docs-page-head {
+  margin-bottom: 0;
+}
 .docs-page-head .docs-page-line {
   margin: 0;
   max-width: 28rem;
@@ -772,6 +777,19 @@ html.light .site-docs .component-sibling.material-frost-thin::after {
     #E5E5E5 270deg,
     #D1D5DC 315deg,
     #C4C9D1 360deg);
+}
+
+/* Title, Copy prompt, and the specimen. 24px between each.
+   Foundation pages do not use this. */
+.docs-prompt-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-06);
+}
+/* A solo page hides the other specimens, but their stack margin still
+   sits above the one that shows. That margin is not part of this gap. */
+.docs-prompt-page > .component-solo[data-only] .space-y-24 > * {
+  margin-top: 0;
 }
 
 /* One component per page. The left directory lists each component, so the right page shows only that component. */
