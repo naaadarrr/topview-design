@@ -737,6 +737,15 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 }
 
 /* Modal specimen content. The shell is registry/modal.css. Foundation tokens only. */
+.overlaySpecimens .modal-block + .modal-block { margin-top: var(--spacing-06); }
+.overlaySpecimens .modal-type {
+  margin: 0 0 var(--spacing-03);
+  font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--site-heading-color, #ffffff);
+}
 .overlaySpecimens .stage.is-modal { min-height: 640px; }
 /* Modal showcase stages keep the shared .stage fill; the specimen backdrop stays transparent so it does not dim the stage. */
 .overlaySpecimens .stage.is-modal .tv-modal-backdrop {

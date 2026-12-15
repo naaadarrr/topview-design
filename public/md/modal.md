@@ -12,7 +12,7 @@ A spacious overlay for browsing, filtering, and selecting rich items.
 
 ## When to use
 
-Use a modal for this wide overlay: a title, a close icon, and a list. One variant has no footer and applies the choice on click. The other has a footer with Cancel and Apply.
+Use a modal for this wide overlay: a title, a close icon, and a list. One variant has no footer and applies the choice on click. Another has a footer with Cancel and Apply. A third has that footer with one Apply button on the right.
 
 ## When not to use
 
@@ -53,6 +53,8 @@ The row radius is `--radius-04` (12px). Row gap inside the row is `--spacing-04`
 The row title is 14px / 20px, weight 600. Tags and body are 12px / 16px. Tags use `--text-secondary`. Body uses `--text-muted`.
 
 Footer actions are `--spacing-07` (32px) tall. Cancel uses the neutral button. Apply uses the white button. The gap is `--spacing-03` (8px).
+
+The page shows three types. No footer applies the choice on click. Cancel and Apply keeps the choice on the left and both buttons on the right. One button keeps that footer and that Apply button, with no Cancel.
 
 ## Light mode
 

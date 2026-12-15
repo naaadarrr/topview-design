@@ -179,12 +179,22 @@ const Overlays: React.FC<OverlaysProps> = ({ language }) => {
 
       <section id="overlays-modal" className="scroll-mt-8">
         <SectionHeading title={t.modal} />
-        <div className="stage is-modal">
-          <ModalSpecimen language={language} variant="select" />
-        </div>
-        <div className="stage is-modal component-module-gap">
-          <ModalSpecimen language={language} variant="confirm" />
-        </div>
+        {([
+          ['select', 'modalTypeSelect'],
+          ['confirm', 'modalTypeConfirm'],
+          ['single', 'modalTypeSingle'],
+        ] as const).map(([variant, labelKey]) => (
+          <div className="modal-block" key={variant}>
+            <p className="modal-type">
+              <span lang="en">{translations.en.overlays[labelKey]}</span>
+              <span aria-hidden="true"> · </span>
+              <span lang="zh">{translations.zh.overlays[labelKey]}</span>
+            </p>
+            <div className="stage is-modal" data-modal-variant={variant}>
+              <ModalSpecimen language={language} variant={variant} />
+            </div>
+          </div>
+        ))}
       </section>
 
       <section id="overlays-menu" className="scroll-mt-8">
