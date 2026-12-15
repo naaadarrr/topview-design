@@ -530,6 +530,29 @@
   flex-wrap: wrap;
   align-items: flex-start;
 }
+.glassSpecimens .card-degree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-06);
+  width: 100%;
+  max-width: 100%;
+}
+/* The segment track is 388px. Below this width the stage would clip the side options. */
+@media (max-width: 600px) {
+  .glassSpecimens .stage:has(.card-degree) {
+    padding-left: var(--spacing-05);
+    padding-right: var(--spacing-05);
+  }
+  .glassSpecimens .card-degree .home-mode-tabs {
+    max-width: 100%;
+  }
+  .glassSpecimens .card-degree .home-mode-tab {
+    min-width: 0;
+    padding-left: var(--spacing-03);
+    padding-right: var(--spacing-03);
+  }
+}
 .glassSpecimens .cards figure {
   margin: 0;
   display: flex;
