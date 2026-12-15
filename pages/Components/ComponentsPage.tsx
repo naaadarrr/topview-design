@@ -112,6 +112,7 @@ const ComponentsPage: React.FC<ComponentsPageProps> = ({ language, page, activeS
 
   const showButtonInstall = page === 'components-button';
   const stopIndex = currentStopIndex(page, activeSubId);
+  const showPromptStack = showButtonInstall || (stopIndex >= 0 && page !== 'components-rules');
   const stop = stopIndex >= 0 ? componentStops[stopIndex] : null;
   const productExamples = page === 'components-display' && !!activeSubId && PRODUCT_EXAMPLE_IDS.has(activeSubId);
   const onlyId = productExamples
@@ -134,8 +135,8 @@ const ComponentsPage: React.FC<ComponentsPageProps> = ({ language, page, activeS
   const showArrows = Boolean(onNavigate) && stopIndex >= 0 && page !== 'components-rules';
 
   return (
-    <div className="max-w-full text-white space-y-16 pb-40">
-      <div className={showButtonInstall || (stopIndex >= 0 && page !== 'components-rules') ? 'button-page-intro' : undefined}>
+    <div className={showPromptStack ? 'docs-prompt-page max-w-full text-white pb-40' : 'max-w-full text-white space-y-16 pb-40'}>
+      <div className={showPromptStack ? 'button-page-intro' : undefined}>
         <div className="docs-page-toolbar">
           <PageHeader title={pageTitle} line={pageLine} />
           {showArrows ? (

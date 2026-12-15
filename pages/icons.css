@@ -2,7 +2,11 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: var(--spacing-08);
+  gap: var(--spacing-06);
+}
+/* The size row sits 24px under Copy prompt. Later stacks keep the 40px rhythm. */
+.icon-page > :not(.button-page-intro) + * {
+  margin-top: calc(var(--spacing-08) - var(--spacing-06));
 }
 
 .icon-page .button-page-intro {

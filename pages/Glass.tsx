@@ -34,7 +34,7 @@ const GlassPrompt: React.FC<{ language: Language }> = ({ language }) => {
 };
 
 const Glass: React.FC<{ language: Language }> = ({ language }) => (
-  <div className="max-w-full text-white space-y-16 pb-40">
+  <div className="docs-prompt-page max-w-full text-white pb-40">
     <section id="glass" className="fade-in scroll-mt-8 button-page-intro">
       <div className="docs-page-head">
         <h1 className="site-h1">{translations[language].components.glass}</h1>
