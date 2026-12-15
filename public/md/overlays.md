@@ -218,7 +218,7 @@ pending.
 
 ### States
 
-`.guide-close` is 28×28, the same hit area as `.tv-modal-close`. `.guide-close:hover` sets the color to white 90% and the fill to white 10%. `.guide-back:hover` sets the text to white 90%. Next and Got it use `.guide-action`, the extra-small tier (`.size-h24`, labeled 24 / 8): height 24px, padding 0 10px, radius `--radius-02` (8px), type 12px / 16px, weight 500. Dark fill is `#ffffff` and the text is `--background`. The cover tour Continue uses `.cover-tour-continue` for the medium tier (`.size-h36`, labeled 36 / 8): height 36px, padding 0 `--spacing-05`, radius `--radius-02` (8px), type 16px weight 600. Hover sets opacity 0.88. Disabled and error are pending.
+`.guide-close` is 28×28, the same hit area as `.tv-modal-close`. `.guide-close:hover` sets the color to white 90% and the fill to white 10%. `.guide-back:hover` sets the text to white 90%. Next and Got it use `.guide-action`, the extra-small tier (`.size-h28`, labeled 28 / 8): height 28px, padding 0 10px, radius `--radius-02` (8px), type 12px / 16px, weight 500. Dark fill is `#ffffff` and the text is `--background`. The cover tour Continue uses `.cover-tour-continue` for the medium tier (`.size-h36`, labeled 36 / 8): height 36px, padding 0 `--spacing-05`, radius `--radius-02` (8px), type 16px weight 600. Hover sets opacity 0.88. Disabled and error are pending.
 
 ### Accessibility
 
@@ -246,6 +246,6 @@ Copied from `pages/Components/light-mode.css`. Class names below are style hooks
 - Dialog panel fill is `rgba(255, 255, 255, 0.94)`. Description text is `#737373`.
 - Menu panel fill is `--surface`.
 - Tooltip `.tt` is `--text` fill, `#FFFFFF` text, and shadow `0 4px 12px rgba(0, 0, 0, 0.14)`.
-- Tour `.guide-bubble` uses `drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06))` and `drop-shadow(0 10px 24px rgba(0, 0, 0, 0.10))`. `.guide-surface` shadow is none. The stroke stops are `#D1D5DC`, and the first and last stops are `rgba(0, 0, 0, 0.14)`. Title is `#6819E3`. Body, step, and close are `--text-muted`. Highlight is `--text`. Close hover is `rgba(0, 0, 0, 0.06)` with text `--text`, on the 28×28 target. Next and Got it use `.guide-action`: fill `--text`, text `#FFFFFF`, height 24px, padding 0 10px, radius `--radius-02` (8px), type 12px weight 500, and an inset top of `rgba(255, 255, 255, 0.32)`. Continue uses `.cover-tour-continue`: height 36px, radius `--radius-02` (8px), with the same light fill and text. `.cover-tour` fill is `--surface`, border `--border-subtle`.
+- Tour `.guide-bubble` uses `drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06))` and `drop-shadow(0 10px 24px rgba(0, 0, 0, 0.10))`. `.guide-surface` shadow is none. The stroke stops are `#D1D5DC`, and the first and last stops are `rgba(0, 0, 0, 0.14)`. Title is `#6819E3`. Body, step, and close are `--text-muted`. Highlight is `--text`. Close hover is `rgba(0, 0, 0, 0.06)` with text `--text`, on the 28×28 target. Next and Got it use `.guide-action`: fill `--text`, text `#FFFFFF`, height 28px, padding 0 10px, radius `--radius-02` (8px), type 12px weight 500, and an inset top of `rgba(255, 255, 255, 0.32)`. Continue uses `.cover-tour-continue`: height 36px, radius `--radius-02` (8px), with the same light fill and text. `.cover-tour` fill is `--surface`, border `--border-subtle`.
 
 Hover shadow stacks for the four cards, and the rest of the cover-tour light rules, stay in that CSS file.

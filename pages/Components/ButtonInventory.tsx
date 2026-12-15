@@ -4,7 +4,7 @@ import { Language, translations } from '../../translations';
 import './controls-specimens.css';
 import './button-inventory.css';
 
-export const BUTTON_PROMPT = `Add a Topview button to this project. Read https://topview-design.vercel.app/md/buttons.md and copy https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/button.tsx and https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/button.css. Variants are primary, white, neutral, outline, ghost, danger, and link. An unsized primary is 39px tall. Sized primary heights are 24, 32, 36, 40, and 48. The 24px size uses padding 0 10px, type 12px / 16px, and weight 500. The other sizes use padding 0 16px and type 16px / 600. Radius is 8px (--radius-02) except link, which uses --radius-01 (6px). The white button uses rgba(255, 255, 255, 0.86) and backdrop-filter: blur(4px). Do not invent a new variant, height, or radius.`;
+export const BUTTON_PROMPT = `Add a Topview button to this project. Read https://topview-design.vercel.app/md/buttons.md and copy https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/button.tsx and https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/button.css. Variants are primary, white, neutral, outline, ghost, danger, and link. An unsized primary is 39px tall. Sized primary heights are 28, 32, 36, 40, and 48. The 28px size uses padding 0 10px, type 12px / 16px, and weight 500. The other sizes use padding 0 16px and type 16px / 600. Radius is 8px (--radius-02) except link, which uses --radius-01 (6px). The white button uses rgba(255, 255, 255, 0.86) and backdrop-filter: blur(4px). Do not invent a new variant, height, or radius.`;
 
 export const ButtonInstall: React.FC<{ language: Language }> = ({ language }) => {
   const t = translations[language].buttonInventory;
@@ -49,7 +49,7 @@ const VARIANTS = [
 ];
 
 const SIZE_ROWS = [
-  { labelKey: 'ctrlXSmall' as const, heightClass: 'size-h24', measure: '24 / 8' },
+  { labelKey: 'ctrlXSmall' as const, heightClass: 'size-h28', measure: '28 / 8' },
   { labelKey: 'ctrlSmall' as const, heightClass: 'size-h32', measure: '32 / 8' },
   { labelKey: 'ctrlMedium' as const, heightClass: 'size-h36', measure: '36 / 8' },
   { labelKey: 'ctrlLarge' as const, heightClass: 'size-h40', measure: '40 / 8' },

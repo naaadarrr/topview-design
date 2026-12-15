@@ -326,14 +326,14 @@ html.light .site-docs .prompt-copy:hover {
 .buttonInventory .size-dim {
   grid-column: 3;
 }
-.buttonInventory .size-row .cta-primary.size-h24 {
-  height: 24px;
+.buttonInventory .size-row .cta-primary.size-h28 {
+  height: 28px;
   padding: 0 10px;
   font-size: 12px;
   line-height: 16px;
   font-weight: 500;
 }
-.buttonInventory .cta-primary.size-h24 { height: 24px; }
+.buttonInventory .cta-primary.size-h28 { height: 28px; }
 .buttonInventory .cta-primary.size-h32 { height: 32px; }
 .buttonInventory .cta-primary.size-h36 { height: 36px; }
 .buttonInventory .cta-primary.size-h40 { height: 40px; }
@@ -345,7 +345,7 @@ html.light .site-docs .prompt-copy:hover {
   flex-shrink: 0;
   box-sizing: border-box;
 }
-.buttonInventory .size-dim.size-h24 { height: 24px; }
+.buttonInventory .size-dim.size-h28 { height: 28px; }
 .buttonInventory .size-dim.size-h32 { height: 32px; }
 .buttonInventory .size-dim.size-h36 { height: 36px; }
 .buttonInventory .size-dim.size-h40 { height: 40px; }
@@ -525,7 +525,7 @@ html.light .buttonInventory .size-table-row code {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-.buttonInventory .product-cta.cta-primary:not(.size-h24):not(.size-h32):not(.size-h36):not(.size-h40):not(.size-h48) {
+.buttonInventory .product-cta.cta-primary:not(.size-h28):not(.size-h32):not(.size-h36):not(.size-h40):not(.size-h48) {
   height: 39px;
 }
 .buttonInventory .product-cta.cta-primary::before,

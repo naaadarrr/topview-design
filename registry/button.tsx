@@ -15,7 +15,7 @@ const variantClass: Record<Variant, string> = {
 };
 
 const sizeClass: Record<Size, string> = {
-  xs: 'size-h24',
+  xs: 'size-h28',
   sm: 'size-h32',
   md: 'size-h36',
   lg: 'size-h40',
