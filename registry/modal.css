@@ -182,6 +182,9 @@ html.light .tv-modal-panel::before {
 html.light .tv-modal-panel::after {
   background: var(--border-subtle, #E5E5E5);
 }
+html.light .tv-modal-title {
+  color: var(--text, #0A0A0A);
+}
 html.light .tv-modal-close {
   color: var(--text-muted, #737373);
 }
