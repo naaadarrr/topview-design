@@ -14,15 +14,10 @@ html.dark .home-page {
 
 .home-topbar {
   position: absolute;
-  top: 8px;
+  top: 0;
   left: 0;
   right: 0;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 80px;
-  padding: 0 24px;
 }
 
 .home-hero {
@@ -104,16 +99,6 @@ html.dark .home-subtitle {
   padding: 6px 22px;
   font-size: 16px;
   text-decoration: none;
-}
-
-@media (max-width: 480px) {
-  .home-topbar .site-header-product {
-    font-size: 16px;
-  }
-
-  .home-topbar img {
-    height: 28px;
-  }
 }
 
 .site-page-fallback {

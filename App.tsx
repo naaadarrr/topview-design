@@ -426,7 +426,7 @@ const App: React.FC = () => {
         </div>
       )}
 
-      {showHome && <Home language={language} onHome={goHome} />}
+      {showHome && <Home language={language} onHome={goHome} onNavigate={handleNavigate} />}
 
       {/* Content shell — only <main> may scroll */}
       {showContent && (
