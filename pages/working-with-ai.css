@@ -198,18 +198,14 @@ html.light .site-docs .workingWithAi-icon-copy:hover {
   display: inline-flex;
   align-items: center;
   padding: var(--spacing-02) 6px;
-  border: 1px solid #4e4e52;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: var(--radius-01);
   background: transparent;
   font-size: 11px;
   line-height: 14px;
-  color: rgba(255, 255, 255, 0.85);
-  white-space: nowrap;
-}
-
-.workingWithAi-tag-recommended {
-  border-color: rgba(255, 255, 255, 0.28);
+  font-weight: 400;
   color: #ffffff;
+  white-space: nowrap;
 }
 
 /* The one-off prompt is secondary: leave room for its Copy prompt button. */
@@ -218,12 +214,8 @@ html.light .site-docs .workingWithAi-icon-copy:hover {
 }
 
 html.light .site-docs .workingWithAi-tag {
-  border-color: var(--border-strong);
-  color: var(--text-secondary);
-}
-
-html.light .site-docs .workingWithAi-tag-recommended {
   border-color: rgba(17, 17, 17, 0.32);
+  background: transparent;
   color: #111111;
 }
 

@@ -57,7 +57,7 @@ const WorkingWithAi: React.FC<{ language: Language }> = ({ language }) => {
       <section className="workingWithAi-section workingWithAi-primary">
         <div className="workingWithAi-title-row">
           <p className="workingWithAi-label workingWithAi-label-primary">{t.skillTitle}</p>
-          <span className="workingWithAi-tag workingWithAi-tag-recommended">{t.skillTag}</span>
+          <span className="workingWithAi-tag">{t.skillTag}</span>
         </div>
         <p className="workingWithAi-body">{t.skillBody}</p>
         <CodeArea code={SKILL_COMMAND} copyLabel={language === 'zh' ? '复制' : 'Copy'} copiedLabel={copyLabel.copiedCommand} />
