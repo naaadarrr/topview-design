@@ -152,7 +152,7 @@ export const translations = {
       usePoster: "Poster material card",
       scaleNote: "Names are --tv-shadow-*. Dark is the default. Light values apply under html.light [data-light-ready]. The older --shadow-* names stay as aliases. Poster reads --tv-shadow-poster.",
       specimenLabel: "Specimen",
-      specimenNote: "Each card uses the token as box-shadow. Light Poster stays #FFFFFF so it stays distinct from Frost, Flat, and Glass."
+      specimenNote: "Each card uses the token as box-shadow. Light Poster stays #FFFFFF with --tv-shadow-poster so it stays distinct from Frost, Flat, and Glass."
     },
     shell: {
       toggleTheme: "Toggle theme",
@@ -1095,7 +1095,7 @@ export const translations = {
       usePoster: "Poster 材质卡",
       scaleNote: "名字是 --tv-shadow-*。深色为默认。浅色值作用在 html.light [data-light-ready] 下。旧名 --shadow-* 仍作别名。Poster 读取 --tv-shadow-poster。",
       specimenLabel: "标本",
-      specimenNote: "每张卡片把该 token 用作 box-shadow。浅色 Poster 保持 #FFFFFF，以便和 Frost、Flat、Glass 区分。"
+      specimenNote: "每张卡片把该 token 用作 box-shadow。浅色 Poster 保持 #FFFFFF，并带 --tv-shadow-poster，以便和 Frost、Flat、Glass 区分。"
     },
     shell: {
       toggleTheme: "切换主题",

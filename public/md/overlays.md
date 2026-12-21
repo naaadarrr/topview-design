@@ -245,7 +245,7 @@ Copied from `pages/Components/light-mode.css`. Class names below are style hooks
 
 - Frost (`.hover-seedance`) resting fill is `rgba(238, 238, 238, 0.76)`.
 - Poster (`.hover-poster`) resting fill is `#FFFFFF`. The art gradient runs `#FFFFFF` to `--surface-raised`. Resting elevation is `--tv-shadow-poster`: `0 1px 2px 0 rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(0, 0, 0, 0.08)`.
-- Flat (`.hover-quickstart`) resting fill is `--fill`.
+- Flat (`.hover-quickstart`) resting fill is `#FFFFFF`. Resting elevation is none. Resting rim is `1px` `--border-subtle`. Hover keeps the `#FFFFFF` fill; the rim deepens to `--border-strong`.
 - Glass (`.hf-tile`) resting fill is `rgba(207, 207, 207, 0.62)`, with `blur(6px) saturate(1.2)`.
 - Popover and modal panels use `--surface`. The popover stage uses `--surface-raised`.
 - Dialog panel fill is `rgba(255, 255, 255, 0.94)`. Description text is `#737373`.
