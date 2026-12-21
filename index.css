@@ -66,22 +66,11 @@ html.dark .site-header {
   background-color: var(--background);
 }
 .site-shell-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 30;
   padding-left: var(--spacing-03);
   padding-right: var(--spacing-03);
   padding-top: var(--spacing-03);
-  pointer-events: none;
-}
-.site-shell-header .site-header {
-  pointer-events: auto;
 }
 .site-shell-body {
-  position: absolute;
-  inset: 0;
   padding-left: var(--spacing-03);
   padding-right: var(--spacing-03);
   padding-bottom: var(--spacing-03);
@@ -89,19 +78,19 @@ html.dark .site-header {
 }
 /* Right-side docs content: horizontal inset. 48px on phones and tablets, wider on desktop. */
 .site-docs-inner {
-  padding-top: calc(1.5rem + 88px);
+  padding-top: 1.5rem;
   padding-bottom: 1.5rem;
   padding-left: 48px;
   padding-right: 48px;
 }
 @media (min-width: 768px) {
   .site-docs-inner {
-    padding-top: calc(2rem + 88px);
+    padding-top: 2rem;
     padding-bottom: 2rem;
   }
 }
 .site-side-nav {
-  padding-top: calc(35px + 88px);
+  padding-top: 35px;
 }
 @media (min-width: 1024px) {
   .site-docs-inner {
