@@ -130,7 +130,7 @@ html.light [data-light-ready] .home-mode-tabs {
 html.light [data-light-ready] .home-mode-indicator {
   box-sizing: border-box;
   background: #FFFFFF;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.14);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 html.light [data-light-ready] .home-mode-edge,
