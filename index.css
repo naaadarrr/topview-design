@@ -14,7 +14,7 @@ html.dark {
   color-scheme: dark;
 }
 
-/* Dark page chrome uses --background (index.html --bg-dark #111111 is left as is; this overrides it in dark). */
+/* Dark page chrome uses --background. Light first paint is set on html.light body in index.html. */
 html.dark,
 html.dark body,
 html.dark #root {

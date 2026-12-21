@@ -1,24 +1,29 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useCallback } from 'react';
 import Sidebar from './components/Sidebar';
-import Logos from './pages/Logos';
-import Start from './pages/Start';
-import WorkingWithAi from './pages/WorkingWithAi';
-import Colors from './pages/Colors';
-import JuhuoColors from './pages/JuhuoColors';
-import Typography from './pages/Typography';
-import Foundations from './pages/Foundations';
-import Glass from './pages/Glass';
-import Motion from './pages/Motion';
-import Icons from './pages/Icons';
-import ComponentsPage from './pages/Components/ComponentsPage';
 import Splash from './components/Splash';
-import { Language, translations } from './translations';
+import Home from './pages/Home';
+import { Language } from './translations';
 import { ALL_NAV_ITEMS, JUHUO_NAV_ITEMS, NAV_ITEMS, isHiddenSection } from './constants';
 import { markdownPath, sectionByPageId } from './agent/sections';
-import SiteThemeToggle, { TopviewWordmark } from './components/SiteThemeToggle';
+import SiteThemeToggle from './components/SiteThemeToggle';
 import SiteSearch from './components/SiteSearch';
+import SiteBrandLockup from './components/SiteBrandLockup';
+import { loadComponentsPage, loadWorkingWithAi } from './lib/prefetchPages';
+import { hasSplashPlayed, markSplashPlayed } from './lib/splashSession';
 
-type ViewState = 'splash' | 'content';
+const Logos = lazy(() => import('./pages/Logos'));
+const Start = lazy(() => import('./pages/Start'));
+const WorkingWithAi = lazy(loadWorkingWithAi);
+const Colors = lazy(() => import('./pages/Colors'));
+const JuhuoColors = lazy(() => import('./pages/JuhuoColors'));
+const Typography = lazy(() => import('./pages/Typography'));
+const Foundations = lazy(() => import('./pages/Foundations'));
+const Glass = lazy(() => import('./pages/Glass'));
+const Motion = lazy(() => import('./pages/Motion'));
+const Icons = lazy(() => import('./pages/Icons'));
+const ComponentsPage = lazy(loadComponentsPage);
+
+type ViewState = 'splash' | 'home' | 'content';
 type BrandLine = 'topview' | 'juhuo';
 
 const JUHUO_SECTIONS = new Set(['juhuo-colors']);
@@ -170,28 +175,56 @@ const readLocationHash = (): HashTarget | 'catalog' | null => {
   return { section, subId };
 };
 
+const isContentHash = (parsed: HashTarget | 'catalog' | null): parsed is HashTarget =>
+  Boolean(parsed && parsed !== 'catalog');
+
+const clearHashToHome = (mode: 'push' | 'replace') => {
+  const url = `${window.location.pathname}${window.location.search}` || '/';
+  if (mode === 'push') history.pushState(null, '', url);
+  else history.replaceState(null, '', url);
+};
+
+const bootHash = (): HashTarget | 'catalog' | null =>
+  typeof window === 'undefined' ? null : readLocationHash();
+
+const initialView = (): ViewState => {
+  if (isContentHash(bootHash())) return 'content';
+  if (hasSplashPlayed()) return 'home';
+  return 'splash';
+};
+
+const PageFallback = () => <div className="site-page-fallback" aria-hidden="true" />;
 
 const App: React.FC = () => {
-  const [view, setView] = useState<ViewState>('splash');
+  const [view, setView] = useState<ViewState>(initialView);
   const [isSplashExiting, setIsSplashExiting] = useState(false);
-  const [activeSection, setActiveSection] = useState('logo');
-  const [activeSubId, setActiveSubId] = useState<string | null>(null);
-  const [brandLine, setBrandLine] = useState<BrandLine>('topview');
+  const boot = bootHash();
+  const [activeSection, setActiveSection] = useState(isContentHash(boot) ? boot.section : 'logo');
+  const [activeSubId, setActiveSubId] = useState<string | null>(isContentHash(boot) ? boot.subId : null);
+  const [brandLine, setBrandLine] = useState<BrandLine>(
+    isContentHash(boot) && JUHUO_SECTIONS.has(boot.section) ? 'juhuo' : 'topview'
+  );
   const language: Language = 'en';
   const mainRef = React.useRef<HTMLElement>(null);
   const viewRef = React.useRef<ViewState>(view);
   viewRef.current = view;
 
+  const showHomeView = useCallback(() => {
+    setActiveSection('logo');
+    setActiveSubId(null);
+    setBrandLine('topview');
+    setView('home');
+    setIsSplashExiting(false);
+  }, []);
+
   useEffect(() => {
-    const applyHash = (updateView: boolean) => {
+    const applyLocation = () => {
       const parsed = readLocationHash();
-      if (!parsed) return;
-      if (parsed === 'catalog') {
-        history.replaceState(null, '', '#logo');
-        setActiveSection('logo');
-        setActiveSubId(null);
-        setBrandLine('topview');
-        if (viewRef.current !== 'splash') setView('content');
+      if (!parsed || parsed === 'catalog') {
+        if (parsed === 'catalog' || window.location.hash) {
+          clearHashToHome('replace');
+        }
+        if (viewRef.current !== 'splash') showHomeView();
         return;
       }
       if (parsed.canonical && window.location.hash !== `#${parsed.canonical}`) {
@@ -200,23 +233,40 @@ const App: React.FC = () => {
       setActiveSection(parsed.section);
       setActiveSubId(parsed.subId);
       setBrandLine(JUHUO_SECTIONS.has(parsed.section) ? 'juhuo' : 'topview');
-      if (updateView) {
-        setView('content');
-        setIsSplashExiting(false);
-      }
+      setView('content');
+      setIsSplashExiting(false);
     };
-    // The intro plays on first load. The hash, when there is one, is applied
-    // underneath it. Hash changes after that must not replay the intro.
-    applyHash(false);
-    const onHash = () => applyHash(false);
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
-  }, []);
 
+    if (isContentHash(readLocationHash())) {
+      markSplashPlayed();
+    } else if (viewRef.current === 'splash') {
+      markSplashPlayed();
+    }
+
+    applyLocation();
+    window.addEventListener('hashchange', applyLocation);
+    window.addEventListener('popstate', applyLocation);
+    return () => {
+      window.removeEventListener('hashchange', applyLocation);
+      window.removeEventListener('popstate', applyLocation);
+    };
+  }, [showHomeView]);
 
   useEffect(() => {
-    const section = sectionByPageId(activeSection);
     const existing = document.head.querySelector('link[rel="alternate"][data-agent-md]');
+    if (view !== 'content') {
+      let link = existing as HTMLLinkElement | null;
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'alternate';
+        link.type = 'text/markdown';
+        link.setAttribute('data-agent-md', 'true');
+        document.head.appendChild(link);
+      }
+      link.href = '/design.md';
+      return;
+    }
+    const section = sectionByPageId(activeSection);
     if (!section) {
       existing?.remove();
       return;
@@ -231,7 +281,7 @@ const App: React.FC = () => {
       document.head.appendChild(link);
     }
     link.href = href;
-  }, [activeSection]);
+  }, [activeSection, view]);
 
   useEffect(() => {
     if (!mainRef.current || activeSubId) return;
@@ -261,20 +311,20 @@ const App: React.FC = () => {
 
   const handleSplashComplete = useCallback(() => {
     const parsed = readLocationHash();
-    if (!parsed || parsed === 'catalog') {
-      setActiveSection('logo');
-      setActiveSubId(null);
-      setBrandLine('topview');
-      if (window.location.hash !== '#logo') {
-        history.replaceState(null, '', '#logo');
-      }
+    if (isContentHash(parsed)) {
+      setActiveSection(parsed.section);
+      setActiveSubId(parsed.subId);
+      setBrandLine(JUHUO_SECTIONS.has(parsed.section) ? 'juhuo' : 'topview');
+      setView('content');
+    } else {
+      if (window.location.hash) clearHashToHome('replace');
+      showHomeView();
     }
-    setView('content');
     setIsSplashExiting(true);
     setTimeout(() => {
       setIsSplashExiting(false);
     }, PANEL_TRANSITION_MS);
-  }, []);
+  }, [showHomeView]);
 
   const handleNavigate = (targetId: string, targetSubId?: string) => {
     const hidden = resolveHiddenTarget(targetId, targetSubId ?? null);
@@ -292,11 +342,10 @@ const App: React.FC = () => {
   };
 
   const goHome = () => {
-    setActiveSection('logo');
-    setActiveSubId(null);
-    setBrandLine('topview');
-    setView('content');
-    window.location.hash = 'logo';
+    if (window.location.hash || viewRef.current === 'content') {
+      clearHashToHome('push');
+    }
+    showHomeView();
   };
 
   const renderContent = () => {
@@ -331,7 +380,8 @@ const App: React.FC = () => {
   };
 
   const showSplash = view === 'splash' || isSplashExiting;
-  const showContent = view === 'content' || isSplashExiting;
+  const showHome = view === 'home' || view === 'splash' || (isSplashExiting && view !== 'content');
+  const showContent = view === 'content';
 
   return (
     <div className="site-root h-full text-white relative overflow-hidden">
@@ -346,38 +396,15 @@ const App: React.FC = () => {
         </div>
       )}
 
+      {showHome && <Home language={language} onHome={goHome} />}
+
       {/* Content shell — only <main> may scroll */}
       {showContent && (
         <div className="site-shell fixed inset-0 flex flex-col text-white overflow-hidden">
           <div className="site-shell-header shrink-0">
             <header className="site-header h-[80px] w-full flex items-center justify-between gap-3 px-5 md:px-6">
               <div className="flex items-center gap-3 min-w-0">
-              <div
-                className="flex items-center justify-self-start cursor-pointer gap-3 min-w-0"
-                onClick={goHome}
-              >
-                {brandLine === 'juhuo' ? (
-                  <>
-                    <img src="/juhuo/logo.png" alt="Juhuo" className="h-8 w-8 rounded-lg object-contain" />
-                    <span className="text-lg font-heading tracking-tight">Juhuo</span>
-                  </>
-                ) : (
-                  <>
-                    <TopviewWordmark />
-                    <span className="site-header-product" aria-label="design system">
-                      {'design system'.split('').map((ch, i, chars) => (
-                        <span
-                          key={i}
-                          aria-hidden="true"
-                          style={{ fontWeight: Math.round(400 + (300 * i) / (chars.length - 1)), fontVariationSettings: `'wght' ${Math.round(400 + (300 * i) / (chars.length - 1))}` }}
-                        >
-                          {ch === ' ' ? '\u00a0' : ch}
-                        </span>
-                      ))}
-                    </span>
-                  </>
-                )}
-              </div>
+                <SiteBrandLockup brandLine={brandLine} onClick={goHome} />
               </div>
               <div className="justify-self-end flex items-center gap-3 min-w-0">
                 <SiteSearch language={language} onNavigate={handleNavigate} />
@@ -407,7 +434,9 @@ const App: React.FC = () => {
               >
                 <div className="site-docs-inner py-6 md:py-8 h-full min-w-0">
                   <div className="w-full min-w-0 max-w-full">
-                    {renderContent()}
+                    <Suspense fallback={<PageFallback />}>
+                      {renderContent()}
+                    </Suspense>
                   </div>
                 </div>
               </main>
