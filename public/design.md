@@ -58,7 +58,7 @@ The tooltip specimen is `--radius-02` (8px). Menu item is `--radius-02` (8px). S
 ### Shadow
 
 [Shadow](https://topview-design.vercel.app/md/shadow.md) sets `--tv-shadow-sm` and `--tv-shadow-poster`.
-Poster reads `--tv-shadow-poster`. Light Poster rest fill is `#FFFFFF`. Light Poster hover fill is `#FAFAFA`.
+Poster reads `--tv-shadow-poster`. Light Poster rest fill is `#FFFFFF` with a wash to `#F2F2F2`. Light Poster hover fill is `#FFFFFF`.
 Do not invent a heavier drop.
 
 ### Typography
