@@ -115,7 +115,7 @@
     "brand": {
       "$type": "color",
       "$value": "{primitive.color.purple.500}",
-      "$extensions": { "topview": { "css": "--tv-color-brand", "legacy": "--topview-purple", "light": "{primitive.color.purple.500}", "lightScope": "same", "whenToUse": "Brand primary. Brand purple is only for the primary action.", "notFor": "It is not a layer. Official Generate #4E40F3 and the Board switch / slider #9452FF stay separate.", "status": "locked" } }
+      "$extensions": { "topview": { "css": "--tv-color-brand", "legacy": "--topview-purple", "light": "{primitive.color.purple.500}", "lightScope": "same", "whenToUse": "Brand primary. Everyday primary actions default to the high-contrast neutral button cta-white. Brand purple is reserved for a core high-priority action or a key conversion entry.", "notFor": "It is not a layer. Official Generate #4E40F3 and the Board switch / slider #9452FF stay separate.", "status": "locked" } }
     },
     "brand-hover": {
       "$type": "color",
