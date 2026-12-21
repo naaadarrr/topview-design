@@ -10,6 +10,8 @@ import SiteSearch from './components/SiteSearch';
 import SiteBrandLockup from './components/SiteBrandLockup';
 import { loadComponentsPage, loadWorkingWithAi } from './lib/prefetchPages';
 import { hasSplashPlayed, markSplashPlayed } from './lib/splashSession';
+import { bindDocsScroll, scrollDocsTo, scrollDocsToElement } from './lib/docsScroll';
+import { bindScrollReveal } from './lib/scrollReveal';
 
 const Logos = lazy(() => import('./pages/Logos'));
 const Start = lazy(() => import('./pages/Start'));
@@ -284,13 +286,23 @@ const App: React.FC = () => {
   }, [activeSection, view]);
 
   useEffect(() => {
+    if (view !== 'content' || !mainRef.current) return;
+    const stopScroll = bindDocsScroll(mainRef.current);
+    const stopReveal = bindScrollReveal(mainRef.current);
+    return () => {
+      stopReveal();
+      stopScroll();
+    };
+  }, [view]);
+
+  useEffect(() => {
     if (!mainRef.current || activeSubId) return;
-    mainRef.current.scrollTop = 0;
+    scrollDocsTo(0, true);
   }, [activeSection, view, activeSubId]);
 
   useEffect(() => {
     if (!mainRef.current || !activeSubId?.includes('/')) return;
-    mainRef.current.scrollTop = 0;
+    scrollDocsTo(0, true);
   }, [activeSection, activeSubId, view]);
 
   useEffect(() => {
@@ -298,15 +310,30 @@ const App: React.FC = () => {
     if (activeSubId.includes('/')) return;
     // Each component is its own page now, so keep the title and the arrows in view.
     if (activeSection.startsWith('components-')) {
-      mainRef.current.scrollTop = 0;
+      scrollDocsTo(0, true);
       return;
     }
-    const target = mainRef.current.querySelector<HTMLElement>(`#${CSS.escape(activeSubId)}`);
-    if (!target) return;
-    const frame = requestAnimationFrame(() => {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    let frame = 0;
+    let observer: MutationObserver | null = null;
+    const run = () => {
+      const target = mainRef.current?.querySelector<HTMLElement>(`#${CSS.escape(activeSubId)}`);
+      if (!target) return false;
+      scrollDocsToElement(target);
+      return true;
+    };
+    frame = requestAnimationFrame(() => {
+      if (run() || !mainRef.current) return;
+      observer = new MutationObserver(() => {
+        if (run()) observer?.disconnect();
+      });
+      observer.observe(mainRef.current, { childList: true, subtree: true });
     });
-    return () => cancelAnimationFrame(frame);
+    const timeout = window.setTimeout(() => observer?.disconnect(), 4000);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.clearTimeout(timeout);
+    };
   }, [activeSection, activeSubId, view]);
 
   const handleSplashComplete = useCallback(() => {
@@ -432,7 +459,7 @@ const App: React.FC = () => {
                 ref={mainRef}
                 className="site-frame site-docs min-w-0 min-h-0 h-full overflow-y-auto overflow-x-hidden overscroll-contain"
               >
-                <div className="site-docs-inner py-6 md:py-8 h-full min-w-0">
+                <div className="site-docs-inner min-w-0">
                   <div className="w-full min-w-0 max-w-full">
                     <Suspense fallback={<PageFallback />}>
                       {renderContent()}
