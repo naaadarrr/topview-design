@@ -263,6 +263,11 @@ export const ALL_NAV_ITEMS: NavItem[] = [
         path: '/radius',
       },
       {
+        id: 'shadow',
+        label: 'Shadow',
+        path: '/shadow',
+      },
+      {
         id: 'typography',
         label: 'Typography',
         path: '/typography',

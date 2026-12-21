@@ -94,6 +94,7 @@ function darkRef(token: Token): string {
     if (m) {
       const target = lookup(m[1]);
       if (target.path[0] === 'primitive') return 'var(' + primitiveName(target) + ')';
+      if (target.tv.css) return 'var(' + target.tv.css + ')';
     }
   }
   return cssValue(token.value, token.type);
@@ -124,6 +125,7 @@ const colors = group('color');
 const gradients = group('gradient');
 const spaces = group('space');
 const radii = group('radius');
+const shadows = group('shadow');
 const durations = group('duration');
 const eases = group('ease');
 const materials = all.filter((t) => t.path[0] === 'material');
@@ -131,7 +133,7 @@ const fonts = group('font');
 const texts = group('text');
 const icons = group('icon');
 
-for (const t of [...colors, ...gradients, ...spaces, ...radii, ...durations, ...eases, ...materials, ...fonts, ...texts, ...icons]) {
+for (const t of [...colors, ...gradients, ...spaces, ...radii, ...shadows, ...durations, ...eases, ...materials, ...fonts, ...texts, ...icons]) {
   if (!t.tv.css) throw new Error('missing $extensions.topview.css on ' + t.path.join('.'));
   if (!t.tv.status || !['locked', 'chosen', 'draft'].includes(t.tv.status)) throw new Error('missing status on ' + t.path.join('.'));
   if (!t.tv.whenToUse || !t.tv.notFor) throw new Error('missing whenToUse/notFor on ' + t.path.join('.'));
@@ -175,6 +177,9 @@ function tvRootLines(): string[] {
   out.push('  /* Radius scale. */');
   for (const r of radii) out.push(line(r.tv.css!, cssValue(r.value, r.type)));
   out.push('');
+  out.push('  /* Shadow scale, dark (default). */');
+  for (const s of shadows) out.push(line(s.tv.css!, darkRef(s)));
+  out.push('');
   out.push('  /* Motion. */');
   for (const d of durations) out.push(line(d.tv.css!, cssValue(d.value, d.type)));
   for (const e of eases) out.push(line(e.tv.css!, cssValue(e.value, e.type)));
@@ -211,12 +216,27 @@ function grayLightLines(includeLegacy: boolean): string[] {
   return out;
 }
 
+function shadowLightLines(includeLegacy: boolean): string[] {
+  const out: string[] = [];
+  for (const s of shadows) {
+    if (s.tv.light == null) continue;
+    const scope = s.tv.lightScope ?? 'light-ready';
+    if (scope !== 'light-ready') continue;
+    out.push(line(s.tv.css!, lightRef(s)!));
+    if (includeLegacy && s.tv.legacy && s.tv.legacy !== s.tv.css) {
+      out.push(line(s.tv.legacy, 'var(' + s.tv.css + ')'));
+    }
+  }
+  return out;
+}
+
 function legacyAliasLines(): string[] {
   const out: string[] = [];
   const groups: [string, Token[]][] = [
     ['color', colors.filter((c) => c.tv.declareIn !== 'light-ready')],
     ['spacing', spaces],
     ['radius', radii],
+    ['shadow', shadows],
     ['motion', [...durations, ...eases]],
     ['material', materials],
   ];
@@ -254,6 +274,7 @@ function specCss(): string {
     '/* Gray roles, light. Same scope as before: only inside a [data-light-ready] root under html.light. */',
     'html.light [data-light-ready] {',
     ...grayLightLines(true),
+    ...shadowLightLines(true),
     '}',
     '',
   ];
@@ -274,6 +295,9 @@ function standaloneCss(): string {
     ...colors
       .filter((c) => c.tv.light != null && (c.tv.lightScope ?? 'light-ready') === 'light-ready')
       .map((c) => line(c.tv.css!, lightRef(c)!)),
+    ...shadows
+      .filter((s) => s.tv.light != null)
+      .map((s) => line(s.tv.css!, lightRef(s)!)),
     '}',
     '',
   ];
@@ -292,6 +316,8 @@ function tailwindTheme(): string {
   for (const s of spaces) out.push(line('--spacing-tv-' + s.path[1], 'var(' + s.tv.css + ')'));
   out.push('  /* Radius */');
   for (const r of radii) out.push(line('--radius-tv-' + r.path[1], 'var(' + r.tv.css + ')'));
+  out.push('  /* Shadow */');
+  for (const s of shadows) out.push(line('--shadow-tv-' + s.path[1], 'var(' + s.tv.css + ')'));
   out.push('  /* Motion */');
   for (const e of eases) out.push(line('--ease-tv-' + e.path[1], 'var(' + e.tv.css + ')'));
   out.push('  /* Fonts */');
@@ -344,6 +370,7 @@ function catalog() {
     ['gradient', gradients],
     ['space', spaces],
     ['radius', radii],
+    ['shadow', shadows],
     ['duration', durations],
     ['ease', eases],
     ['material', materials],
@@ -364,7 +391,7 @@ function catalog() {
       if (prim) e.primitive = prim;
       if (t.tv.light != null) {
         e.light = cssValue(t.tv.light, t.type);
-        e.lightScope = t.tv.lightScope ?? (g === 'color' ? 'light-ready' : 'html.light');
+        e.lightScope = t.tv.lightScope ?? (g === 'color' || g === 'shadow' ? 'light-ready' : 'html.light');
       } else if (g === 'color') {
         e.light = e.dark;
         e.lightScope = 'same';
@@ -394,7 +421,7 @@ function catalog() {
     notes: [
       'Copy these values. Do not invent a value.',
       'Only color has two tiers: primitive (--tv-primitive-*) then semantic (--tv-color-*).',
-      'Dark is the default. On the spec site, light gray roles apply under html.light [data-light-ready]; light frost applies under html.light.',
+      'Dark is the default. On the spec site, light gray roles and light shadow tokens apply under html.light [data-light-ready]; light frost applies under html.light.',
       'legacy lists the older unprefixed name that still works on the spec site.',
     ],
     files: {
@@ -425,7 +452,7 @@ function verifyAgainstSpec() {
     if (c.tv.status !== role.dark.status) problems.push(role.css + ' status ' + c.tv.status + ' != ' + role.dark.status);
   }
   const foundation = readFileSync(join(ROOT, 'constants/foundationTokens.ts'), 'utf8');
-  for (const t of [...spaces, ...radii, ...durations, ...eases, ...materials]) {
+  for (const t of [...spaces, ...radii, ...shadows, ...durations, ...eases, ...materials]) {
     const legacy = t.tv.legacy!;
     const value = cssValue(t.value, t.type);
     const needleA = "token: '" + legacy + "'";

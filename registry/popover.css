@@ -116,3 +116,17 @@
     animation: none;
   }
 }
+
+/* Light mode. Copied from pages/Components/light-mode.css. */
+html.light .tv-popover-panel {
+  background-image: none;
+  background-color: var(--surface, #FFFFFF);
+  color: var(--text, #0A0A0A);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px -4px rgba(0, 0, 0, 0.10);
+}
+html.light .tv-popover-panel::before {
+  display: none;
+}
+html.light .tv-popover-edge {
+  background: var(--border-subtle, #E5E5E5);
+}

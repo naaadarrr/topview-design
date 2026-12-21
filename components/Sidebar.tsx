@@ -65,6 +65,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       case 'colors': return t.colors;
       case 'spacing': return t.spacing;
       case 'radius': return t.radius;
+      case 'shadow': return t.shadow;
       case 'typography': return t.typography;
       case 'motion': return t.motion;
       case 'icons': return t.icons;

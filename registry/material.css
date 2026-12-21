@@ -64,3 +64,13 @@
   }
 }
 
+/* Light mode. Frost fills, blur, edge, highlight, and text come from the
+   --material-frost-* tokens under html.light. Extra light shadows for the
+   glass specimen cards, copied from pages/Components/light-mode.css. */
+html.light .card-micro[class*="material-frost"] {
+  box-shadow:
+    var(--material-frost-highlight, inset 0 1px 0 rgb(255 255 255 / 0.9)),
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 8px 24px -4px rgba(0, 0, 0, 0.10);
+}
+
