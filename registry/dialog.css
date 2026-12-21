@@ -152,7 +152,7 @@
   -webkit-backdrop-filter: none;
 }
 .tv-dialog .tv-dialog-footer .product-button.danger-board.tv-dialog-action {
-  font-family: Inter, -apple-system, system-ui, sans-serif;
+  font-family: var(--tv-font-sans, "Instrument Sans", ui-sans-serif, system-ui, sans-serif);
 }
 .tv-dialog .tv-dialog-footer .tv-dialog-action:disabled,
 .tv-dialog .tv-dialog-footer .tv-dialog-action:disabled:hover {
