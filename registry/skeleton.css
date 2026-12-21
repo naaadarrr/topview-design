@@ -78,3 +78,11 @@
     background-image: none;
   }
 }
+
+/* Light mode. Copied from pages/Components/light-mode.css.
+   Base is --border-subtle (#E5E5E5). Highlight is #D6D6D6. */
+html.light .tv-skeleton {
+  color-scheme: light;
+  --tv-skeleton-base: var(--border-subtle, #E5E5E5);
+  --tv-skeleton-highlight: #D6D6D6;
+}

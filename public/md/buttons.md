@@ -10,7 +10,9 @@ Button styles in use on the main path, grouped by role.
 
 ## When to use
 
-pending. The page groups the styles by role and does not say which variant to pick.
+Primary is the brand action. Fill is `#731DFB`. Use it for the one main action on a path.
+
+White is the high-contrast action beside that path. In dark mode the fill is white (`rgba(255, 255, 255, 0.86)`). In light mode the fill inverts to `#0A0A0A` with `#FFFFFF` text, so the control stays visible on a white page. Do not use white as a second brand fill, and do not keep the dark white fill on a light page.
 
 ## When not to use
 
@@ -22,7 +24,7 @@ pending.
 
 ## States
 
-Recorded from the specimen CSS. In light mode, under `html.light .buttonInventory[data-light-ready]`, `.product-button:disabled`, `.product-cta:disabled`, and `.cancel-board:disabled` use opacity 0.4 and `cursor: not-allowed`. A dark-mode disabled rule is not set on these classes. A loading rule is not set on these classes.
+Recorded from the specimen CSS. In light mode, under `html.light .buttonInventory[data-light-ready]`, `.product-button:disabled`, `.product-cta:disabled`, and `.cancel-board:disabled` use opacity 0.4 and `cursor: not-allowed`. `registry/button.css` copies those light disabled rules under `html.light`. A dark-mode disabled rule is not set on these classes. A loading rule is not set on these classes.
 
 `prefers-reduced-motion: reduce` removes the transitions on `.product-cta`, `.danger-board`, `.neutral-board`, `.auth-link`, and `.cancel-board`.
 
@@ -68,19 +70,21 @@ The sized primary rows on the page are separate from the first row. Their labels
 
 `registry/button.tsx` maps `xs` / `sm` / `md` / `lg` / `xl` to those five classes. `size` is optional. When it is omitted, primary stays 39px.
 
-The white button uses `rgba(255, 255, 255, 0.86)` and `backdrop-filter: blur(4px)`.
+The white button uses `rgba(255, 255, 255, 0.86)` and `backdrop-filter: blur(4px)` in dark mode.
 
 ### Primary
 
 Purpose, when to use, when not to use, and what to use instead are pending for this variant.
 
-Hover sets the fill to `linear-gradient(180deg, var(--topview-purple) 0%, #9452FF 100%)`. Resting fill is `--topview-purple`. The inset top is `#a873ff` and the inset bottom is `#6317e3`.
+Dark and light keep the same purple fill. Resting fill is `--topview-purple` (`#731DFB`). Text is `#FFFFFF`. Hover sets the fill to `linear-gradient(180deg, var(--topview-purple) 0%, #9452FF 100%)`. The inset top is `#a873ff` and the inset bottom is `#6317e3`. Light mode only changes the focus outline to `--topview-purple`.
 
 ### White
 
 Purpose, when to use, when not to use, and what to use instead are pending for this variant.
 
-Hover fill is `#fff`. Active fill returns to `rgba(255, 255, 255, 0.86)`. The inset bottom is `#c4c4c4`.
+Dark resting fill is `rgba(255, 255, 255, 0.86)`. Text is `#181818`. Hover fill is `#fff`. Active fill returns to `rgba(255, 255, 255, 0.86)`. The inset top is `#fff` and the inset bottom is `#c4c4c4`.
+
+Light resting fill is `#0A0A0A`. Text is `#FFFFFF`. Hover fill is `#171717`. Active fill returns to `#0A0A0A`. The inset top is `rgba(255, 255, 255, 0.32)` and the inset bottom is `#000000`.
 
 The source sets no fixed height. A measured 40px or 42px is not a spec value.
 
@@ -88,44 +92,52 @@ The source sets no fixed height. A measured 40px or 42px is not a spec value.
 
 Purpose, when to use, when not to use, and what to use instead are pending for this variant.
 
-Dark hover fill is `--fill` (`#2F2F2F`).
+Dark fill is `--surface-raised` (`#242424`). Text is `#FFFFFF`. Hover fill is `--fill` (`#2F2F2F`). The inset top is `#454547` and the inset bottom is `#202020`.
+
+Light fill is `#EFEFEF`, which is not one of the ten Gray roles. Text is `--text` (`#0A0A0A`). Hover is `#E6E6E6`. Active is `#DDDDDD`. The bevel is `inset 0 1px 0 0 rgba(255, 255, 255, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.09)`.
 
 ### Outline
 
 Purpose, when to use, when not to use, and what to use instead are pending for this variant.
 
-Dark hover fill is `rgba(255, 255, 255, 0.04)`.
+Dark text is `#FFFFFF`. The rim is `linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.22) 60%)`. Hover fill is `rgba(255, 255, 255, 0.04)`.
+
+Light text is `--text` (`#0A0A0A`). `--rim-top` is 0.2 and `--rim-bot` is 0.14. The rim is `linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.14) 60%)`. Hover fill is `rgba(0, 0, 0, 0.04)`.
 
 ### Ghost
 
 Purpose, when to use, when not to use, and what to use instead are pending for this variant.
 
-Dark hover fill is `rgba(255, 255, 255, 0.05)`.
+Dark text is `#FFFFFF`. Hover fill is `rgba(255, 255, 255, 0.05)`.
+
+Light text is `--text` (`#0A0A0A`). Hover fill is `rgba(0, 0, 0, 0.05)`.
 
 ### Danger
 
 Purpose, when to use, when not to use, and what to use instead are pending for this variant.
 
-Resting fill is `#dc2626`. Hover is `#ef4444`. Active returns to `#dc2626`.
+Dark and light keep the same red fill. Resting fill is `#dc2626`. Hover is `#ef4444`. Active returns to `#dc2626`. Light text is `#FFFFFF`. The inset top is `#f87171` and the inset bottom is `#c32222`.
 
 ### Link
 
 Purpose, when to use, when not to use, and what to use instead are pending for this variant.
 
-Hover adds an underline. Radius is 6px, not 8px.
+Dark text is `#FFFFFF`. Light text is `--text` (`#0A0A0A`). Hover adds an underline. Radius is 6px, not 8px.
 
 ## Light mode
 
 Under `html.light` and a `[data-light-ready]` ancestor, `tokens/generated/tokens.css` (imported by `index.css`) switches the `--tv-color-*` variables (and their legacy short-name aliases) to the light hexes in the Color role table.
 
-Button light values are copied from `pages/Components/button-inventory.css` and `pages/Components/light-mode.css`. Primary purple and danger red keep their fills.
+Button light values are copied from `pages/Components/button-inventory.css` and `pages/Components/light-mode.css` into `registry/button.css`. Primary purple and danger red keep their fills.
 
-- White inverts to `--text` with `#FFFFFF` text. Hover is `--text-secondary`. The inset bottom is `#000000`.
-- Neutral fill is `#EFEFEF`, which is not one of the ten Gray roles. Hover is `#E6E6E6`. Active is `#DDDDDD`. Text is `--text`.
+- White inverts to `#0A0A0A` with `#FFFFFF` text. Hover is `#171717`. Active returns to `#0A0A0A`. The inset top is `rgba(255, 255, 255, 0.32)` and the inset bottom is `#000000`.
+- Neutral fill is `#EFEFEF`, which is not one of the ten Gray roles. Hover is `#E6E6E6`. Active is `#DDDDDD`. Text is `--text`. The bevel is `inset 0 1px 0 0 rgba(255, 255, 255, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.09)`.
 - Ghost text is `--text`. Hover fill is `rgba(0, 0, 0, 0.05)`.
-- Outline text is `--text`. Hover fill is `rgba(0, 0, 0, 0.04)`.
+- Outline text is `--text`. The rim uses black 20% at the top and black 14% at 60%. Hover fill is `rgba(0, 0, 0, 0.04)`.
 - Link text is `--text`.
 - Danger text is `#FFFFFF`.
+- Disabled opacity is 0.4 with `cursor: not-allowed`.
+- Focus outlines for primary, white, neutral, ghost, and outline use `--topview-purple`. Danger uses an inner `--surface` ring and an outer `--tv-danger-ink` ring.
 
 ## Example
 

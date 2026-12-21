@@ -20,7 +20,7 @@ Use it on cards, and on small controls that sit over content. Pick one tier.
 
 The base is one color, #131313 (`--surface`). Only the opacity changes between tiers. Blur and saturate grow with the tier.
 
-In light mode the fill is white at 56%, 76%, and 90%. The edge runs from #D1D5DC to #E5E5E5. Text is `--text`.
+In light mode the fill is white at 56%, 76%, and 90%. The edge runs from #D1D5DC to #E5E5E5. Text is `--text`. The inner top highlight is `inset 0 1px 0` at white 90%.
 
 ### Tokens
 
@@ -40,6 +40,8 @@ Add one class to the element: `.material-frost-thin`, `.material-frost`, or `.ma
 A component that owns a locked edge on `::after` adds `.material-rim-own` and keeps its own edge. The board card and the Frost hover card (`.hover-seedance`) do this.
 
 The carousel arrow and the module icon keep their top and bottom highlight bars. Their 1px edge is a ring that is brightest at the top and bottom and fades at the sides. In dark mode a white 3% layer sits on the thin fill. These belong to the arrow and the icon only.
+
+In light mode the arrow and the module icon keep those bars, turned to a light gray lip: `inset 0 3px 0 -1.5px #FFFFFF`, `inset 0 -2.5px 0 -1.5px rgba(209, 213, 220, 0.7)`, `inset 0 -1px 4px 0 rgba(0, 0, 0, 0.05)`, plus `0 1px 2px rgba(0, 0, 0, 0.06)` and `0 4px 12px -3px rgba(0, 0, 0, 0.14)`. Hover and press deepen the bottom lip to `rgba(209, 213, 220, 1)` and add a gray glow. The thin-tier ring runs `#C4C9D1`, `#D1D5DC`, and `#E5E5E5`. Glass specimen cards (`.card-micro`) add `0 1px 2px rgba(0, 0, 0, 0.05), 0 8px 24px -4px rgba(0, 0, 0, 0.10)` on top of the frost highlight. The muted caption on those cards is `#525252`.
 
 ### Fallback
 
