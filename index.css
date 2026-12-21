@@ -14,7 +14,7 @@ html.dark {
   color-scheme: dark;
 }
 
-/* Dark page chrome uses --background (index.html --bg-dark #111111 is left as is; this overrides it in dark). */
+/* Dark page chrome uses --background. Light first paint is set on html.light body in index.html. */
 html.dark,
 html.dark body,
 html.dark #root {
@@ -41,7 +41,7 @@ html.light .site-shell {
 }
 
 html.light .site-header {
-  background-color: #F5F5F5 !important;
+  background-color: rgba(245, 245, 245, 0.8) !important;
   color: #111111;
   border-color: rgba(0, 0, 0, 0.06);
 }
@@ -51,9 +51,12 @@ html.light .site-frame {
 }
 
 /* Dark panels: header, left rail, and docs use the surface token. Page stays --background. */
-html.dark .site-header,
 html.dark .site-frame {
   background-color: var(--surface);
+}
+
+html.dark .site-header {
+  background-color: color-mix(in srgb, var(--surface) 80%, transparent);
 }
 
 /* Shell chrome: outer inset and the gaps between header, sidebar, and docs use --spacing-03 (8px).
@@ -75,8 +78,19 @@ html.dark .site-frame {
 }
 /* Right-side docs content: horizontal inset. 48px on phones and tablets, wider on desktop. */
 .site-docs-inner {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
   padding-left: 48px;
   padding-right: 48px;
+}
+@media (min-width: 768px) {
+  .site-docs-inner {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+}
+.site-side-nav {
+  padding-top: 35px;
 }
 @media (min-width: 1024px) {
   .site-docs-inner {
@@ -108,10 +122,21 @@ html.dark .site-frame {
   border-color: var(--border-subtle);
   border-radius: var(--radius-05);
 }
-html.light .site-header,
 html.light .site-frame {
   background-color: #F5F5F5;
   border-color: rgba(0, 0, 0, 0.06);
+}
+
+.site-header {
+  background-color: color-mix(in srgb, var(--surface) 80%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--border-subtle);
+}
+
+html.light .site-header {
+  background-color: rgba(245, 245, 245, 0.8);
+  border-bottom-color: rgba(0, 0, 0, 0.08);
 }
 
 /* Sidebar + header docs type */
@@ -248,6 +273,28 @@ html.light .site-docs .swatch-edge:hover {
   .copy-mark,
   .prompt-copy svg {
     animation: none;
+  }
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.985);
+  transition:
+    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal.is-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 

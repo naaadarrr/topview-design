@@ -3,6 +3,7 @@ import { Language, translations } from '../../translations';
 import lockedSystem from '../../contracts/locked-system.json';
 import LockSpecimens from './LockSpecimens';
 import './lock-rule-page.css';
+import { scrollDocsToElement } from '../../lib/docsScroll';
 
 interface LockRulePageProps {
   language: Language;
@@ -248,9 +249,10 @@ const LockRulePage: React.FC<LockRulePageProps> = ({ language, lockId, onNavigat
               key={section.id}
               type="button"
               className="text-left"
-              onClick={() =>
-                document.getElementById(section.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-              }
+              onClick={() => {
+                const target = document.getElementById(section.id);
+                if (target) scrollDocsToElement(target);
+              }}
             >
               {section.id === 'rules' ? `${t.must} / ${t.never}` : t[section.labelKey]}
             </button>

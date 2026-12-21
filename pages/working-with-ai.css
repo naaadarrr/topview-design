@@ -68,15 +68,17 @@
   width: 100%;
 }
 
-.workingWithAi-prompt {
+.workingWithAi-prompt,
+.workingWithAi .code-area-box {
+  box-sizing: border-box;
   width: 100%;
   margin: 0;
   padding: var(--spacing-05);
   padding-right: 8.5rem;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-03);
-  background: var(--surface);
-  color: rgba(255, 255, 255, 0.86);
+  border-radius: var(--radius-04);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.88);
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 14px;
   line-height: 22px;
@@ -84,17 +86,27 @@
   overflow-wrap: break-word;
 }
 
-.workingWithAi-prompt-copy {
+.workingWithAi-prompt-copy,
+.workingWithAi .code-area-copy {
   position: absolute;
   top: var(--spacing-03);
   right: var(--spacing-03);
+  flex-shrink: 0;
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
+}
+
+.workingWithAi .code-area-copy {
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .workingWithAi-prompt-light {
-  padding: var(--spacing-04);
-  padding-right: 2.75rem;
-  border-color: transparent;
-  background: rgba(255, 255, 255, 0.03);
+  padding: var(--spacing-05);
+  padding-right: 8.5rem;
+  border-color: var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .workingWithAi-later {
@@ -151,15 +163,12 @@
   outline-offset: 2px;
 }
 
-html.light .site-docs .workingWithAi-prompt {
-  border-color: rgba(0, 0, 0, 0.12);
-  background: #fff;
+html.light .site-docs .workingWithAi-prompt,
+html.light .site-docs .workingWithAi-prompt-light,
+html.light .site-docs .workingWithAi .code-area-box {
+  border-color: rgba(0, 0, 0, 0.1);
+  background: #ffffff;
   color: #181818;
-}
-
-html.light .site-docs .workingWithAi-prompt-light {
-  border-color: transparent;
-  background: rgba(0, 0, 0, 0.03);
 }
 
 html.light .site-docs .workingWithAi-label {
@@ -198,37 +207,27 @@ html.light .site-docs .workingWithAi-icon-copy:hover {
   display: inline-flex;
   align-items: center;
   padding: var(--spacing-02) 6px;
-  border: 1px solid #4e4e52;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: var(--radius-01);
   background: transparent;
   font-size: 11px;
   line-height: 14px;
-  color: rgba(255, 255, 255, 0.85);
+  font-weight: 400;
+  color: #ffffff;
   white-space: nowrap;
 }
 
-.workingWithAi-tag-recommended {
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #ffffff;
-}
-
-/* The one-off prompt is secondary: leave room for its Copy prompt button. */
-.workingWithAi-prompt-light {
-  padding-right: 8.5rem;
-}
-
 html.light .site-docs .workingWithAi-tag {
-  border-color: var(--border-strong);
-  color: var(--text-secondary);
-}
-
-html.light .site-docs .workingWithAi-tag-recommended {
   border-color: rgba(17, 17, 17, 0.32);
+  background: transparent;
   color: #111111;
 }
 
 @media (max-width: 640px) {
-  .workingWithAi-prompt-light {
+  .workingWithAi-prompt,
+  .workingWithAi-prompt-light,
+  .workingWithAi .code-area-box {
+    padding: var(--spacing-04);
     padding-right: var(--spacing-04);
     padding-top: 3rem;
   }

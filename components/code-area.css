@@ -9,8 +9,9 @@
   box-sizing: border-box;
   width: 100%;
   margin: 0;
-  padding: var(--spacing-05) 6.5rem var(--spacing-05) var(--spacing-06);
-  border: 1px solid transparent;
+  padding: var(--spacing-05);
+  padding-right: 8.5rem;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-04);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(255, 255, 255, 0.88);
@@ -32,6 +33,9 @@
   top: 50%;
   right: var(--spacing-03);
   transform: translateY(-50%);
+  flex-shrink: 0;
+  width: max-content;
+  white-space: nowrap;
 }
 
 .code-area-copy-icon {
@@ -48,6 +52,7 @@ html.light .site-docs .code-area-box {
 
 @media (max-width: 767px) {
   .code-area-box {
-    padding: var(--spacing-04) 6rem var(--spacing-04) var(--spacing-05);
+    padding: var(--spacing-04);
+    padding-right: 7.5rem;
   }
 }
