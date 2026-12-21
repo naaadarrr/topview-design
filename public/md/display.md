@@ -136,7 +136,7 @@ pending.
 
 ### Allowed
 
-BoardCard starts its grid column at 236px. Shell radius is 16px, padding is 4px, and fill is the frost material (`.material-frost`, `#131313` at 82%, blur 24px). The rest state has an inset highlight, a 0 10px 24px shadow, and the resting edge. The resting edge is an inset ring at white/8, a top of `rgba(217, 237, 254, 0.14)`, and a bottom of `rgba(217, 237, 254, 0.12)`. The cover is 4 by 3, with radius 12px and ground `#111214`. An empty board uses the three-cell mosaic at white/3.5 with a 2px gap. The title is 15px semibold Outfit. Meta is 11px medium. The count is white/58 and the rest is white/42. Hover uses an inset ring at white/25, with top and bottom highlights at `rgba(217, 237, 254)`. The shadow lifts to 0 14px 30px over 200ms ease. Poster resting elevation is `--tv-shadow-poster`, documented in Shadow.
+BoardCard starts its grid column at 236px. Shell radius is 16px, padding is 4px, and fill is the frost material (`.material-frost`, `#131313` at 82%, blur 24px). The rest state has an inset highlight, a 0 10px 24px shadow, and the resting edge. The resting edge is an inset ring at white/8, a top of `rgba(217, 237, 254, 0.14)`, and a bottom of `rgba(217, 237, 254, 0.12)`. The cover is 4 by 3, with radius 12px and ground `#111214`. An empty board uses the three-cell mosaic at white/3.5 with a 2px gap. The title is 15px semibold Outfit. Meta is 11px medium. The count is white/58 and the rest is white/42. Hover uses an inset ring at white/25, with top and bottom highlights at `rgba(217, 237, 254)`. The shadow lifts to 0 14px 30px over 200ms ease. Poster resting elevation is `--tv-shadow-poster`. Poster hover elevation is `--tv-shadow-md`, documented in Shadow.
 
 ### Example
 

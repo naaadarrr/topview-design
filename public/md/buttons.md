@@ -12,9 +12,9 @@ All variants use Instrument Sans. The face is `--tv-font-sans`, with fallbacks `
 
 ## When to use
 
-Primary is the brand action. Fill is `#731DFB`. Use it for the one main action on a path.
+White (`cta-white`) is the default everyday primary action. In dark mode the fill is white (`rgba(255, 255, 255, 0.86)`) with dark text. In light mode the fill inverts to `#0A0A0A` with `#FFFFFF` text, so the control stays visible on a white page. Use this high-contrast neutral button for ordinary main actions so the page stays restrained and does not compete with content. Do not keep the dark white fill on a light page.
 
-White is the high-contrast action beside that path. In dark mode the fill is white (`rgba(255, 255, 255, 0.86)`). In light mode the fill inverts to `#0A0A0A` with `#FFFFFF` text, so the control stays visible on a white page. Do not use white as a second brand fill, and do not keep the dark white fill on a light page.
+Primary (`cta-primary`) is the brand fill `#731DFB`. Use it only for a truly important, core conversion, or highest-priority action. Do not put the brand purple button on every page or every module's main action.
 
 ## When not to use
 
@@ -76,13 +76,13 @@ The white button uses `rgba(255, 255, 255, 0.86)` and `backdrop-filter: blur(4px
 
 ### Primary
 
-Purpose, when to use, when not to use, and what to use instead are pending for this variant.
+Use the brand purple fill only for a truly important, core conversion, or highest-priority action. Do not use it as the default main button on every page or module. Everyday primary actions use White (`cta-white`).
 
 Dark and light keep the same purple fill. Resting fill is `--topview-purple` (`#731DFB`). Text is `#FFFFFF`. Hover sets the fill to `linear-gradient(180deg, var(--topview-purple) 0%, #9452FF 100%)`. The inset top is `#a873ff` and the inset bottom is `#6317e3`. Light mode only changes the focus outline to `--topview-purple`.
 
 ### White
 
-Purpose, when to use, when not to use, and what to use instead are pending for this variant.
+This is the default everyday primary action. Dark mode uses a white fill and dark text. Light mode uses `#0A0A0A` with `#FFFFFF` text.
 
 Dark resting fill is `rgba(255, 255, 255, 0.86)`. Text is `#181818`. Hover fill is `#fff`. Active fill returns to `rgba(255, 255, 255, 0.86)`. The inset top is `#fff` and the inset bottom is `#c4c4c4`.
 

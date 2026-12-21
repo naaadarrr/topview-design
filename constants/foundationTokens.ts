@@ -33,6 +33,12 @@ export const SHADOW_SCALE = [
     light: '0 1px 2px 0 rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(0, 0, 0, 0.08)',
   },
   {
+    token: '--shadow-md',
+    tv: '--tv-shadow-md',
+    dark: 'inset 0 1px 0 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 2px 8px 0 rgba(0, 0, 0, 0.42)',
+    light: '0 4px 12px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05)',
+  },
+  {
     token: '--shadow-poster',
     tv: '--tv-shadow-poster',
     dark: 'inset 0 1px 0 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 8px 0 rgba(0, 0, 0, 0.36)',

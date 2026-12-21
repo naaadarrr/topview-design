@@ -149,10 +149,11 @@ export const translations = {
       colDark: "Dark",
       colLight: "Light",
       useSm: "Restrained card elevation",
+      useMd: "Card hover lift",
       usePoster: "Poster material card",
-      scaleNote: "Names are --tv-shadow-*. Dark is the default. Light values apply under html.light [data-light-ready]. The older --shadow-* names stay as aliases. Poster reads --tv-shadow-poster.",
+      scaleNote: "Names are --tv-shadow-*. Dark is the default. Light values apply under html.light [data-light-ready]. The older --shadow-* names stay as aliases. Poster rest reads --tv-shadow-poster. Poster hover reads --tv-shadow-md.",
       specimenLabel: "Specimen",
-      specimenNote: "Each card uses the token as box-shadow. Light Poster stays #FFFFFF with --tv-shadow-poster so it stays distinct from Frost, Flat, and Glass."
+      specimenNote: "Each card uses the token as box-shadow. Light Poster stays #FFFFFF with --tv-shadow-poster so it stays distinct from Frost, Flat, and Glass. --tv-shadow-md is the hover lift."
     },
     shell: {
       toggleTheme: "Toggle theme",
@@ -231,6 +232,7 @@ export const translations = {
       copiedCommand: "Copied",
       groupTitle: "Button group",
       pageLine: "Button styles in use on the main path, grouped by role.",
+      usageNote: "Everyday primary actions use the high-contrast white button: white fill with dark text in dark mode, and black fill with white text in light mode. The brand purple button is only for a truly important, core conversion, or highest-priority action.",
       controlHeightLabel: "Size",
       ctrlXSmall: "Extra small",
       ctrlSmall: "Small",
@@ -450,6 +452,10 @@ export const translations = {
     },
     rules: {
       draftBanner: "Draft contract, pending Shawn's review. These rules are not a finished product lock.",
+      buttonUsageHeading: "Button usage",
+      buttonUsageWhen: "Everyday primary actions use the high-contrast neutral button (cta-white): white fill with dark text in dark mode, and #0A0A0A fill with #FFFFFF text in light mode. This keeps the interface restrained and stops the control from competing with content.",
+      buttonUsageNever: "Do not use the brand purple button (cta-primary, #731DFB) as the default main button on every page or every module.",
+      buttonUsageNotFor: "Brand purple (cta-primary) is only for a truly important, core conversion, or highest-priority action.",
       lockedHeading: "Locked items",
       productLockHeading: "Product locks not yet on this site",
       pendingHeading: "Pending — not in the formal contract",
@@ -777,7 +783,7 @@ export const translations = {
       layersRolesTitle: "Layers",
       layersCrossTitle: "On the layer",
       layersNotesTitle: "Also true",
-      layersNotePrimary: "Brand purple #731DFB is only for the primary action. It is not a layer. Official Generate #4E40F3 and the Board switch / slider #9452FF stay separate.",
+      layersNotePrimary: "Brand purple #731DFB is only for the highest-priority action. Everyday primary buttons use the high-contrast white fill. It is not a layer. Official Generate #4E40F3 and the Board switch / slider #9452FF stay separate.",
       layersNoteGlass: "Glass is a material, not a layer. It needs content behind it. Without that, use the solid fill of that layer.",
       layersNoteInverse: "A white toast is an inverse layer, not the light theme.",
       layersNoteFlyout: "A flyout item divider is not a third border token. Narrow-rail flyout: #404042. Home Dock flyout: #FFFFFF1A / bg-white/10.",
@@ -1092,10 +1098,11 @@ export const translations = {
       colDark: "深色",
       colLight: "浅色",
       useSm: "克制的卡片抬升",
+      useMd: "卡片悬停抬升",
       usePoster: "Poster 材质卡",
-      scaleNote: "名字是 --tv-shadow-*。深色为默认。浅色值作用在 html.light [data-light-ready] 下。旧名 --shadow-* 仍作别名。Poster 读取 --tv-shadow-poster。",
+      scaleNote: "名字是 --tv-shadow-*。深色为默认。浅色值作用在 html.light [data-light-ready] 下。旧名 --shadow-* 仍作别名。Poster 静止读取 --tv-shadow-poster。Poster 悬停读取 --tv-shadow-md。",
       specimenLabel: "标本",
-      specimenNote: "每张卡片把该 token 用作 box-shadow。浅色 Poster 保持 #FFFFFF，并带 --tv-shadow-poster，以便和 Frost、Flat、Glass 区分。"
+      specimenNote: "每张卡片把该 token 用作 box-shadow。浅色 Poster 保持 #FFFFFF，并带 --tv-shadow-poster，以便和 Frost、Flat、Glass 区分。--tv-shadow-md 是悬停抬升。"
     },
     shell: {
       toggleTheme: "切换主题",
@@ -1174,6 +1181,7 @@ export const translations = {
       copiedCommand: "已复制",
       groupTitle: "按钮组",
       pageLine: "主路径在用的按钮样式，按角色分组。",
+      usageNote: "日常主操作使用高对比白色按钮：深色模式白底深字，浅色模式黑底白字。品牌紫按钮只用于真正重要、核心转化或最高优先级的动作。",
       controlHeightLabel: "尺寸",
       ctrlXSmall: "超小",
       ctrlSmall: "小",
@@ -1393,6 +1401,10 @@ export const translations = {
     },
     rules: {
       draftBanner: "契约草案，待 Shawn 审阅。这些规则还不是产品定稿。",
+      buttonUsageHeading: "按钮使用",
+      buttonUsageWhen: "日常通用的主按钮默认使用高对比中性按钮（cta-white）：深色模式白底黑字，浅色模式黑底白字。这样整体界面配色更通用克制，不与内容抢焦点。",
+      buttonUsageNever: "不要把品牌紫按钮（cta-primary，#731DFB）当作每个页面或每个模块的默认主按钮。",
+      buttonUsageNotFor: "品牌紫按钮（cta-primary）只用于真正重要、核心转化或最高优先级的动作。",
       lockedHeading: "已锁定项",
       productLockHeading: "尚未进入本站点的产品定稿",
       pendingHeading: "待定 — 不进入正式契约",
@@ -1720,7 +1732,7 @@ export const translations = {
       layersRolesTitle: "层级",
       layersCrossTitle: "写在层上",
       layersNotesTitle: "同时成立",
-      layersNotePrimary: "主色紫 #731DFB 只用于主操作，不是一层。官方 Generate #4E40F3 与 Board 开关 / 滑块 #9452FF 另算。",
+      layersNotePrimary: "主色紫 #731DFB 只用于最高优先级动作。日常主按钮使用高对比白色填充。它不是一层。官方 Generate #4E40F3 与 Board 开关 / 滑块 #9452FF 另算。",
       layersNoteGlass: "Glass 是材质，不是层。后面需要有内容；没有时用该层的实底。",
       layersNoteInverse: "白色 Toast 是反相层，不是浅色主题。",
       layersNoteFlyout: "浮层条目分隔线不是第三个边框 token。窄栏浮层：#404042。Home Dock 浮层：#FFFFFF1A / bg-white/10。",

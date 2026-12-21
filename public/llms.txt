@@ -16,7 +16,7 @@ Read in this order.
 - [Color](https://topview-design.vercel.app/md/color.md): Color covers brand purple, supporting accents, Gray roles, approved gradients, and contrast pairs.
 - [Spacing](https://topview-design.vercel.app/md/spacing.md): Spacing sets the scale from 2px to 40px and how space grows from inside an element out to page modules.
 - [Radius](https://topview-design.vercel.app/md/radius.md): Radius sets `--radius-00` through `--radius-pill` for corners in the product.
-- [Shadow](https://topview-design.vercel.app/md/shadow.md): Shadow sets `--tv-shadow-sm` and `--tv-shadow-poster` for restrained card elevation.
+- [Shadow](https://topview-design.vercel.app/md/shadow.md): Shadow sets `--tv-shadow-sm`, `--tv-shadow-md`, and `--tv-shadow-poster` for restrained card elevation.
 - [Typography](https://topview-design.vercel.app/md/typography.md): Typography sets Darker Grotesque for titles, Instrument Sans for body, and the six text styles on this page.
 - [Glass](https://topview-design.vercel.app/md/glass.md): Glass sets the three frost material tiers, their --material-frost-* tokens, the classes, and where each tier is used.
 - [Motion](https://topview-design.vercel.app/md/motion.md): Motion names the duration and ease tokens already in the product.
@@ -39,7 +39,7 @@ Read in this order.
 
 ## Rules
 
-- [Rules](https://topview-design.vercel.app/md/rules.md): Rules copies whenToUse, never, and notFor from the contract. The Rules page stays hidden. This file does not change the contract.
+- [Rules](https://topview-design.vercel.app/md/rules.md): Rules copies whenToUse, never, and notFor from the contract, and records everyday white primary buttons with restrained brand purple. The Rules page stays hidden. This file does not change the contract.
 
 ## Tokens
 
