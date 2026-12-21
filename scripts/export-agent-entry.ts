@@ -132,7 +132,7 @@ Do not invent a new lockup or colorway.
 ### Color
 
 [Color](${chapter('color')}) covers brand purple, supporting accents, Gray roles, approved gradients, and contrast pairs.
-Brand purple is only for the primary action. Purple 500 is \`#731DFB\`, token \`--topview-purple\`. Official Generate \`#4E40F3\` and the Board switch / slider \`#9452FF\` stay separate.
+Brand purple is only for the highest-priority action. Everyday primary buttons use the high-contrast white fill. Purple 500 is \`#731DFB\`, token \`--topview-purple\`. Official Generate \`#4E40F3\` and the Board switch / slider \`#9452FF\` stay separate.
 
 Write a gray as a role name, for example \`--tv-color-background\`.
 The role table is [neutral colors](${ORIGIN}/tokens/neutral.json). It is the same table as the Gray page.
@@ -160,8 +160,8 @@ The tooltip specimen is \`--radius-02\` (8px). Menu item is \`--radius-02\` (8px
 
 ### Shadow
 
-[Shadow](${chapter('shadow')}) sets \`--tv-shadow-sm\` and \`--tv-shadow-poster\`.
-Poster reads \`--tv-shadow-poster\`. Light Poster rest fill is \`#FFFFFF\` with a wash to \`#F2F2F2\`. Light Poster hover fill is \`#FFFFFF\`.
+[Shadow](${chapter('shadow')}) sets \`--tv-shadow-sm\`, \`--tv-shadow-md\`, and \`--tv-shadow-poster\`.
+Poster rest reads \`--tv-shadow-poster\`. Poster hover reads \`--tv-shadow-md\`. Light Poster rest fill is \`#FFFFFF\` with a wash to \`#F2F2F2\`. Light Poster hover fill is \`#FFFFFF\`.
 Do not invent a heavier drop.
 
 ### Typography
@@ -197,7 +197,8 @@ All variants use Instrument Sans. The face is \`--tv-font-sans\`, with fallbacks
 The unsized primary specimen is 39px tall. Sized primary heights are 28, 32, 36, 40, and 48. The 28px size uses padding 0 8px (--spacing-03), type 12px / 16px, and weight 500.
 Radius is 8px (\`--radius-02\`) on those sizes and on white, neutral, outline, ghost, and danger.
 Link uses \`--radius-01\`, which is 6px.
-Primary is the brand fill \`#731DFB\`. White is the high-contrast fill: white in dark mode, \`#0A0A0A\` with \`#FFFFFF\` text in light mode.
+Everyday primary actions use the high-contrast white fill \`cta-white\`: white fill with dark text in dark mode, \`#0A0A0A\` fill with \`#FFFFFF\` text in light mode.
+The brand purple fill \`cta-primary\` (\`#731DFB\`) is only for a truly important, core conversion, or highest-priority action. Do not put it on every page or every module's main button.
 Copy the dark and light rules in the Buttons chapter and in \`registry/button.css\`.
 Do not invent a new variant, height, or radius.
 
@@ -229,6 +230,7 @@ Do not copy the toast dock as glass.
 ### Rules
 
 [Rules](${chapter('rules')}) copies \`whenToUse\`, \`never\`, and \`notFor\` from the contract so an agent can read them.
+It also records button usage: everyday primary actions use \`cta-white\`; brand purple \`cta-primary\` stays for the highest-priority action.
 The Rules page stays hidden. This file does not change the contract.
 
 ## Files on this site
@@ -288,6 +290,22 @@ function rulesMd(): string {
     `From the contract: ${contract.reviewNote?.en ?? ''}`,
     '',
     'This chapter copies `whenToUse`, `never`, and `notFor` so an agent can read them. The Rules page stays hidden. This chapter does not change the contract. The contract stores the same sentences in Chinese.',
+    '',
+    '## Button usage',
+    '',
+    'Status: `chosen`. Id: `button-usage`. This entry is a site rule. It is not a contract lock.',
+    '',
+    '### When to use',
+    '',
+    'Everyday primary actions use the high-contrast neutral button `cta-white`: white fill with dark text in dark mode, and `#0A0A0A` fill with `#FFFFFF` text in light mode. This keeps the interface restrained and stops the control from competing with content.',
+    '',
+    '### Never',
+    '',
+    '- Do not use the brand purple button `cta-primary` (`#731DFB`) as the default main button on every page or every module.',
+    '',
+    '### Not for',
+    '',
+    '- Brand purple `cta-primary` is only for a truly important, core conversion, or highest-priority action.',
     '',
   ];
   for (const lock of contract.locks) {

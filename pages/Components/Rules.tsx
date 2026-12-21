@@ -25,6 +25,19 @@ const Rules: React.FC<RulesProps> = ({ language, onNavigate }) => {
       </div>
 
       <section className="space-y-4">
+        <h3 className="text-[20px] leading-[26px] font-heading tracking-tight">{t.buttonUsageHeading}</h3>
+        <article id="rules-button-usage" className="scroll-mt-8 space-y-4">
+          <div className="flex flex-wrap items-baseline gap-2">
+            <h4 className="text-[16px] leading-[22px] font-semibold">{t.buttonUsageHeading}</h4>
+            <span className="text-[12px] leading-[16px] text-white/45 font-mono">button-usage</span>
+          </div>
+          <RuleBlock label={t.when}>{t.buttonUsageWhen}</RuleBlock>
+          <ListBlock label={t.never} items={[t.buttonUsageNever]} />
+          <ListBlock label={t.usageNotFor} items={[t.buttonUsageNotFor]} />
+        </article>
+      </section>
+
+      <section className="space-y-4">
         <h3 className="text-[20px] leading-[26px] font-heading tracking-tight">{t.lockedHeading}</h3>
         <div className="space-y-12">
           {lockedSystem.locks.map((lock) => (

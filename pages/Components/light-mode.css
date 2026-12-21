@@ -642,7 +642,7 @@ html.light [data-light-ready] .hover-seedance::after {
 /* 2. .hover-poster: framed poster. Dark = --tv-shadow-poster (top specular rim, hairline, short drop).
    Light = #FFFFFF surface with --tv-shadow-poster (whisper drop plus a 0.5px hairline).
    Rest art is a vertical wash from #FFFFFF to #F2F2F2. Hover fades that wash to solid #FFFFFF,
-   lifts a short two-step shadow, and darkens the rim. */
+   lifts --tv-shadow-md, and darkens the rim. */
 html.light [data-light-ready] .hover-poster {
   background: #FFFFFF;
   box-shadow: var(--tv-shadow-poster);
@@ -733,9 +733,7 @@ html.light [data-light-ready] .hf-tile {
 
   html.light [data-light-ready] .hover-poster:hover {
     background: #FFFFFF;
-    box-shadow:
-      0 4px 12px rgba(0, 0, 0, 0.07),
-      0 1px 2px rgba(0, 0, 0, 0.05);
+    box-shadow: var(--tv-shadow-md, 0 4px 12px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05));
   }
   html.light [data-light-ready] .hover-poster:hover .art {
     background: #FFFFFF;

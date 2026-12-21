@@ -4,6 +4,22 @@ From the contract: This contract itself is not locked yet. Shawn will review fir
 
 This chapter copies `whenToUse`, `never`, and `notFor` so an agent can read them. The Rules page stays hidden. This chapter does not change the contract. The contract stores the same sentences in Chinese.
 
+## Button usage
+
+Status: `chosen`. Id: `button-usage`. This entry is a site rule. It is not a contract lock.
+
+### When to use
+
+Everyday primary actions use the high-contrast neutral button `cta-white`: white fill with dark text in dark mode, and `#0A0A0A` fill with `#FFFFFF` text in light mode. This keeps the interface restrained and stops the control from competing with content.
+
+### Never
+
+- Do not use the brand purple button `cta-primary` (`#731DFB`) as the default main button on every page or every module.
+
+### Not for
+
+- Brand purple `cta-primary` is only for a truly important, core conversion, or highest-priority action.
+
 ## Banner arrow
 
 Status: `locked`. Id: `banner-arrow`.

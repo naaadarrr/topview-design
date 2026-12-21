@@ -79,7 +79,7 @@ export const AGENT_SECTIONS: readonly AgentSection[] = [
   {
     id: 'shadow',
     title: 'Shadow',
-    summary: 'Shadow sets `--tv-shadow-sm` and `--tv-shadow-poster` for restrained card elevation.',
+    summary: 'Shadow sets `--tv-shadow-sm`, `--tv-shadow-md`, and `--tv-shadow-poster` for restrained card elevation.',
     hash: '#shadow',
     pageId: 'shadow',
     file: 'shadow.md',
@@ -227,7 +227,7 @@ export const AGENT_SECTIONS: readonly AgentSection[] = [
     id: 'rules',
     title: 'Rules',
     summary:
-      'Rules copies whenToUse, never, and notFor from the contract. The Rules page stays hidden. This file does not change the contract.',
+      'Rules copies whenToUse, never, and notFor from the contract, and records everyday white primary buttons with restrained brand purple. The Rules page stays hidden. This file does not change the contract.',
     hash: '#components-rules',
     pageId: 'components-rules',
     file: 'rules.md',

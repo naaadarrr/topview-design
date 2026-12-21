@@ -204,7 +204,7 @@ const Foundations: React.FC<FoundationsProps> = ({ language, section }) => {
                 </span>
                 <span className="space-value shadow-value">{item.dark}</span>
                 <span className="space-value shadow-value">{item.light}</span>
-                <span className="space-where">{item.tv === '--tv-shadow-poster' ? sh.usePoster : sh.useSm}</span>
+                <span className="space-where">{item.tv === '--tv-shadow-poster' ? sh.usePoster : item.tv === '--tv-shadow-md' ? sh.useMd : sh.useSm}</span>
               </div>
             ))}
           </div>
