@@ -21,7 +21,7 @@ const Home: React.FC<HomeProps> = ({ language, onHome }) => (
     <div className="home-hero">
       <div className="home-copy">
         <h1 className="home-title font-sans">
-          The design system
+          Design system
           <br />
           behind Topview
         </h1>
