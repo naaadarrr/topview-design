@@ -35,7 +35,7 @@ const Home: React.FC<HomeProps> = ({ language, onHome }) => (
       <div className="home-actions">
         <div className="home-ctas">
           <a
-            className="product-cta cta-primary size-h40"
+            className="product-cta cta-white"
             href="#working-with-ai"
             onMouseEnter={prefetchWorkingWithAi}
             onFocus={prefetchWorkingWithAi}
@@ -43,7 +43,7 @@ const Home: React.FC<HomeProps> = ({ language, onHome }) => (
             Get started
           </a>
           <a
-            className="product-button board-type ghost-board"
+            className="product-button board-type neutral-board"
             href="#components-controls"
             onMouseEnter={prefetchComponentsPage}
             onFocus={prefetchComponentsPage}

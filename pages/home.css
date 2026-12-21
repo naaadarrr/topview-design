@@ -49,7 +49,7 @@ html.dark .home-page {
   margin: 0;
   max-width: 16ch;
   font-family: var(--tv-font-sans);
-  font-size: clamp(34px, 5vw, 52px);
+  font-size: clamp(42px, 5.5vw, 64px);
   line-height: 1.14;
   font-weight: 500;
   letter-spacing: -0.03em;
@@ -64,9 +64,9 @@ html.dark .home-title {
 
 .home-subtitle {
   margin: 0;
-  max-width: 28rem;
+  max-width: 32rem;
   font-family: var(--tv-font-sans);
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.5;
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -94,8 +94,8 @@ html.dark .home-subtitle {
   justify-content: center;
 }
 
-.home-page .product-cta.cta-primary.size-h40,
-.home-page .product-button.ghost-board {
+.home-page .product-cta.cta-white,
+.home-page .product-button.neutral-board {
   height: 40px;
   border-radius: var(--tv-radius-02);
   padding: 0 16px;
@@ -106,42 +106,77 @@ html.dark .home-subtitle {
   text-decoration: none;
 }
 
-.home-page .product-cta.cta-primary.size-h40 {
-  background-color: var(--tv-color-brand);
+.home-page .product-cta.cta-white {
+  background-color: #ffffff;
   background-image: none;
-  color: #ffffff;
+  color: #0a0a0a;
+  box-shadow:
+    inset 0 1px 0 0 #fff,
+    inset 0 -1px 0 0 #c4c4c4;
 }
 
-.home-page .product-cta.cta-primary.size-h40:hover {
-  background-color: var(--tv-color-brand-hover);
-  background-image: none;
+.home-page .product-cta.cta-white:hover {
+  background-color: #ffffff;
 }
 
-.home-page .product-cta.cta-primary.size-h40:active {
-  background-color: var(--tv-color-brand-pressed);
-  background-image: none;
+.home-page .product-cta.cta-white:active {
+  background-color: rgba(255, 255, 255, 0.86);
 }
 
-.home-page .product-cta.cta-primary.size-h40:focus-visible,
-.home-page .product-button.ghost-board:focus-visible {
-  outline: 2px solid var(--tv-color-brand);
+.home-page .product-cta.cta-white:focus-visible,
+.home-page .product-button.neutral-board:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
   outline-offset: 2px;
 }
 
-html.dark .home-page .product-button.ghost-board {
+html.light .home-page .product-cta.cta-white {
+  background-color: #0a0a0a;
   color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 0 #000000;
 }
 
-html.dark .home-page .product-button.ghost-board:hover {
-  background: rgba(255, 255, 255, 0.05);
+html.light .home-page .product-cta.cta-white:hover {
+  background-color: var(--tv-color-text-secondary);
 }
 
-html.light .home-page .product-button.ghost-board {
+html.light .home-page .product-cta.cta-white:active {
+  background-color: #0a0a0a;
+}
+
+html.light .home-page .product-cta.cta-white:focus-visible,
+html.light .home-page .product-button.neutral-board:focus-visible {
+  outline-color: var(--tv-color-brand);
+}
+
+.home-page .product-button.neutral-board {
+  background: var(--tv-color-surface-raised);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 0 #454547,
+    inset 0 -1px 0 0 #202020,
+    inset 0 0 0 1px var(--tv-color-border-subtle);
+}
+
+.home-page .product-button.neutral-board:hover {
+  background: var(--tv-color-fill);
+}
+
+html.light .home-page .product-button.neutral-board {
+  background: var(--tv-color-fill);
   color: var(--tv-color-text);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.09);
 }
 
-html.light .home-page .product-button.ghost-board:hover {
-  background: rgba(0, 0, 0, 0.05);
+html.light .home-page .product-button.neutral-board:hover {
+  background: #e6e6e6;
+}
+
+html.light .home-page .product-button.neutral-board:active {
+  background: #dddddd;
 }
 
 .home-compat {
@@ -154,8 +189,8 @@ html.light .home-page .product-button.ghost-board:hover {
 .home-compat-caption {
   margin: 0;
   font-family: var(--tv-font-sans);
-  font-size: var(--tv-text-small-size);
-  line-height: var(--tv-text-small-line-height);
+  font-size: 13px;
+  line-height: 1.4;
   letter-spacing: 0;
   font-weight: var(--tv-text-small-weight);
   text-align: center;
@@ -175,14 +210,14 @@ html.dark .home-compat-caption {
 
 .home-compat-icon {
   display: inline-flex;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 .home-compat-icon svg {
   display: block;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 .home-compat-icon-mono {
@@ -191,12 +226,6 @@ html.dark .home-compat-caption {
 
 html.dark .home-compat-icon-mono {
   color: #ffffff;
-}
-
-@media (max-width: 720px) {
-  .home-subtitle {
-    font-size: 15px;
-  }
 }
 
 @media (max-width: 480px) {
