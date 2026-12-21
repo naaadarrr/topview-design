@@ -44,6 +44,8 @@ Four cards, named by type: Frost (`.hover-seedance`), Poster (`.hover-poster`), 
 
 Frost takes its fill and blur from `.material-frost` (copy registry/material.css too). Glass, Poster, and Flat do not use the material.
 
+Poster resting elevation is `--tv-shadow-poster`. Dark is `inset 0 1px 0 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 8px 0 rgba(0, 0, 0, 0.36)`. Light is `0 1px 2px 0 rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(0, 0, 0, 0.08)`. Light fill is `#FFFFFF`.
+
 The hover page is https://topview-design.vercel.app/#components-overlays/overlays-hover-card.
 
 The source is https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/hover.css.
@@ -242,7 +244,7 @@ Under `html.light` and a `[data-light-ready]` ancestor, `tokens/generated/tokens
 Copied from `pages/Components/light-mode.css`. Class names below are style hooks. The visible type names stay Frost, Poster, Flat, and Glass.
 
 - Frost (`.hover-seedance`) resting fill is `rgba(238, 238, 238, 0.76)`.
-- Poster (`.hover-poster`) resting fill is `--surface`. The art gradient runs `--surface` to `--surface-raised`.
+- Poster (`.hover-poster`) resting fill is `#FFFFFF`. The art gradient runs `#FFFFFF` to `--surface-raised`. Resting elevation is `--tv-shadow-poster`: `0 1px 2px 0 rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(0, 0, 0, 0.08)`.
 - Flat (`.hover-quickstart`) resting fill is `--fill`.
 - Glass (`.hf-tile`) resting fill is `rgba(207, 207, 207, 0.62)`, with `blur(6px) saturate(1.2)`.
 - Popover and modal panels use `--surface`. The popover stage uses `--surface-raised`.

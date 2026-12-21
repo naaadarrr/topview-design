@@ -639,27 +639,18 @@ html.light [data-light-ready] .hover-seedance::after {
   background: #FFFFFF;
 }
 
-/* 2. .hover-poster: framed poster. Dark = dimensional top/bottom bevel, vertical art gradient, thin rim;
-   hover strengthens the rim and lifts the shadow.
-   Light = white frame with a soft lift, art in a light vertical gray gradient (#FAFAFA -> #F5F5F5 -> #E5E5E5),
-   fine gray rim with a white top edge; hover deepens the rim to --border-strong and lifts further. */
+/* 2. .hover-poster: framed poster. Dark = --tv-shadow-poster (top specular rim, hairline, short drop).
+   Light = #FFFFFF surface with --tv-shadow-poster (whisper drop plus a 0.5px hairline). */
 html.light [data-light-ready] .hover-poster {
-  background: var(--surface);
-  box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    inset 0 -1px 0 var(--border-subtle),
-    0 1px 2px rgba(0, 0, 0, 0.05),
-    0 10px 24px rgba(0, 0, 0, 0.07);
+  background: #FFFFFF;
+  box-shadow: var(--tv-shadow-poster);
 }
 /* Clean light poster: the art stays near white and only eases to --surface-raised at the bottom, no gray band. */
 html.light [data-light-ready] .hover-poster .art {
-  background: linear-gradient(180deg, var(--surface) 0%, var(--surface) 55%, var(--surface-raised) 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 55%, var(--surface-raised) 100%);
 }
 html.light [data-light-ready] .hover-poster .edge {
-  box-shadow:
-    inset 0 0 0 1px var(--border-subtle),
-    inset 0 1px 0 #FFFFFF,
-    inset 0 -1px 0 rgba(209, 213, 220, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 
 /* 3. .hover-quickstart: calm flat base, no resting bevel. Dark = #090A0A (deepest of the four);
@@ -730,16 +721,11 @@ html.light [data-light-ready] .hf-tile {
 
   html.light [data-light-ready] .hover-poster:hover {
     box-shadow:
-      inset 0 1px 0 #FFFFFF,
-      inset 0 -1px 0 var(--border-strong),
-      0 1px 2px rgba(0, 0, 0, 0.06),
-      0 14px 32px -6px rgba(0, 0, 0, 0.12);
+      0 1px 2px 0 rgba(0, 0, 0, 0.06),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.12);
   }
   html.light [data-light-ready] .hover-poster:hover .edge {
-    box-shadow:
-      inset 0 0 0 1px var(--border-strong),
-      inset 0 1px 0 #FFFFFF,
-      inset 0 -1px 0 var(--border-strong);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
   }
 
   html.light [data-light-ready] .hover-quickstart:hover .edge {

@@ -5,7 +5,7 @@
   "notes": [
     "Copy these values. Do not invent a value.",
     "Only color has two tiers: primitive (--tv-primitive-*) then semantic (--tv-color-*).",
-    "Dark is the default. On the spec site, light gray roles apply under html.light [data-light-ready]; light frost applies under html.light.",
+    "Dark is the default. On the spec site, light gray roles and light shadow tokens apply under html.light [data-light-ready]; light frost applies under html.light.",
     "legacy lists the older unprefixed name that still works on the spec site."
   ],
   "files": {
@@ -732,6 +732,30 @@
       "whenToUse": "Pill. Segment option, segment track, switch, badge.",
       "notFor": "No semantic radius aliases.",
       "status": "locked"
+    },
+    {
+      "name": "--tv-shadow-sm",
+      "group": "shadow",
+      "type": "shadow",
+      "dark": "inset 0 1px 0 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 8px 0 rgba(0, 0, 0, 0.36)",
+      "legacy": "--shadow-sm",
+      "light": "0 1px 2px 0 rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(0, 0, 0, 0.08)",
+      "lightScope": "light-ready",
+      "whenToUse": "Restrained elevation: a hairline rim plus a short drop. Dark keeps a top specular rim.",
+      "notFor": "Not a glass bevel, and not a 24px blur.",
+      "status": "chosen"
+    },
+    {
+      "name": "--tv-shadow-poster",
+      "group": "shadow",
+      "type": "shadow",
+      "dark": "inset 0 1px 0 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 8px 0 rgba(0, 0, 0, 0.36)",
+      "legacy": "--shadow-poster",
+      "light": "0 1px 2px 0 rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(0, 0, 0, 0.08)",
+      "lightScope": "light-ready",
+      "whenToUse": "Poster material card. Same restrained stack as --tv-shadow-sm.",
+      "notFor": "Not Frost, Flat, or Glass.",
+      "status": "chosen"
     },
     {
       "name": "--tv-dur-fast",
