@@ -65,8 +65,9 @@ From `pages/Components/light-mode.css`:
 - The panel fill is `--surface`. Text is `--text`. The dark bottom glow is hidden.
 - The panel shadow is `0 1px 2px rgba(0, 0, 0, 0.06), 0 20px 48px -8px rgba(0, 0, 0, 0.16)`.
 - The 1px edge (`::after`) is `--border-subtle`.
-- The close icon is `--text-muted`. Hover fill is `rgba(0, 0, 0, 0.06)` and the icon is `--text`.
+- The close icon is `--text-muted`. Hover fill is `rgba(0, 0, 0, 0.06)` and the icon is `--text`. Close focus outline is `--topview-purple`.
 - Hovered and selected row body text is `color-mix(in srgb, var(--text-muted) 70%, var(--text))`.
+- These panel, close, and focus rules are copied into `registry/modal.css`.
 
 ## Example
 

@@ -254,3 +254,100 @@
     transition: none;
   }
 }
+
+/* Light mode. Copied from pages/Components/button-inventory.css and
+   pages/Components/light-mode.css. Hex fallbacks are the light Gray roles
+   so a product repo can render these rules under html.light before it
+   defines the tokens. Primary purple and danger red keep their fills.
+   White inverts to #0A0A0A so it does not vanish on #FFFFFF. */
+html.light .product-button {
+  color: var(--text, #0A0A0A);
+}
+html.light .product-cta:focus-visible {
+  outline-color: var(--topview-purple, #731DFB);
+}
+html.light .product-cta.cta-white {
+  background-color: #0A0A0A;
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 0 #000000;
+}
+html.light .product-cta.cta-white:hover {
+  background-color: #171717;
+}
+html.light .product-cta.cta-white:active {
+  background-color: #0A0A0A;
+}
+html.light .product-button.neutral-board {
+  background: #EFEFEF;
+  color: var(--text, #0A0A0A);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.09);
+}
+html.light .product-button.neutral-board:hover {
+  background: #E6E6E6;
+}
+html.light .product-button.neutral-board:active {
+  background: #DDDDDD;
+}
+html.light .product-button.neutral-board:focus-visible {
+  outline: 2px solid var(--topview-purple, #731DFB);
+  outline-offset: 2px;
+}
+html.light .cancel-board {
+  --rim-top: 0.2;
+  --rim-bot: 0.14;
+  color: var(--text, #0A0A0A);
+}
+html.light .cancel-board::before {
+  background: linear-gradient(180deg, rgba(0, 0, 0, var(--rim-top)), rgba(0, 0, 0, var(--rim-bot)) 60%);
+}
+html.light .cancel-board:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+html.light .cancel-board:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--topview-purple, #731DFB);
+}
+html.light .product-button.ghost-board {
+  color: var(--text, #0A0A0A);
+}
+html.light .product-button.ghost-board:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+html.light .product-button.ghost-board:focus-visible {
+  outline: 2px solid var(--topview-purple, #731DFB);
+  outline-offset: 2px;
+}
+html.light .product-button.danger-board {
+  color: #FFFFFF;
+}
+html.light .product-button.danger-board:focus-visible {
+  box-shadow:
+    inset 0 1px 0 0 #f87171,
+    inset 0 -1px 0 0 #c32222,
+    0 0 0 2px var(--surface, #FFFFFF),
+    0 0 0 4px var(--tv-danger-ink, #DC2626);
+}
+html.light .product-button.auth-link {
+  color: var(--text, #0A0A0A);
+}
+html.light .product-button:disabled,
+html.light .product-cta:disabled,
+html.light .cancel-board:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+html.light .product-cta.cta-primary.tour-ink,
+html.light .product-cta.cta-primary.tour-ink:hover,
+html.light .product-cta.cta-primary.tour-ink:active {
+  background-color: #0A0A0A;
+  background-image: none;
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.32);
+}
+html.light .product-cta.cta-primary.tour-ink:focus-visible {
+  outline-color: var(--topview-purple, #731DFB);
+}

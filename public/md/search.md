@@ -48,10 +48,13 @@ The shortcut chip is 22px tall, padding `0 5px`, radius `--radius-01` (6px), fil
 
 Under `html.light` and a `[data-light-ready]` ancestor, `tokens/generated/tokens.css` (imported by `index.css`) switches the `--tv-color-*` variables (and their legacy short-name aliases) to the light hexes in the Color role table.
 
-From `pages/Components/light-mode.css`:
+From `pages/Components/light-mode.css` and `pages/Components/search-field.css`:
 
-- Fill is `--surface`. Hover and focus keep `--surface`.
+- Border is transparent. Fill is `--surface`. Background image is none. Backdrop filter is none.
+- Resting shadow is `inset 0 1px 0 #FFFFFF, inset 0 -1px 0 var(--border-subtle), 0 1px 2px rgba(0, 0, 0, 0.05), 0 10px 24px rgba(0, 0, 0, 0.07)`.
+- Hover and focus keep `--surface` and a transparent border.
 - `::before` is `linear-gradient(180deg, var(--surface) 0%, var(--surface) 55%, var(--surface-raised) 100%)`.
+- `::after` background is none. Its shadow is `inset 0 0 0 1px var(--border-subtle), inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(209, 213, 220, 0.6)`.
 - Text is `--text`. Placeholder, icon, and shortcut text are `--text-muted`.
 - The shortcut chip fill is `--surface`, with an inset 1px `--border-subtle` shadow.
 

@@ -46,8 +46,8 @@ Under `html.light` and a `[data-light-ready]` ancestor, `tokens/generated/tokens
 
 From `pages/Components/light-mode.css`:
 
-- Border is `rgba(0, 0, 0, 0.06)`. Fill is `--fill`. The dark bottom glow (`::before`) is hidden.
-- Focus keeps that same fill.
+- Border is `rgba(0, 0, 0, 0.06)`. Fill is `--fill`. Shadow is none. The dark bottom glow (`::before`) is hidden.
+- Focus keeps that same fill and the same faint edge.
 - Text is `--text`. Placeholder is `--text-muted`.
 
 ## Example

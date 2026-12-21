@@ -167,3 +167,31 @@
   .tv-modal-backdrop { animation: none; }
   .tv-modal-close { transition: none; }
 }
+
+/* Light mode. Copied from pages/Components/light-mode.css.
+   Hex fallbacks are the light Gray roles. */
+html.light .tv-modal-panel {
+  background-image: none;
+  background-color: var(--surface, #FFFFFF);
+  color: var(--text, #0A0A0A);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 20px 48px -8px rgba(0, 0, 0, 0.16);
+}
+html.light .tv-modal-panel::before {
+  display: none;
+}
+html.light .tv-modal-panel::after {
+  background: var(--border-subtle, #E5E5E5);
+}
+html.light .tv-modal-title {
+  color: var(--text, #0A0A0A);
+}
+html.light .tv-modal-close {
+  color: var(--text-muted, #737373);
+}
+html.light .tv-modal-close:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text, #0A0A0A);
+}
+html.light .tv-modal-close:focus-visible {
+  outline-color: var(--topview-purple, #731DFB);
+}
