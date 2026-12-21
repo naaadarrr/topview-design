@@ -55,6 +55,12 @@ Space grows from inside an element out to page modules.
 [Radius](https://topview-design.vercel.app/md/radius.md) sets `--radius-00` through `--radius-06` and `--radius-pill`.
 The tooltip specimen is `--radius-02` (8px). Menu item is `--radius-02` (8px). Segment track and option are `--radius-pill`. The toast specimen is `--radius-05` (16px). Switch and badge use `--radius-pill`. Sheet stays pending.
 
+### Shadow
+
+[Shadow](https://topview-design.vercel.app/md/shadow.md) sets `--tv-shadow-sm` and `--tv-shadow-poster`.
+Poster reads `--tv-shadow-poster`. Light Poster fill is `#FFFFFF`.
+Do not invent a heavier drop.
+
 ### Typography
 
 [Typography](https://topview-design.vercel.app/md/typography.md) sets Darker Grotesque for titles and Instrument Sans for the text-style table.

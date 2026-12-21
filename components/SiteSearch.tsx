@@ -74,6 +74,8 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ language, onNavigate }) => {
           return sidebar.spacing;
         case 'radius':
           return sidebar.radius;
+        case 'shadow':
+          return sidebar.shadow;
         case 'typography':
           return sidebar.typography;
         case 'motion':

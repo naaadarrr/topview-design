@@ -42,6 +42,9 @@
   --radius-tv-05: var(--tv-radius-05);
   --radius-tv-06: var(--tv-radius-06);
   --radius-tv-pill: var(--tv-radius-pill);
+  /* Shadow */
+  --shadow-tv-sm: var(--tv-shadow-sm);
+  --shadow-tv-poster: var(--tv-shadow-poster);
   /* Motion */
   --ease-tv-fast: var(--tv-ease-fast);
   --ease-tv-enter: var(--tv-ease-enter);
