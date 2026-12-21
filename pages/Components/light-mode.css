@@ -655,14 +655,15 @@ html.light [data-light-ready] .hover-poster .edge {
 
 /* 3. .hover-quickstart: calm flat base, no resting bevel. Dark = #090A0A (deepest of the four);
    hover draws a thin rim, a soft glow rises from the bottom center and a 1px highlight line runs along the bottom.
-   Light = calm flat #FFFFFF, with a fine --border-subtle 1px rim at rest and box-shadow none.
-   Hover keeps the same three cues, translated: the rim deepens to --border-strong, a soft gray glow (rgb 115 115 115)
-   from the bottom center, and a soft gray bottom line. Fill stays #FFFFFF so hover remains readable. */
+   Light = calm flat --fill #F5F5F5, with a fine --border-subtle 1px rim at rest and box-shadow none.
+   --fill stays apart from --surface #FFFFFF so the hover bottom glow can read as pure white.
+   Hover keeps the same three cues: the rim deepens to --border-strong, a pure white glow rises
+   from the bottom center, and a white bottom line runs along the floor. Fill stays --fill. */
 html.light [data-light-ready] .hover-quickstart,
 html.light [data-light-ready] .hover-quickstart .media,
 html.light [data-light-ready] .hover-quickstart:hover,
 html.light [data-light-ready] .hover-quickstart:hover .media {
-  background: #FFFFFF;
+  background: var(--fill);
 }
 html.light [data-light-ready] .hover-quickstart {
   box-shadow: none;
@@ -672,11 +673,11 @@ html.light [data-light-ready] .hover-quickstart .edge {
 }
 html.light [data-light-ready] .hover-quickstart .glow {
   background:
-    radial-gradient(ellipse 90% 80% at 50% 100%, rgba(115, 115, 115, 0.14), rgba(115, 115, 115, 0) 62%),
-    radial-gradient(120% 18% at 50% 100%, rgba(115, 115, 115, 0.12) 0%, rgba(115, 115, 115, 0.04) 40%, rgba(115, 115, 115, 0) 100%);
+    radial-gradient(ellipse 90% 80% at 50% 100%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0) 62%),
+    radial-gradient(120% 18% at 50% 100%, #FFFFFF 0%, rgba(255, 255, 255, 0.55) 40%, rgba(255, 255, 255, 0) 100%);
 }
 html.light [data-light-ready] .hover-quickstart .floor {
-  background: linear-gradient(to right, rgba(115, 115, 115, 0), rgba(115, 115, 115, 0.38), rgba(115, 115, 115, 0));
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), #FFFFFF, rgba(255, 255, 255, 0));
 }
 
 /* 4. .hf-tile. Dark glass, kept as the model:
