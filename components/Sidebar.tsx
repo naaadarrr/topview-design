@@ -1,6 +1,11 @@
-import React, { useEffect, useRef } from 'react';
-import { FLAT_JUHUO_NAV_PAGES, FLAT_NAV_PAGES } from '../constants';
+import React, { useEffect, useMemo, useRef } from 'react';
+import { COMPONENT_SIDEBAR_ENTRIES, FLAT_JUHUO_NAV_PAGES, FLAT_NAV_PAGES } from '../constants';
+import { AGENT_SECTIONS } from '../agent/sections';
+import { assembleBrowserInventory } from '../agent/component-inventory';
+import registry from '../public/r/registry.json';
+import tokensCatalog from '../agent/tokens-catalog.json';
 import { Language, translations } from '../translations';
+import './sidebar.css';
 
 type BrandLine = 'topview' | 'juhuo';
 
@@ -38,6 +43,21 @@ const Sidebar: React.FC<SidebarProps> = ({
   const c = translations[language].components;
   const navItems = brandLine === 'juhuo' ? FLAT_JUHUO_NAV_PAGES : FLAT_NAV_PAGES;
   const navRef = useRef<HTMLElement>(null);
+  const inventory = useMemo(
+    () =>
+      assembleBrowserInventory({
+        sidebarEntries: COMPONENT_SIDEBAR_ENTRIES,
+        registryItems: registry.items,
+        tokens: tokensCatalog.tokens,
+        agentChapterCount: AGENT_SECTIONS.length,
+        navPages: FLAT_NAV_PAGES,
+      }),
+    [],
+  );
+  const registryIds = useMemo(
+    () => new Set(inventory.components.filter((item) => item.installable).map((item) => item.id)),
+    [inventory.components],
+  );
 
   useEffect(() => {
     const nav = navRef.current;
@@ -91,7 +111,14 @@ const Sidebar: React.FC<SidebarProps> = ({
             return (
               <div key={item.id} className="nav-group flex flex-col">
                 <p className="nav-group-label font-sans px-3 py-1 text-[16px] leading-[22px]">
-                  {getLabel(item.id, item.label)}
+                  <span>{getLabel(item.id, item.label)}</span>
+                  <span className="nav-group-count">
+                    {item.id === 'foundations'
+                      ? inventory.foundationsGroupCount
+                      : item.id === 'components'
+                        ? inventory.componentCount
+                        : (item.children ?? []).filter((page) => !page.heading).length}
+                  </span>
                 </p>
                 {(item.children ?? []).map((page) => {
                   if (page.heading) {
@@ -119,7 +146,8 @@ const Sidebar: React.FC<SidebarProps> = ({
                         isActive ? 'is-active' : ''
                       }`}
                     >
-                      {getLabel(page.id, page.label)}
+                      <span className="nav-page-label">{getLabel(page.id, page.label)}</span>
+                      {registryIds.has(page.id) ? <span className="nav-registry-pill">Registry</span> : null}
                     </button>
                   );
                 })}

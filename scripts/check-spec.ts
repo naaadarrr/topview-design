@@ -3,10 +3,21 @@
  * follow the specimen source. Does not change contracts/locked-system.json.
  * Run: node --experimental-strip-types scripts/check-spec.ts
  */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AGENT_SECTIONS } from '../agent/sections.ts';
+import {
+  COMPONENT_DOC_MAP,
+  GUIDANCE_SECTIONS,
+  buildComponentInventory,
+  extractDocScope,
+  extractGuidanceBody,
+  matchRegistryItem,
+  parseComponentSidebarEntries,
+  parseNavPagesForCounts,
+  sidebarComponents,
+} from '../agent/component-inventory.ts';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 
@@ -132,7 +143,7 @@ for (const lock of contract.locks) {
 }
 
 const registry = JSON.parse(read('registry.json')) as { items: { name: string; files: { path: string }[] }[] };
-const published = JSON.parse(read('public/r/registry.json')) as { items: { name: string }[] };
+const published = JSON.parse(read('public/r/registry.json')) as { items: { name: string; title?: string }[] };
 const names = registry.items.map((item) => item.name);
 const publishedNames = published.items.map((item) => item.name);
 if (names.join() !== publishedNames.join()) {
@@ -156,6 +167,62 @@ if (!read('registry/hover.css').includes('.hover-seedance') || !read('registry/h
 }
 if (!read('translations.ts').includes('frostTitle: "Frost"')) {
   throw new Error('English hover label is no longer Frost');
+}
+
+const constantsSource = read('constants.tsx');
+const sidebarEntries = parseComponentSidebarEntries(constantsSource);
+const listedComponents = sidebarComponents(sidebarEntries);
+const markdownByFile: Record<string, string> = {};
+for (const file of readdirSync(join(ROOT, 'public/md'))) {
+  if (file.endsWith('.md')) markdownByFile[file] = read(`public/md/${file}`);
+}
+const tokensCatalog = JSON.parse(read('agent/tokens-catalog.json')) as {
+  tokens: { name: string; group: string; status?: string }[];
+};
+const componentInventory = buildComponentInventory({
+  sidebarEntries,
+  registryItems: published.items,
+  markdownByFile,
+  tokens: tokensCatalog.tokens,
+  agentChapterCount: AGENT_SECTIONS.length,
+  navPages: parseNavPagesForCounts(constantsSource),
+});
+
+for (const component of listedComponents) {
+  const map = COMPONENT_DOC_MAP[component.id];
+  if (!map) throw new Error(`sidebar component ${component.id} has no markdown mapping`);
+  const markdown = markdownByFile[map.file];
+  if (!markdown) throw new Error(`${component.label} maps to missing ${map.file}`);
+  const scope = extractDocScope(markdown, map.heading);
+  if (scope == null) {
+    throw new Error(`${component.label} maps to missing heading ${map.heading} in ${map.file}`);
+  }
+  const nested = map.heading != null;
+  for (const section of GUIDANCE_SECTIONS) {
+    if (extractGuidanceBody(scope, section, nested) == null) {
+      throw new Error(`${component.label} is missing ${section} in ${map.file}`);
+    }
+  }
+}
+
+for (const item of published.items) {
+  if (!matchRegistryItem(item, listedComponents)) {
+    throw new Error(`registry item ${item.name} does not map to a sidebar component`);
+  }
+}
+
+if (componentInventory.registryCount + componentInventory.specimenCount !== componentInventory.componentCount) {
+  throw new Error(
+    `Registry ${componentInventory.registryCount} + Specimen ${componentInventory.specimenCount} !== Components ${componentInventory.componentCount}`,
+  );
+}
+if (componentInventory.guidanceRecorded + componentInventory.guidancePending !== componentInventory.componentCount * GUIDANCE_SECTIONS.length) {
+  throw new Error(
+    `recorded ${componentInventory.guidanceRecorded} + pending ${componentInventory.guidancePending} !== ${componentInventory.componentCount} × ${GUIDANCE_SECTIONS.length}`,
+  );
+}
+if (componentInventory.tokens.locked + componentInventory.tokens.chosen + componentInventory.tokens.primitives + componentInventory.tokens.draft !== componentInventory.tokens.total) {
+  throw new Error('token locked/chosen/primitive/draft counts do not add up to the catalog total');
 }
 
 console.log('spec checks ok');
