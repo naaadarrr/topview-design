@@ -90,6 +90,7 @@ A switch takes effect as soon as it is flipped.
 ### Buttons
 
 [Buttons](https://topview-design.vercel.app/md/buttons.md) lists 7 variants: primary, white, neutral, outline, ghost, danger, and link.
+All variants use Instrument Sans. The face is `--tv-font-sans`, with fallbacks `"Instrument Sans", ui-sans-serif, system-ui, sans-serif`.
 The unsized primary specimen is 39px tall. Sized primary heights are 28, 32, 36, 40, and 48. The 28px size uses padding 0 8px (--spacing-03), type 12px / 16px, and weight 500.
 Radius is 8px (`--radius-02`) on those sizes and on white, neutral, outline, ghost, and danger.
 Link uses `--radius-01`, which is 6px.

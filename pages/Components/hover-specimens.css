@@ -1,5 +1,5 @@
 .hoverSpecimens {
-  font-family: Inter, "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--tv-font-sans, "Instrument Sans", ui-sans-serif, system-ui, sans-serif);
 }
 
 .hoverSpecimens .stage {

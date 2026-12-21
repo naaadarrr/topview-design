@@ -69,7 +69,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   padding: var(--spacing-03) var(--spacing-05);
   background: transparent;
   color: #fff;
-  font: inherit;
+  font-family: var(--tv-font-sans, "Instrument Sans", ui-sans-serif, system-ui, sans-serif);
   font-size: 14px;
   line-height: 20px;
   cursor: pointer;
@@ -258,7 +258,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 .overlaySpecimens .date-filter-creator {
   appearance: none;
   border: 0;
-  font-family: inherit;
+  font-family: var(--tv-font-sans, "Instrument Sans", ui-sans-serif, system-ui, sans-serif);
   cursor: pointer;
 }
 .overlaySpecimens .date-filter-op-trigger {
@@ -394,7 +394,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 .overlaySpecimens .date-filter-preset {
   appearance: none;
   border: 0;
-  font-family: inherit;
+  font-family: var(--tv-font-sans, "Instrument Sans", ui-sans-serif, system-ui, sans-serif);
   font-weight: inherit;
   line-height: 1.5;
   cursor: pointer;

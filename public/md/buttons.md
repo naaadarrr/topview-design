@@ -8,6 +8,8 @@ The specimen source is `pages/Components/button-inventory.css` and `registry/but
 
 Button styles in use on the main path, grouped by role.
 
+All variants use Instrument Sans. The face is `--tv-font-sans`, with fallbacks `"Instrument Sans", ui-sans-serif, system-ui, sans-serif`.
+
 ## When to use
 
 Primary is the brand action. Fill is `#731DFB`. Use it for the one main action on a path.
