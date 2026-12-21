@@ -44,6 +44,8 @@ Four cards, named by type: Frost (`.hover-seedance`), Poster (`.hover-poster`), 
 
 Frost takes its fill and blur from `.material-frost` (copy registry/material.css too). Glass, Poster, and Flat do not use the material.
 
+Poster resting elevation is `--tv-shadow-poster`. Dark is `inset 0 1px 0 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 8px 0 rgba(0, 0, 0, 0.36)`. Light is `0 1px 2px 0 rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(0, 0, 0, 0.08)`. Light fill is `#FFFFFF`.
+
 The hover page is https://topview-design.vercel.app/#components-overlays/overlays-hover-card.
 
 The source is https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/hover.css.
@@ -244,7 +246,7 @@ Copied from `pages/Components/light-mode.css`. Class names below are style hooks
 These values are also copied into `registry/hover.css`, `registry/popover.css`, `registry/dropdown-menu.css`, `registry/dialog.css`, `registry/modal.css`, and `registry/button.css`.
 
 - Frost (`.hover-seedance`) resting fill is `rgba(238, 238, 238, 0.76)`. Resting shadow is `inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(0, 0, 0, 0.10), 0 1px 0 rgba(0, 0, 0, 0.04)`. Hover filter is none. Hover shadow is `inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(0, 0, 0, 0.16), 0 1px 0 rgba(0, 0, 0, 0.06)`.
-- Poster (`.hover-poster`) resting fill is `--surface`. Resting shadow is `inset 0 1px 0 #FFFFFF, inset 0 -1px 0 var(--border-subtle), 0 1px 2px rgba(0, 0, 0, 0.05), 0 10px 24px rgba(0, 0, 0, 0.07)`. The art gradient runs `--surface` to `--surface-raised`. The edge is `inset 0 0 0 1px var(--border-subtle), inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(209, 213, 220, 0.6)`. Hover deepens the rim to `--border-strong` and lifts to `0 14px 32px -6px rgba(0, 0, 0, 0.12)`.
+- Poster (`.hover-poster`) resting fill is `#FFFFFF`. The art gradient runs `#FFFFFF` to `--surface-raised`. Resting elevation is `--tv-shadow-poster`: `0 1px 2px 0 rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(0, 0, 0, 0.08)`. The edge is `inset 0 0 0 1px rgba(0, 0, 0, 0.08)`. Hover shadow is `0 1px 2px 0 rgba(0, 0, 0, 0.06), inset 0 0 0 1px rgba(0, 0, 0, 0.12)`. Hover edge is `inset 0 0 0 1px rgba(0, 0, 0, 0.12)`.
 - Flat (`.hover-quickstart`) resting fill is `--fill`. Resting shadow is none. The edge is `inset 0 0 0 1px var(--border-subtle)`. Hover deepens the rim to `--border-strong` with white top and bottom edges. The glow and floor use gray `rgb(115 115 115)`, not white.
 - Glass (`.hf-tile`) resting fill is `rgba(207, 207, 207, 0.62)`, with `blur(6px) saturate(1.2)`. The sheen dies at 50%. Specular edges are white. Hover filter is `brightness(1.08)`.
 - Overlay and toast triggers use `--text`. Their rim is black 20% / 14%. Hover fill is `rgba(0, 0, 0, 0.04)`. Focus ring is `--topview-purple`.

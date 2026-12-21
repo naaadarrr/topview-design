@@ -1,11 +1,11 @@
 import React from 'react';
 import { Language, translations } from '../translations';
-import { RADIUS_SCALE, SPACING_SCALE, radiusPx, spacingPx } from '../constants/foundationTokens';
+import { RADIUS_SCALE, SHADOW_SCALE, SPACING_SCALE, radiusPx, spacingPx } from '../constants/foundationTokens';
 import './foundations-specimens.css';
 
 interface FoundationsProps {
   language: Language;
-  section: 'spacing' | 'radius';
+  section: 'spacing' | 'radius' | 'shadow';
 }
 
 const SectionHeading: React.FC<{ title: string }> = ({ title }) => (
@@ -31,6 +31,7 @@ type RhythmRow = { where: string; token?: string; px?: number; pending?: string 
 const Foundations: React.FC<FoundationsProps> = ({ language, section }) => {
   const s = translations[language].spacing;
   const r = translations[language].radius;
+  const sh = translations[language].shadow;
 
   // Same list as index.css :root. Product names appear only as sources.
   const spacingScale: SpaceToken[] = SPACING_SCALE.map((item) => ({ token: item.token, px: item.px }));
@@ -80,7 +81,7 @@ const Foundations: React.FC<FoundationsProps> = ({ language, section }) => {
   ];
 
   return (
-    <div className="foundationsSpecimens max-w-full text-white space-y-16 pb-40 overflow-x-hidden">
+    <div className="foundationsSpecimens max-w-full text-white space-y-16 pb-40 overflow-x-hidden" data-light-ready={section === 'shadow' ? '' : undefined}>
       {section === 'spacing' ? (
       <section id="spacing" className="fade-in scroll-mt-8 space-y-16">
         <div className="docs-page-head fade-in">
@@ -179,6 +180,51 @@ const Foundations: React.FC<FoundationsProps> = ({ language, section }) => {
           <p className="note mt-4">{s.nestNote}</p>
         </div>
 
+      </section>
+      ) : section === 'shadow' ? (
+      <section id="shadow" className="fade-in scroll-mt-8 space-y-16">
+        <div className="docs-page-head fade-in">
+        <h1 className="site-h1">{sh.title}</h1>
+        <p className="docs-page-line text-white">{sh.pageLine}</p>
+      </div>
+
+        <div>
+          <SectionHeading title={sh.scaleLabel} />
+          <div className="space-table radius-table">
+            <div className="space-table-head shadow-scale-grid">
+              <span>{s.colScaleToken}</span>
+              <span>{sh.colDark}</span>
+              <span>{sh.colLight}</span>
+              <span>{r.colUse}</span>
+            </div>
+            {SHADOW_SCALE.map((item) => (
+              <div key={item.tv} className="space-table-row shadow-scale-grid">
+                <span className="space-token-cell">
+                  <code className="space-token">{item.tv}</code>
+                </span>
+                <span className="space-value shadow-value">{item.dark}</span>
+                <span className="space-value shadow-value">{item.light}</span>
+                <span className="space-where">{item.tv === '--tv-shadow-poster' ? sh.usePoster : sh.useSm}</span>
+              </div>
+            ))}
+          </div>
+          <p className="note mt-4">{sh.scaleNote}</p>
+        </div>
+
+        <div>
+          <SectionHeading title={sh.specimenLabel} />
+          <div className="stage shadow-stage">
+            <div className="shadow-specimen-row">
+              {SHADOW_SCALE.map((item) => (
+                <div key={item.tv} className="shadow-specimen">
+                  <div className="shadow-card" style={{ boxShadow: `var(${item.tv})` }} />
+                  <code className="space-token">{item.tv}</code>
+                </div>
+              ))}
+            </div>
+          </div>
+          <p className="note mt-4">{sh.specimenNote}</p>
+        </div>
       </section>
       ) : (
       <section id="radius" className="fade-in scroll-mt-8 space-y-16">

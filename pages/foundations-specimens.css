@@ -38,6 +38,47 @@
   grid-template-columns: minmax(120px, 0.7fr) minmax(150px, 0.8fr) minmax(220px, 1.6fr);
 }
 
+.foundationsSpecimens .shadow-scale-grid {
+  grid-template-columns: minmax(160px, 0.8fr) minmax(220px, 1.4fr) minmax(220px, 1.4fr) minmax(140px, 0.8fr);
+}
+
+.foundationsSpecimens .shadow-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: normal;
+}
+
+.foundationsSpecimens .shadow-stage {
+  align-items: center;
+}
+
+.foundationsSpecimens .shadow-specimen-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: center;
+  width: 100%;
+}
+
+.foundationsSpecimens .shadow-specimen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.foundationsSpecimens .shadow-card {
+  width: 160px;
+  height: 96px;
+  border-radius: var(--radius-05);
+  background: var(--surface);
+}
+
+html.light [data-light-ready] .foundationsSpecimens .shadow-card {
+  background: #FFFFFF;
+}
+
 .foundationsSpecimens .gray-role-grid {
   grid-template-columns: minmax(168px, 0.9fr) minmax(220px, 1.4fr) minmax(220px, 1fr) minmax(220px, 1fr);
   min-width: 900px;

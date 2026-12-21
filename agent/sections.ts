@@ -10,6 +10,7 @@ export type AgentSectionId =
   | 'color'
   | 'spacing'
   | 'radius'
+  | 'shadow'
   | 'typography'
   | 'glass'
   | 'motion'
@@ -74,6 +75,14 @@ export const AGENT_SECTIONS: readonly AgentSection[] = [
     hash: '#radius',
     pageId: 'radius',
     file: 'radius.md',
+  },
+  {
+    id: 'shadow',
+    title: 'Shadow',
+    summary: 'Shadow sets `--tv-shadow-sm` and `--tv-shadow-poster` for restrained card elevation.',
+    hash: '#shadow',
+    pageId: 'shadow',
+    file: 'shadow.md',
   },
   {
     id: 'typography',
@@ -231,6 +240,7 @@ export const LLMS_FOUNDATION_IDS: readonly AgentSectionId[] = [
   'color',
   'spacing',
   'radius',
+  'shadow',
   'typography',
   'glass',
   'motion',

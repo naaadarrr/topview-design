@@ -78,20 +78,18 @@
   height: 136px;
   aspect-ratio: auto;
   overflow: hidden;
+  border: 0;
   border-radius: var(--radius-05);
   background: var(--background, #101010);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.68),
-    0 10px 24px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--tv-shadow-poster, inset 0 1px 0 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 8px 0 rgba(0, 0, 0, 0.36));
   transition: box-shadow var(--dur-base, 200ms) ease;
 }
 
 .hover-poster:hover {
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.72),
-    0 14px 30px rgba(0, 0, 0, 0.3);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 2px 8px 0 rgba(0, 0, 0, 0.42);
 }
 
 .hover-poster .art {
@@ -109,17 +107,15 @@
   z-index: 3;
   border-radius: var(--radius-05);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 -1px 0 rgba(217, 237, 254, 0.12),
-    inset 0 1px 0 rgba(217, 237, 254, 0.14);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   transition: box-shadow var(--dur-base, 200ms) ease;
 }
 
 .hover-poster:hover .edge {
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.25),
-    inset 0 -1px 0 rgba(217, 237, 254, 0.24),
-    inset 0 1px 0 rgba(217, 237, 254, 0.3);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
 .hover-quickstart {
@@ -255,21 +251,14 @@ html.light .hover-seedance::after {
   background: #FFFFFF;
 }
 html.light .hover-poster {
-  background: var(--surface, #FFFFFF);
-  box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    inset 0 -1px 0 var(--border-subtle, #E5E5E5),
-    0 1px 2px rgba(0, 0, 0, 0.05),
-    0 10px 24px rgba(0, 0, 0, 0.07);
+  background: #FFFFFF;
+  box-shadow: var(--tv-shadow-poster, 0 1px 2px 0 rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(0, 0, 0, 0.08));
 }
 html.light .hover-poster .art {
-  background: linear-gradient(180deg, var(--surface, #FFFFFF) 0%, var(--surface, #FFFFFF) 55%, var(--surface-raised, #FAFAFA) 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 55%, var(--surface-raised, #FAFAFA) 100%);
 }
 html.light .hover-poster .edge {
-  box-shadow:
-    inset 0 0 0 1px var(--border-subtle, #E5E5E5),
-    inset 0 1px 0 #FFFFFF,
-    inset 0 -1px 0 rgba(209, 213, 220, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 html.light .hover-quickstart,
 html.light .hover-quickstart .media {
@@ -315,16 +304,11 @@ html.light .hf-tile {
   }
   html.light .hover-poster:hover {
     box-shadow:
-      inset 0 1px 0 #FFFFFF,
-      inset 0 -1px 0 var(--border-strong, #D1D5DC),
-      0 1px 2px rgba(0, 0, 0, 0.06),
-      0 14px 32px -6px rgba(0, 0, 0, 0.12);
+      0 1px 2px 0 rgba(0, 0, 0, 0.06),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.12);
   }
   html.light .hover-poster:hover .edge {
-    box-shadow:
-      inset 0 0 0 1px var(--border-strong, #D1D5DC),
-      inset 0 1px 0 #FFFFFF,
-      inset 0 -1px 0 var(--border-strong, #D1D5DC);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
   }
   html.light .hover-quickstart:hover .edge {
     box-shadow:

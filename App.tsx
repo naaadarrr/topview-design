@@ -44,8 +44,10 @@ const HASH_ALIASES: Record<string, { section: string; subId: string | null }> = 
   'foundations/colors': { section: 'colors', subId: null },
   'foundations/spacing': { section: 'spacing', subId: null },
   'foundations/radius': { section: 'radius', subId: null },
+  'foundations/shadow': { section: 'shadow', subId: null },
   'foundations/foundations-spacing': { section: 'spacing', subId: null },
   'foundations/foundations-radius': { section: 'radius', subId: null },
+  'foundations/foundations-shadow': { section: 'shadow', subId: null },
   // Hover moved into Overlays > Hover card (mem640).
   'components/components-hover': { section: 'components-display', subId: 'display-card' },
   'components-overlays/overlays-hover-card': { section: 'components-display', subId: 'display-card' },
@@ -308,6 +310,7 @@ const App: React.FC = () => {
       case 'juhuo-colors': return <JuhuoColors language={language} />;
       case 'spacing': return <Foundations language={language} section="spacing" />;
       case 'radius': return <Foundations language={language} section="radius" />;
+      case 'shadow': return <Foundations language={language} section="shadow" />;
       case 'typography': return <Typography language={language} />;
       case 'glass': return <Glass language={language} />;
       case 'motion': return <Motion language={language} />;

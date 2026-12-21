@@ -10,8 +10,6 @@ Button styles in use on the main path, grouped by role.
 
 ## When to use
 
-pending. The page groups the styles by role and does not say which variant to pick.
-
 Primary is the brand action. Fill is `#731DFB`. Use it for the one main action on a path.
 
 White is the high-contrast action beside that path. In dark mode the fill is white (`rgba(255, 255, 255, 0.86)`). In light mode the fill inverts to `#0A0A0A` with `#FFFFFF` text, so the control stays visible on a white page. Do not use white as a second brand fill, and do not keep the dark white fill on a light page.
