@@ -75,7 +75,7 @@ export const COLOR_FORMAL_BOARD: DraftSwatch[] = [
  *  chosen is one existing hex picked for a pending duty.
  *  pending has no dark hex. Light is the Ad Studio :root value.
  *  border-strong light is the input stroke, border-gray-300.
- *  Names are not written into index.css this round.
+ *  Names are --tv-color-*, generated into tokens/generated/tokens.css and imported by index.css.
  */
 export type GrayRoleId =
   | 'background'

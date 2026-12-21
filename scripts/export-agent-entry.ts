@@ -19,6 +19,7 @@ import {
   type AgentSectionId,
 } from '../agent/sections.ts';
 import { GRAY_ROLES, type GrayRoleId } from '../constants/colorRoles.ts';
+import { buildTokens } from './build-tokens.ts';
 import { translations } from '../translations.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -235,7 +236,7 @@ Read these published files. \`/agents/*.md\` is not a second spec. Each of those
 
 - Do not change product repositories.
 - Do not create Figma variables.
-- Do not write \`--tv-color-*\` into \`index.css\`.
+- \`--tv-*\` tokens are generated from \`tokens/foundation.tokens.json\` into \`tokens/generated/tokens.css\`, which \`index.css\` imports. The older short names stay as compatibility aliases.
 - Do not add a user light-theme switch.
 
 ## MCP
@@ -327,6 +328,7 @@ Read in this order.
 
 1. ${DESIGN_URL}
 2. ${ORIGIN}/tokens/neutral.json
+3. ${ORIGIN}/tokens/tokens.json
 
 ## Foundations
 
@@ -339,6 +341,13 @@ ${LLMS_COMPONENT_IDS.map(line).join('\n')}
 ## Rules
 
 ${LLMS_RULE_IDS.map(line).join('\n')}
+
+## Tokens
+
+- [Foundation tokens](${ORIGIN}/tokens/tokens.json): every Foundation token with its --tv-* name, older name, dark and light values, whenToUse, notFor, and status.
+- [Token CSS](${ORIGIN}/tokens/tokens.css): the --tv-* variables. Dark is :root. Light overrides are under html.light.
+- [Tailwind theme](${ORIGIN}/tokens/tailwind-theme.css): Tailwind v4 @theme mapping to the --tv-* variables.
+- [Neutral roles](${ORIGIN}/tokens/neutral.json): the Gray role table.
 
 ## Aliases
 
@@ -356,6 +365,8 @@ Tools: ${MCP_TOOLS.join(', ')}.
 }
 
 export function exportAgentEntry() {
+  // Keep the generated Foundation token files in sync with tokens/foundation.tokens.json.
+  buildTokens(false);
   const roles = neutralRoles();
   if (roles.length !== 10) {
     throw new Error(`neutral.json must list 10 roles, got ${roles.length}`);

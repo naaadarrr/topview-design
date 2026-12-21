@@ -655,19 +655,21 @@
   text-wrap: pretty;
 }
 
+.glassSpecimens .stage:has(.material-field) {
+  background: #566887 url('/glass-backdrop.webp') center / cover no-repeat;
+  border: 0;
+}
+
 .glassSpecimens .material-field {
   width: 100%;
-  padding: 28px;
-  border-radius: var(--radius-04);
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-05);
   justify-content: center;
   align-items: stretch;
-  background: linear-gradient(180deg, #D893FF 0%, #B919FF 100%);
 }
 
-.glassSpecimens .material-plate {
+.glassSpecimens .material-field .material-plate {
   width: 200px;
   min-height: 112px;
   padding: var(--spacing-05);
@@ -683,8 +685,13 @@
   font-weight: 600;
   cursor: pointer;
   border: 0;
+  box-shadow: none;
   border-radius: var(--radius-05);
   position: relative;
+}
+
+.glassSpecimens .material-field .material-plate::after {
+  content: none;
 }
 
 .glassSpecimens .material-plate.is-selected,
@@ -707,9 +714,12 @@
   min-height: 18px;
   font-size: 13px;
   line-height: 18px;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.85);
   text-align: center;
   width: 100%;
+}
+.glassSpecimens .material-use:empty {
+  display: none;
 }
 
 /* Module hover icons — literals from turbo COMMUNITY_* / FILM_SUITE_* classes.

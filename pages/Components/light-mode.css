@@ -5,7 +5,8 @@
 
 html.light [data-light-ready] {
   --tv-skeleton-base: var(--border-subtle);
-  --tv-skeleton-highlight: var(--border-strong);
+  /* Neutral gray highlight. --border-strong (#D1D5DC) is a cool gray and tinted the shimmer blue. */
+  --tv-skeleton-highlight: #D6D6D6;
   --guide-bubble-bg: rgb(255 255 255 / 0.94);
   --guide-bubble-bg-solid: rgb(255 255 255 / 0.96);
 }
@@ -287,15 +288,41 @@ html.light [data-light-ready] .subtool-underline {
     transparent
   );
 }
-html.light [data-light-ready] .home-tab-chip.is-active .home-tab-chip-face {
-  background: var(--fill);
-  box-shadow: inset 0 0 0 1px var(--border-subtle);
+/* Home tab chip: lean light-mode glass (gray fill, top white sheen, 1px rim + top highlight, soft drop). */
+html.light [data-light-ready] .home-tab-chip {
+  padding: 0;
+  transition: box-shadow var(--dur-fast) var(--ease-fast);
+}
+html.light [data-light-ready] .home-tab-chip-face {
+  background: transparent;
+}
+html.light [data-light-ready] .home-tab-chip.is-active {
+  box-shadow: 0 4px 12px -3px rgba(0, 0, 0, 0.14);
+}
+html.light [data-light-ready] .home-tab-chip.is-active .home-tab-chip-face,
+html.light [data-light-ready] .home-tab-chip-hover-fill {
+  background-color: rgba(207, 207, 207, 0.62);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 50%);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 0 0 1px rgba(168, 168, 168, 0.75);
+}
+html.light [data-light-ready] .home-tab-chip-edge {
+  background: none;
 }
 html.light [data-light-ready] .home-tab-chip-label {
-  color: var(--text-muted);
+  color: var(--tv-color-text-muted);
 }
 html.light [data-light-ready] .home-tab-chip.is-active .home-tab-chip-label {
-  color: var(--text);
+  color: var(--tv-color-text);
+}
+@media (hover: hover) and (pointer: fine) {
+  html.light [data-light-ready] .home-tab-chip:not(.is-active):hover {
+    box-shadow: 0 4px 12px -3px rgba(0, 0, 0, 0.14);
+  }
+  html.light [data-light-ready] .home-tab-chip:not(.is-active):hover .home-tab-chip-label {
+    color: var(--tv-color-text);
+  }
 }
 
 /* ---------- Overlays ---------- */
@@ -567,7 +594,8 @@ html.light [data-light-ready] .guide-stroke-layer {
 html.light [data-light-ready] .skel-account,
 html.light [data-light-ready] .skel-dock {
   --tv-skeleton-base: var(--border-subtle);
-  --tv-skeleton-highlight: var(--border-strong);
+  /* Neutral gray highlight. --border-strong (#D1D5DC) is a cool gray and tinted the shimmer blue. */
+  --tv-skeleton-highlight: #D6D6D6;
 }
 
 /* ---------- Card page, light mode ----------

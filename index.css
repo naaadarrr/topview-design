@@ -1,57 +1,10 @@
-/* Decided foundation tokens. Keep values identical to constants/foundationTokens.ts.
-   Pending gray roles and pending radius duties are not declared here.
+@import "./tokens/generated/tokens.css";
+
+/* Decided foundation tokens. Source: tokens/foundation.tokens.json. Generated: tokens/generated/tokens.css (imported above).
+   Canonical names use --tv-*. The older names (--background, --spacing-01, --radius-00, --dur-fast, --material-frost-*) stay as aliases there.
+   Values match constants/foundationTokens.ts. Pending gray roles and pending radius duties are not declared.
    --topview-purple and --bg-dark stay in index.html. --bg-dark (#111111) is not --background. */
-:root {
-  --background: #101010;
-  --black: #000000;
-  --surface: #131313;
-  --fill: #2F2F2F;
-  --border-subtle: #FFFFFF12;
-  --border-strong: #232323;
-  --surface-raised: #242424;
-  --overlay: #00000099;
-  --text: #FFFFFF;
-  --text-secondary: #D4D4D4;
-  --text-muted: #8A8A8A;
 
-  --spacing-01: 2px;
-  --spacing-02: 4px;
-  --spacing-03: 8px;
-  --spacing-04: 12px;
-  --spacing-05: 16px;
-  --spacing-06: 24px;
-  --spacing-07: 32px;
-  --spacing-08: 40px;
-
-  --radius-00: 4px;
-  --radius-01: 6px;
-  --radius-02: 8px;
-  --radius-03: 10px;
-  --radius-04: 12px;
-  --radius-05: 16px;
-  --radius-06: 20px;
-  --radius-pill: 9999px;
-
-  --dur-fast: 160ms;
-  --dur-base: 200ms;
-  --dur-slow: 250ms;
-  --ease-fast: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* Material: frost. Three tiers over one base, #131313 (--surface) in dark.
-     Dark fill 60 / 82 / 92%. Blur and saturate grow with the tier. Used through registry/material.css.
-     Keep values identical to constants/foundationTokens.ts. */
-  --material-frost-thin-bg: rgb(19 19 19 / 0.6);
-  --material-frost-bg: rgb(19 19 19 / 0.82);
-  --material-frost-thick-bg: rgb(19 19 19 / 0.92);
-  --material-frost-thin-filter: blur(12px) saturate(1.3);
-  --material-frost-filter: blur(24px) saturate(1.5);
-  --material-frost-thick-filter: blur(40px) saturate(1.6);
-  --material-frost-edge: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.05));
-  --material-frost-highlight: inset 0 1px 0 rgb(255 255 255 / 0.08);
-  --material-frost-text: #FFFFFF;
-  --material-frost-solid: #131313;
-}
 
 /* Site chrome theme mapping.
    Dark is the default (html.dark). Light only needs to switch and stay readable.
@@ -71,15 +24,7 @@ html.dark #root {
 html.light {
   color-scheme: light;
 
-  /* Material: frost, light. White fill 56 / 76 / 90%. Edge runs #D1D5DC to #E5E5E5,
-     text is --text, solid is white. Literals, because the gray roles only flip inside [data-light-ready]. */
-  --material-frost-thin-bg: rgb(255 255 255 / 0.56);
-  --material-frost-bg: rgb(255 255 255 / 0.76);
-  --material-frost-thick-bg: rgb(255 255 255 / 0.9);
-  --material-frost-edge: linear-gradient(180deg, #D1D5DC, #E5E5E5);
-  --material-frost-highlight: inset 0 1px 0 rgb(255 255 255 / 0.9);
-  --material-frost-text: #0A0A0A;
-  --material-frost-solid: #FFFFFF;
+  /* Material: frost, light, comes from tokens/generated/tokens.css (html.light). */
 }
 
 html.light,
@@ -98,11 +43,11 @@ html.light .site-shell {
 html.light .site-header {
   background-color: #F5F5F5 !important;
   color: #111111;
-  border-color: rgba(0, 0, 0, 0.12);
+  border-color: rgba(0, 0, 0, 0.06);
 }
 
 html.light .site-frame {
-  border-color: rgba(0, 0, 0, 0.12);
+  border-color: rgba(0, 0, 0, 0.06);
 }
 
 /* Dark panels: header, left rail, and docs use the surface token. Page stays --background. */
@@ -128,6 +73,24 @@ html.dark .site-frame {
   padding-bottom: var(--spacing-03);
   padding-top: var(--spacing-03);
 }
+/* Right-side docs content: horizontal inset. 48px on phones and tablets, wider on desktop. */
+.site-docs-inner {
+  padding-left: 48px;
+  padding-right: 48px;
+}
+@media (min-width: 1024px) {
+  .site-docs-inner {
+    padding-left: 72px;
+    padding-right: 72px;
+  }
+}
+@media (min-width: 1440px) {
+  .site-docs-inner {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+
 .site-shell-columns {
   gap: var(--spacing-03);
 }
@@ -148,7 +111,7 @@ html.dark .site-frame {
 html.light .site-header,
 html.light .site-frame {
   background-color: #F5F5F5;
-  border-color: rgba(0, 0, 0, 0.12);
+  border-color: rgba(0, 0, 0, 0.06);
 }
 
 /* Sidebar + header docs type */
@@ -518,14 +481,14 @@ html.light { --site-heading-color: #111111; }
   font-synthesis: none;
   color: var(--site-heading-color, #ffffff);
 }
-.site-h1 { font-size: 64px; line-height: 1; font-weight: 400; letter-spacing: -0.025em; }
+.site-h1 { font-size: 48px; line-height: 1; font-weight: 400; letter-spacing: -0.025em; }
 .site-h2 { font-size: 44px; line-height: 1.1; font-weight: 400; letter-spacing: -0.025em; }
 .site-h3 { font-size: 18px; line-height: 24px; font-weight: 600; }
 @media (min-width: 768px) {
-  .site-h1 { font-size: 88px; }
+  .site-h1 { font-size: 64px; }
   .site-h2 { font-size: 56px; line-height: 72px; }
 }
-/* Desktop stays on the 88px step. The page title does not grow again at 1024. */
+/* Desktop stays on the 64px step. The page title does not grow again at 1024. */
 
 /* Dark-mode specimen boards use #101010 so they sit darker than the #131313 panel. Fill only; stroke and contents unchanged. */
 html.dark .site-docs .stage,
@@ -848,17 +811,7 @@ html.light .site-docs .component-sibling.material-frost-thin::after {
    #FFFFFF with a 1px #E5E5E5 edge. Unmarked stages keep the dark :root tokens and stay #101010.
    Dark mode is untouched: every rule here needs html.light. */
 html.light [data-light-ready] {
-  --background: #FFFFFF;
-  --surface: #FFFFFF;
-  --surface-raised: #FAFAFA;
-  --fill: #F5F5F5;
-  --text: #0A0A0A;
-  --text-secondary: #171717;
-  --text-muted: #737373;
-  --border-subtle: #E5E5E5;
-  --border-strong: #D1D5DC;
-  --overlay: #00000099;
-  --tv-danger-ink: #DC2626;
+  /* Light gray roles and --tv-danger-ink come from tokens/generated/tokens.css. */
 }
 html.light .site-docs [data-light-ready] .stage,
 html.light .site-docs [data-light-ready] .product-toast-stage {

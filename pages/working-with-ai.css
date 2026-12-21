@@ -104,21 +104,6 @@
   margin-top: var(--spacing-06);
 }
 
-.workingWithAi-command {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-03);
-  max-width: 100%;
-}
-
-.workingWithAi-command code {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 14px;
-  line-height: 22px;
-  color: rgba(255, 255, 255, 0.86);
-  overflow-wrap: anywhere;
-}
-
 .workingWithAi-icon-copy {
   display: inline-flex;
   align-items: center;
@@ -185,10 +170,6 @@ html.light .site-docs .workingWithAi-label-primary {
   color: #111111;
 }
 
-html.light .site-docs .workingWithAi-command code {
-  color: #181818;
-}
-
 html.light .site-docs .workingWithAi-file {
   color: rgba(17, 17, 17, 0.7);
 }
@@ -204,4 +185,51 @@ html.light .site-docs .workingWithAi-icon-copy {
 html.light .site-docs .workingWithAi-icon-copy:hover {
   color: #111111;
   background: rgba(0, 0, 0, 0.05);
+}
+.workingWithAi-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-03);
+}
+
+/* Tag: same values as the Display Tag specimen (.model-tag). */
+.workingWithAi-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-02) 6px;
+  border: 1px solid #4e4e52;
+  border-radius: var(--radius-01);
+  background: transparent;
+  font-size: 11px;
+  line-height: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+}
+
+.workingWithAi-tag-recommended {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+/* The one-off prompt is secondary: leave room for its Copy prompt button. */
+.workingWithAi-prompt-light {
+  padding-right: 8.5rem;
+}
+
+html.light .site-docs .workingWithAi-tag {
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+}
+
+html.light .site-docs .workingWithAi-tag-recommended {
+  border-color: rgba(17, 17, 17, 0.32);
+  color: #111111;
+}
+
+@media (max-width: 640px) {
+  .workingWithAi-prompt-light {
+    padding-right: var(--spacing-04);
+    padding-top: 3rem;
+  }
 }

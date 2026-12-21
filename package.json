@@ -8,9 +8,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "registry": "node --experimental-strip-types scripts/publish-registry.ts",
+    "tokens:build": "node --experimental-strip-types scripts/build-tokens.ts",
+    "tokens:check": "node --experimental-strip-types scripts/build-tokens.ts --check",
     "agent-entry": "node --experimental-strip-types scripts/export-agent-entry.ts",
     "check:mcp": "node --experimental-strip-types --import ./scripts/register-ts-resolver.mjs scripts/check-mcp.ts",
-    "check:spec": "node --experimental-strip-types scripts/check-spec.ts",
+    "check:spec": "node --experimental-strip-types scripts/check-spec.ts && node --experimental-strip-types scripts/build-tokens.ts --check",
     "check": "npm run check:mcp && npm run check:spec"
   },
   "dependencies": {

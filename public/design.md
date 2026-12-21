@@ -133,7 +133,7 @@ Read these published files. `/agents/*.md` is not a second spec. Each of those f
 
 - Do not change product repositories.
 - Do not create Figma variables.
-- Do not write `--tv-color-*` into `index.css`.
+- `--tv-*` tokens are generated from `tokens/foundation.tokens.json` into `tokens/generated/tokens.css`, which `index.css` imports. The older short names stay as compatibility aliases.
 - Do not add a user light-theme switch.
 
 ## MCP

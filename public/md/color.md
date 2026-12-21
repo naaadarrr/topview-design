@@ -57,7 +57,7 @@ Light background and surface are both `#FFFFFF`. The border separates them.
 
 <!-- gray-roles:end -->
 
-Names are `--tv-color-*`. They are not written into `index.css` this round. There is no product light switch. Glass stays out of Gray. `overlay` is not the Overlays component.
+Names are `--tv-color-*`. `--tv-color-*` are the canonical CSS variables generated from `tokens/foundation.tokens.json` and imported by `index.css` (legacy short names remain as aliases). There is no product light switch. Glass stays out of Gray. `overlay` is not the Overlays component.
 
 Text has three tiers: `text`, `text-secondary`, `text-muted`. Do not use `ink` or `muted`. `text-disabled` stays deferred. When the text tier is uncertain, use the more solid tier.
 
