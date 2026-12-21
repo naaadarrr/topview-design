@@ -1,0 +1,91 @@
+/** Full tree, hidden sections included. Use NAV_ITEMS for anything shown. */
+export const ALL_NAV_ITEMS: NavItem[] = [
+  {
+    id: 'start',
+    label: 'Overview',
+    path: '/start',
+  },
+  {
+    id: 'logo',
+    label: 'Logo',
+    path: '/logo',
+    children: [
+      { id: 'logo-horizontal', label: 'Horizontal', path: '/logo/horizontal' },
+      { id: 'logo-horizontal-reverse', label: 'Horizontal Reverse', path: '/logo/horizontal-reverse' },
+      { id: 'logo-horizontal-purple', label: 'Horizontal Purple', path: '/logo/horizontal-purple' },
+      { id: 'logo-vertical', label: 'Vertical', path: '/logo/vertical' },
+      { id: 'logo-symbol', label: 'Symbol', path: '/logo/symbol' },
+      { id: 'logo-animation', label: 'Animation', path: '/logo/animation' },
+      { id: 'logo-favicon', label: 'Favicon', path: '/logo/favicon' },
+      { id: 'logo-japan', label: 'Japan', path: '/logo/japan' },
+      { id: 'logo-download', label: 'Download all', path: '/logo/download' },
+    ],
+  },
+  {
+    id: 'foundations',
+    label: 'Foundations',
+    path: '/foundations',
+    // Nav-only group. Color, Spacing, Radius, Typography, and Glass stay separate pages and keep their hashes.
+    group: true,
+    children: [
+      {
+        id: 'colors',
+        label: 'Color',
+        path: '/colors',
+      },
+      {
+        id: 'spacing',
+        label: 'Spacing',
+        path: '/spacing',
+      },
+      {
+        id: 'radius',
+        label: 'Radius',
+        path: '/radius',
+      },
+      {
+        id: 'typography',
+        label: 'Typography',
+        path: '/typography',
+      },
+      { id: 'glass', label: 'Glass', path: '/glass' },
+      { id: 'motion', label: 'Motion', path: '/motion' },
+      { id: 'icons', label: 'Icons', path: '/icons' },
+    ],
+  },
+  {
+    id: 'components',
+    label: 'Components',
+    path: '/components',
+    // Nav-only group. Forms, Buttons, Overlays, Display, and Feedback stay separate pages.
+    group: true,
+    children: [
+      // Same order as the pages: Rules, Forms, Buttons, Overlays, Display, Feedback.
+      // Rule children follow the Rules list on the page (lockedSystem.locks order).
+      {
+        id: 'components-rules',
+        label: 'Rules',
+        path: '/components/rules',
+        children: lockedSystem.locks.map((lock) => ({
+          id: `components-rules/${lock.id}`,
+          label: lock.title.en || lock.id,
+          path: `/components/rules/${lock.id}`,
+        })),
+      },
+      { id: 'components-controls', label: 'Forms', path: '/components/controls' },
+      { id: 'components-button', label: 'Buttons', path: '/components/button' },
+      { id: 'components-overlays', label: 'Overlays', path: '/components/overlays' },
+      { id: 'components-display', label: 'Display', path: '/components/display' },
+      { id: 'components-feedback', label: 'Feedback', path: '/components/feedback' },
+      { id: 'components-breadcrumb', label: 'Breadcrumb', path: '/components/breadcrumb' },
+      { id: 'components-upload', label: 'Upload', path: '/components/upload' },
+      { id: 'components-empty', label: 'Empty', path: '/components/empty' },
+    ],
+  },
+  {
+    id: 'working-with-ai',
+    label: 'Working with AI',
+    path: '/working-with-ai',
+  },
+];
+

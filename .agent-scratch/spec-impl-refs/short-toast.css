@@ -1,0 +1,51 @@
+.glassSpecimens .product-toast-stage {
+  background: var(--background);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-05);
+  padding: 20px var(--spacing-05);
+}
+
+.glassSpecimens .short-toast-stage {
+  min-height: 200px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: var(--spacing-06);
+}
+
+.glassSpecimens .short-toast {
+  background: #FFFFFF;
+  color: var(--background);
+  padding: var(--spacing-04) var(--spacing-05);
+  border-radius: var(--radius-04);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  text-align: center;
+}
+
+
+/* D. C's Toast structure + 16px radius / backdrop-filter + thicker untinted white glass.
+   Not locked. Not a new product lock.
+   Radius is 16px (Panel). Kept from A: blur 16 / saturate 1.8 / contrast .9.
+   Fill is rgb(255 255 255 / 0.96): raised from .90 so the card reads whiter
+   on the #101010 stage. Still translucent, not opaque solid #fff.
+   Edge: pakashiro / glass-edge-light 1px gradient stroke via ::before, starting from
+   the skill (top .28 / mid .06 / bottom .12). Top only is nudged to .36 so it reads
+   on this light card; mid and bottom stay at the skill values so the rim is not evenly
+   bright. Plus inset 0 1px 0 rgba(255,255,255,.36) — skill default is .08, raised
+   within the allowed band. Lift unchanged. Light stays on the rim;
+   no full-face wash. Status color lives only on the 20x20 icons.
+   Kept from C: 20x20 icons, 16px semibold title, 14px medium body, pt-body 28px, padding
+   10px 16px, no close, black type, #101010 stage. No C solid #fff, no C 0 8px 30px outline,
+   no B r12 / padding 8 / 36px tile. */
+.glassSpecimens .glass-toast {
+  --fill: 13 44 82;
+  --tint: 0 103 217;
+  position: relative;
+  display: flex;
+  width: auto;
+  max-width: 100%;
+  align-items: center;
+  overflow: hidden;
+  border: none;

@@ -1,0 +1,386 @@
+
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #000;
+        color: #fff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body,
+      main {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+
+      html,
+      body {
+        min-height: 520px;
+        overflow: hidden;
+      }
+
+      main {
+        position: relative;
+        background: #000;
+      }
+
+      .app-toolbar {
+        display: none;
+        min-width: 0;
+        align-items: center;
+        gap: 10px;
+        padding: 5px 8px 5px 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        background: #111216;
+      }
+
+      .app-title {
+        flex: 0 0 auto;
+        color: rgba(255, 255, 255, 0.76);
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+      }
+
+      iframe {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        display: block;
+        border: 0;
+        background: #000;
+      }
+
+      iframe[hidden] {
+        display: none;
+      }
+
+      .claude-canvas {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        background:
+          radial-gradient(circle at 16% 0%, rgba(123, 92, 255, 0.14), transparent 38%),
+          #090a0d;
+      }
+
+      .claude-canvas[hidden] {
+        display: none;
+      }
+
+      .claude-canvas-header {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 154px 12px 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(17, 18, 22, 0.94);
+      }
+
+      .claude-canvas-heading {
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+
+      .claude-canvas-title,
+      .claude-canvas-meta {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .claude-canvas-title {
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .claude-canvas-meta {
+        margin-top: 2px;
+        color: rgba(255, 255, 255, 0.54);
+        font-size: 11px;
+      }
+
+      .claude-open-button {
+        flex: 0 0 auto;
+        padding: 8px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        cursor: pointer;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .claude-open-button:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      .claude-open-button:disabled {
+        cursor: wait;
+        opacity: 0.56;
+      }
+
+      .claude-canvas-viewport {
+        min-width: 0;
+        min-height: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        position: relative;
+        scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+        scrollbar-width: thin;
+        background-color: #0b0c10;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+        background-size: 18px 18px;
+      }
+
+      .claude-canvas-stage {
+        min-width: 100%;
+        min-height: 100%;
+        position: relative;
+      }
+
+      .claude-node {
+        position: absolute;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 11px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 10px;
+        background: linear-gradient(145deg, rgba(39, 41, 49, 0.98), rgba(21, 22, 28, 0.98));
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+        color: #fff;
+      }
+
+      .claude-node[data-type="story_scene"],
+      .claude-node[data-type="storyboard_board"] {
+        border-color: rgba(139, 112, 255, 0.46);
+        background: linear-gradient(145deg, rgba(53, 43, 92, 0.98), rgba(24, 22, 38, 0.98));
+      }
+
+      .claude-node[data-type="image"],
+      .claude-node[data-type="video"] {
+        border-color: rgba(67, 194, 255, 0.4);
+        background: linear-gradient(145deg, rgba(27, 64, 82, 0.98), rgba(19, 27, 34, 0.98));
+      }
+
+      .claude-node-label {
+        overflow: hidden;
+        display: -webkit-box;
+        color: rgba(255, 255, 255, 0.94);
+        font-size: 12px;
+        font-weight: 680;
+        line-height: 1.35;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+      }
+
+      .claude-node-meta {
+        overflow: hidden;
+        color: rgba(255, 255, 255, 0.48);
+        font-size: 10px;
+        letter-spacing: 0.02em;
+        text-overflow: ellipsis;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .claude-canvas-empty {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 32px;
+        color: rgba(255, 255, 255, 0.58);
+        font-size: 13px;
+        text-align: center;
+      }
+
+      .display-mode-button {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 4;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 13px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        background: rgba(17, 18, 22, 0.86);
+        color: #fff;
+        cursor: pointer;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 650;
+        line-height: 1;
+        white-space: nowrap;
+        backdrop-filter: blur(8px);
+      }
+
+      .display-mode-button:hover {
+        background: rgba(37, 39, 46, 0.94);
+      }
+
+      .display-mode-button:disabled {
+        cursor: wait;
+        opacity: 0.55;
+      }
+
+      .display-mode-button[hidden] {
+        display: none;
+      }
+
+      .selection-attachment {
+        display: none;
+        min-width: 0;
+        min-height: 32px;
+        flex: 1 1 auto;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .selection-attachment[hidden] {
+        display: none;
+      }
+
+      .selection-copy {
+        min-width: 0;
+        flex: 1 1 auto;
+        text-align: right;
+      }
+
+      .selection-label,
+      .selection-status {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .selection-label {
+        color: #fff;
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .selection-status {
+        color: rgba(255, 255, 255, 0.58);
+        font-size: 11px;
+      }
+
+      .selection-status[data-tone="error"] {
+        color: #fca5a5;
+      }
+
+      .selection-status[data-tone="warning"] {
+        color: #fbbf24;
+      }
+
+      .attach-selection-button {
+        flex: 0 0 auto;
+        min-width: 98px;
+        padding: 7px 11px;
+        border: 0;
+        border-radius: 8px;
+        background: #fff;
+        color: #090a0d;
+        cursor: pointer;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .attach-selection-button:disabled {
+        cursor: not-allowed;
+        opacity: 0.52;
+      }
+
+      .retry-button {
+        position: absolute;
+        top: calc(50% + 28px);
+        left: 50%;
+        z-index: 3;
+        padding: 9px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 8px;
+        background: #fff;
+        color: #090a0d;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 600;
+        transform: translateX(-50%);
+      }
+
+      .retry-button[hidden] {
+        display: none;
+      }
+
+      .display-mode-button svg {
+        width: 15px;
+        height: 15px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+      }
+
+      .message {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 32px;
+        background: #090a0d;
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 14px;
+        text-align: center;
+      }
+
+      .message[hidden] {
+        display: none;
+      }
+
+      .message[data-tone="error"] {
+        color: #fca5a5;
+      }
+
+      @media (max-width: 680px) {
+        .app-title,
+        .selection-status {
+          display: none;
+        }
+
+        .app-toolbar {
+          padding-left: 8px;
+        }
+
+        .selection-copy {
+          text-align: left;
+        }
+
+        .claude-canvas-header {
+          padding-right: 138px;
+        }
+
+        .claude-open-button {
+          padding-inline: 9px;
+        }
+      }
+    

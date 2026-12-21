@@ -1,0 +1,340 @@
+
+    <main>
+      <header class="app-toolbar">
+        <div id="selection-attachment" class="selection-attachment" hidden>
+          <div class="selection-copy">
+            <span id="selection-label" class="selection-label"></span>
+            <span id="selection-status" class="selection-status">Selected in Canvas</span>
+          </div>
+          <button id="attach-selection-button" class="attach-selection-button" type="button">
+            Use in host
+          </button>
+        </div>
+      </header>
+      <iframe
+        id="canvas"
+        title="Topview Canvas"
+        allow="camera; microphone; clipboard-read; clipboard-write; fullscreen"
+        sandbox="allow-downloads allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+      ></iframe>
+      <section id="claude-canvas" class="claude-canvas" aria-label="Topview Canvas" hidden>
+        <header class="claude-canvas-header">
+          <div class="claude-canvas-heading">
+            <strong id="claude-canvas-title" class="claude-canvas-title">Topview Canvas</strong>
+            <span id="claude-canvas-meta" class="claude-canvas-meta"></span>
+          </div>
+          <button id="claude-open-button" class="claude-open-button" type="button">
+            Open full Canvas
+          </button>
+        </header>
+        <div class="claude-canvas-viewport">
+          <div id="claude-canvas-stage" class="claude-canvas-stage"></div>
+        </div>
+      </section>
+      <button
+        id="display-mode-button"
+        class="display-mode-button"
+        type="button"
+        title="Open in side panel"
+        hidden
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
+        </svg>
+        <span id="display-mode-label">Open in side panel</span>
+      </button>
+      <button id="retry-button" class="retry-button" type="button" hidden>Reconnect Canvas</button>
+      <div id="message" class="message">Opening the full Topview Canvas…</div>
+    </main>
+    <script>
+      const AUTHORIZED_ORIGINS = new Set([
+        'https://canvas.topview.ai',
+        'https://topview-canvas-preview.vercel.app',
+        'https://topview-canvas-prod.vercel.app',
+        'http://127.0.0.1:3001',
+        'http://localhost:3001',
+      ]);
+      const CANVAS_ID_PATTERN = /^[\w.:@-]{1,128}$/;
+      const frame = document.getElementById('canvas');
+      const claudeCanvas = document.getElementById('claude-canvas');
+      const claudeCanvasTitle = document.getElementById('claude-canvas-title');
+      const claudeCanvasMeta = document.getElementById('claude-canvas-meta');
+      const claudeCanvasStage = document.getElementById('claude-canvas-stage');
+      const claudeOpenButton = document.getElementById('claude-open-button');
+      const message = document.getElementById('message');
+      const displayModeButton = document.getElementById('display-mode-button');
+      const displayModeLabel = document.getElementById('display-mode-label');
+      const retryButton = document.getElementById('retry-button');
+      const selectionAttachment = document.getElementById('selection-attachment');
+      const selectionLabel = document.getElementById('selection-label');
+      const selectionStatus = document.getElementById('selection-status');
+      const attachSelectionButton = document.getElementById('attach-selection-button');
+      const CANVAS_READY_EVENT = 'topview-canvas-ready';
+      const CANVAS_SELECTION_EVENT = 'topview-canvas-selection-changed';
+      const CANVAS_USE_IN_CODEX_EVENT = 'topview-canvas-use-in-codex';
+      const CANVAS_USE_IN_CODEX_RESULT_EVENT = 'topview-canvas-use-in-codex-result';
+      const CANVAS_DOWNLOAD_REQUEST_EVENT = 'topview-canvas-download-request';
+      const CANVAS_DOWNLOAD_RESULT_EVENT = 'topview-canvas-download-result';
+      const CANVAS_HOST_CAPABILITIES_EVENT = 'topview-canvas-host-capabilities';
+      const CANVAS_OPEN_LINK_REQUEST_EVENT = 'topview-canvas-open-link-request';
+      const CANVAS_PROJECT_SWITCH_REQUEST_EVENT = 'topview-canvas-project-switch-request';
+      const TOPVIEW_WEB_BASE_URL = __TOPVIEW_WEB_BASE_URL__;
+      const CANVAS_EMBED_BOOTSTRAP_READY_EVENT = 'topview-canvas-embed-bootstrap-ready';
+      const CANVAS_EMBED_TICKET_EVENT = 'topview-canvas-embed-ticket';
+      const CANVAS_EMBED_SESSION_REFRESH_REQUEST_EVENT =
+        'topview-canvas-embed-session-refresh-request';
+      const CANVAS_COMMAND_EVENT = 'topview-canvas-command';
+      const CANVAS_COMMAND_BRIDGE_READY_EVENT = 'topview-canvas-command-bridge-ready';
+      const CANVAS_COMMAND_RECEIVED_EVENT = 'topview-canvas-command-received';
+      const CANVAS_COMMAND_COMPLETED_EVENT = 'topview-canvas-command-completed';
+      const CANVAS_READY_TIMEOUT_MS = 30_000;
+      const MODEL_CONTEXT_ACK_TIMEOUT_MS = 15_000;
+      const CANVAS_COMMAND_ACK_TIMEOUT_MS = 2_000;
+      const CANVAS_COMMAND_COMPLETION_TIMEOUT_MS = 7_000;
+      const MAX_CANVAS_COMMAND_DELIVERY_ATTEMPTS = 3;
+      const MAX_CANVAS_COMMAND_COMPLETION_ATTEMPTS = 3;
+      const HOST_TOOL_CALL_TIMEOUT_MS = 20_000;
+      const HOST_REQUEST_TIMEOUT_CODE = 'HOST_REQUEST_TIMEOUT';
+      const APP_EMBED_AUTHORIZATION_TOOL = 'get_topview_canvas_embed_authorization';
+      const CURSOR_SIDE_PANEL_LAUNCH_TOOL = 'get_topview_canvas_side_panel_launch';
+      const CURSOR_SIDE_PANEL_LAUNCH_ORIGINS = new Set([
+        'https://mcp.topview.ai',
+        'https://mcp-test.topview.ai',
+        'http://127.0.0.1:8777',
+        'http://localhost:8777',
+      ]);
+      const CURSOR_LOCAL_BRIDGE_PORTS = Array.from({ length: 20 }, (_, index) => 49321 + index);
+      const CURSOR_LOCAL_BRIDGE_PATH = '/topview/canvas/side-panel/open';
+      const CURSOR_LOCAL_BRIDGE_TIMEOUT_MS = 1500;
+      const CURSOR_HANDOFF_PATTERN = /^v1\.[A-Za-z0-9_-]{40,4096}$/;
+      const MAX_AUTOMATIC_RETRIES = 1;
+      const MAX_POST_LOAD_AUTHORIZATION_REFRESHES = 1;
+      // A Canvas kept open outlives the OAuth authorization its embed session was minted from, so
+      // in-place renewals get their own budget instead of consuming the reload-based allowance.
+      const MAX_EMBED_SESSION_RENEWALS = 12;
+      const MAX_REMEMBERED_AUTHORIZATIONS = 8;
+      const MAX_SELECTED_NODES = 20;
+      const MAX_COMPOSER_LABEL_LENGTH = 120;
+      const MAX_CLAUDE_CANVAS_NODES = 200;
+      const CLAUDE_CANVAS_SCALE = 0.34;
+      const CLAUDE_CANVAS_PADDING = 28;
+      const MAX_CLAUDE_CANVAS_EXTENT = 100_000;
+      const MAX_EPOCH_SECONDS = 10_000_000_000;
+      const EMBED_TICKET_PATTERN = /^[A-Za-z0-9_-]{43}$/;
+      const USE_IN_CODEX_REQUEST_ID_PATTERN = /^use_[A-Za-z0-9-]{10,96}$/;
+      const UI_COMMAND_ID_PATTERN =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+      let activeUrl = '';
+      let activeCanvasId = '';
+      let activeMode = '';
+      let activeCanvasSnapshot = null;
+      let activeEmbedAuthorization = null;
+      let activeChannel = '';
+      let embedTicketSent = false;
+      let canvasReady = false;
+      let canvasCommandBridgeReady = false;
+      let canvasLoadAttempt = 0;
+      let handledCanvasLoadFailureAttempt = 0;
+      let canvasRetryCount = 0;
+      let canvasReadyTimeout = null;
+      let hostRequestId = 1;
+      let hostContext = {};
+      let hostCapabilities = {};
+      let hostInfo = {};
+      let mcpHostReady = false;
+      let mcpHostInitializationPromise = null;
+      let downloadFileMethodState = 'unknown';
+      let modelContextMethodState = 'unknown';
+      let activeGeneration = 0;
+      let activeIntentKey = '';
+      let postLoadAuthorizationRefreshCount = 0;
+      let embedSessionRenewalCount = 0;
+      let embedSessionRenewalPromise = null;
+      let activeAuthorizationKey = '';
+      let appOnlyAuthorizationRequired = false;
+      let currentSelection = { canvasId: '', nodes: [] };
+      let attachedSelectionKey = '';
+      let modelContextSelectionKey = '';
+      let clearingSelectionKey = '';
+      let attachSelectionInFlight = false;
+      let selectionError = '';
+      let selectionErrorDetail = '';
+      let selectionWarning = '';
+      let pendingCanvasCommand = null;
+      let trailingCanvasCommand = null;
+      let pendingCanvasCommandTimeout = null;
+      let rehydratedIntentSequence = 0;
+      const pendingHostRequests = new Map();
+      const authorizationRefreshes = new Map();
+      const appliedAuthorizationKeys = new Set();
+      const knownRpcAuthorizationKeys = new Set();
+      const handledCanvasUiCommandKeys = new Set();
+
+      function showMessage(text, tone = '') {
+        message.textContent = text;
+        message.dataset.tone = tone;
+        message.hidden = false;
+      }
+
+      function showRetryButton(label) {
+        retryButton.textContent = label;
+        retryButton.hidden = false;
+      }
+
+      function hideMessage() {
+        message.hidden = true;
+      }
+
+      function clearCanvasReadyTimeout() {
+        if (canvasReadyTimeout === null) return;
+        window.clearTimeout(canvasReadyTimeout);
+        canvasReadyTimeout = null;
+      }
+
+      function isObject(value) {
+        return value !== null && typeof value === 'object' && !Array.isArray(value);
+      }
+
+      function extractToolEnvelope(value) {
+        if (isObject(value) && ('structuredContent' in value || 'content' in value)) return value;
+        if (
+          isObject(value?.result) &&
+          ('structuredContent' in value.result || 'content' in value.result)
+        ) {
+          return value.result;
+        }
+        return null;
+      }
+
+      function extractStructured(value) {
+        const envelope = extractToolEnvelope(value);
+        return envelope?.structuredContent ?? value?.result?.structuredContent ?? value?.result ?? value;
+      }
+
+      function extractPrivateMeta(value, legacyMetadata) {
+        const envelope = extractToolEnvelope(value);
+        if (isObject(envelope?._meta)) return envelope._meta;
+        return isObject(legacyMetadata) ? legacyMetadata : null;
+      }
+
+      function postHostNotification(method, params = {}) {
+        window.parent.postMessage({ jsonrpc: '2.0', method, params }, '*');
+      }
+
+      function requestHost(method, params, timeoutMs = 5000) {
+        const id = hostRequestId++;
+        return new Promise((resolve, reject) => {
+          const timeout = window.setTimeout(() => {
+            pendingHostRequests.delete(id);
+            const error = new Error(`Host request timed out: ${method}`);
+            error.code = HOST_REQUEST_TIMEOUT_CODE;
+            reject(error);
+          }, timeoutMs);
+          pendingHostRequests.set(id, { resolve, reject, timeout, method, params });
+          window.parent.postMessage({ jsonrpc: '2.0', id, method, params }, '*');
+        });
+      }
+
+      function isHostRequestTimeout(error) {
+        return error?.code === HOST_REQUEST_TIMEOUT_CODE;
+      }
+
+      function currentDisplayMode() {
+        return hostContext.displayMode ?? window.openai?.displayMode ?? 'inline';
+      }
+
+      function hostSupportsFullscreen() {
+        const available =
+          hostContext.availableDisplayModes ??
+          window.openai?.availableDisplayModes ??
+          window.openai?.hostContext?.availableDisplayModes;
+        if (Array.isArray(available)) return available.includes('fullscreen');
+        return mcpHostReady || typeof window.openai?.requestDisplayMode === 'function';
+      }
+
+      function isCursorHost() {
+        for (const advertised of [hostInfo?.name, hostInfo?.title]) {
+          if (typeof advertised !== 'string') continue;
+          if (advertised.trim().toLowerCase().startsWith('cursor')) return true;
+        }
+        return false;
+      }
+
+      function isClaudeHost() {
+        for (const advertised of [hostInfo?.name, hostInfo?.title]) {
+          if (typeof advertised !== 'string') continue;
+          if (advertised.trim().toLowerCase().startsWith('claude')) return true;
+        }
+        return false;
+      }
+
+      function updateDisplayModeControl() {
+        const fullscreen = currentDisplayMode() === 'fullscreen';
+        document.documentElement.dataset.displayMode = fullscreen ? 'fullscreen' : 'inline';
+        const cursorSidePanel = isCursorHost();
+        // Cursor opens the companion panel beside the active editor group, so its
+        // side of the window depends on the user's layout. Keep the label neutral.
+        displayModeLabel.textContent = isClaudeHost() ? 'Fullscreen' : 'Open in side panel';
+        displayModeButton.title = displayModeLabel.textContent;
+        displayModeButton.hidden = !canvasReady || (
+          cursorSidePanel ? !mcpHostReady : fullscreen || !hostSupportsFullscreen()
+        );
+      }
+
+      function applyHostContext(next) {
+        if (!next || typeof next !== 'object') return;
+        hostContext = { ...hostContext, ...next };
+        updateDisplayModeControl();
+      }
+
+      function expectedCanvasId() {
+        return activeCanvasId;
+      }
+
+      function createEmbedChannel() {
+        if (!window.crypto?.getRandomValues) return '';
+        const bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        return Array.from(bytes, (value) => value.toString(16).padStart(2, '0')).join('');
+      }
+
+      function readNodeIdentifier(value) {
+        if (typeof value !== 'string' || !/^[A-Za-z0-9_.:@-]{1,256}$/.test(value)) return null;
+        return value;
+      }
+
+      function readNodeType(value) {
+        if (typeof value !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(value)) return null;
+        return value;
+      }
+
+      function readCanvasUiCommand(value) {
+        if (!isObject(value)) return null;
+        const commandId =
+          typeof value.commandId === 'string' && UI_COMMAND_ID_PATTERN.test(value.commandId)
+            ? value.commandId
+            : null;
+        if (!commandId) return null;
+        if (value.type === 'open_workspace') {
+          if (value.workspace !== 'canvas' && value.workspace !== 'timeline') return null;
+          return { type: value.type, workspace: value.workspace, commandId };
+        }
+        if (value.type === 'timeline_changed') {
+          const timelineEtag = value.timelineEtag;
+          return typeof timelineEtag === 'string'
+            && timelineEtag.length >= 3
+            && timelineEtag.length <= 256
+            && timelineEtag === timelineEtag.trim()
+            && timelineEtag.startsWith('"')
+            && timelineEtag.endsWith('"')
+            && !/[\u0000-\u001f\u007f]/.test(timelineEtag)
+              ? { type: value.type, timelineEtag, commandId }
+              : null;
+        }
+        if (value.type === 'open_node_tool') {
+          const mode = value.mode ?? 'open';
+          return typeof value.nodeId === 'string'
+            && /^node_[A-Za-z0-9_-]{1,128}$/.test(value.nodeId)
+            && typeof value.tool === 'string'
+            && /^[a-z0-9][a-z0-9-]{0,79}$/.test(value.tool)
+            && (mode === 'open' || mode === 'highlight'

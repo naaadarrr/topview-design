@@ -9,30 +9,6 @@ interface DisplayProps {
   language: Language;
 }
 
-const LANGUAGE_OPTIONS = [
-  { value: 'en', label: 'English' },
-  { value: 'pt', label: 'Português' },
-  { value: 'es', label: 'Español' },
-  { value: 'fr', label: 'Français' },
-  { value: 'it', label: 'Italiano' },
-  { value: 'de', label: 'Deutsch' },
-  { value: 'ru', label: 'Русский' },
-  { value: 'vi', label: 'Tiếng Việt' },
-  { value: 'ms', label: 'Bahasa Melayu' },
-  { value: 'id', label: 'Bahasa Indonesia' },
-  { value: 'zh-CN', label: '简体中文' },
-  { value: 'zh-TW', label: '繁體中文' },
-  { value: 'ar', label: 'العربية' },
-  { value: 'ja', label: '日本語' },
-  { value: 'ko', label: '한국어' },
-  { value: 'tr', label: 'Türkçe' },
-  { value: 'th', label: 'ไทย' },
-  { value: 'pl', label: 'Polski' },
-  { value: 'da', label: 'Dansk' },
-  { value: 'nb', label: 'Norsk' },
-  { value: 'nl', label: 'Nederlands' },
-];
-
 const SectionHeading: React.FC<{ title: string }> = ({ title }) => (
   <h3 className="site-h3 mb-6">
     {title}
@@ -130,9 +106,6 @@ const Display: React.FC<DisplayProps> = ({ language }) => {
   ];
   const [activeTab, setActiveTab] = useState('public');
   const [homeTab, setHomeTab] = useState<'functions' | 'skills'>('functions');
-  const [creditsMenuOpen, setCreditsMenuOpen] = useState(true);
-  const [languageOpen, setLanguageOpen] = useState(false);
-  const [languageChoice, setLanguageChoice] = useState('');
 
   return (
     <div className="overlaySpecimens displaySpecimens space-y-24">
@@ -210,6 +183,36 @@ const Display: React.FC<DisplayProps> = ({ language }) => {
         </div>
       </section>
 
+      <section id="display-hero" className="scroll-mt-8">
+        <SectionHeading title={t.heroTitle} />
+        <div className="stage" style={{ alignItems: 'stretch' }}>
+          <div className="hero-cards">
+            {[
+              { title: t.heroBoard, sub: t.heroBoardSub },
+              { title: t.heroDrama, sub: t.heroDramaSub },
+              { title: t.heroMotion, sub: t.heroMotionSub, cta: t.heroMotionCta },
+            ].map((card) => (
+              <button key={card.title} type="button" className="hero-card">
+                <span className="hero-card-copy">
+                  <svg className="hero-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z" />
+                  </svg>
+                  <span className="hero-card-title">{card.title}</span>
+                  <span className="hero-card-subtitle">{card.sub}</span>
+                </span>
+                <span className="hero-card-art" aria-hidden="true"><span className="hero-card-art-grid" /></span>
+                {'cta' in card && card.cta ? (
+                  <span className="hero-card-cta">
+                    {card.cta}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </span>
+                ) : null}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="display-tabs" className="scroll-mt-8">
         <SectionHeading title={t.tabsTitle} />
         <div className="stage">
@@ -262,79 +265,6 @@ const Display: React.FC<DisplayProps> = ({ language }) => {
         </div>
       </section>
 
-      <section id="display-credits" className="scroll-mt-8">
-        <SectionHeading title={t.creditsTitle} />
-        <div className="stage credits-stage" style={{ alignItems: 'flex-start', gap: 24, flexWrap: 'wrap' }}>
-          <div className="credits-badge" aria-label={t.creditsBadgeAria}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z" /></svg>
-            <span>12</span>
-            <span className="credits-badge-free">{t.creditsFree}</span>
-          </div>
-          <div className="account-menu-specimen">
-            <button
-              type="button"
-              className="account-avatar"
-              aria-label={t.creditsMenuTrigger}
-              aria-expanded={creditsMenuOpen}
-              aria-controls="display-credits-menu"
-              onClick={() => {
-                setCreditsMenuOpen((open) => {
-                  if (open) setLanguageOpen(false);
-                  return !open;
-                });
-              }}
-            >
-              T
-            </button>
-            {creditsMenuOpen ? (
-          <div className="credits-card" id="display-credits-menu" role="menu" aria-label={t.creditsCardAria}>
-            <button type="button" className="credits-row" role="menuitem">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z" /></svg>
-              <span>{t.creditsLabel}</span>
-              <span className="credits-summary">
-                <span className="credits-amount-pill">
-                  <span className="credits-amount">128</span>
-                  <span>{t.creditsLeft}</span>
-                </span>
-                <span className="account-chevron" aria-hidden="true">›</span>
-              </span>
-            </button>
-            <button
-              type="button"
-              className="language-row"
-              role="menuitem"
-              aria-expanded={languageOpen}
-              aria-controls="display-language-options"
-              onClick={() => setLanguageOpen((open) => !open)}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z" /></svg>
-              <span>{t.languageLabel}</span>
-              <span className="account-chevron" aria-hidden="true">›</span>
-            </button>
-            {languageOpen ? (
-              <div id="display-language-options" className="language-options" role="group" aria-label={t.chooseLanguage}>
-                {[{ value: '', label: t.followCodex }, ...LANGUAGE_OPTIONS].map((option) => {
-                  const selected = languageChoice === option.value;
-                  return (
-                    <button
-                      key={option.value || 'follow'}
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() => setLanguageChoice(option.value)}
-                    >
-                      {option.label}
-                      {selected ? <span aria-hidden="true">✓</span> : null}
-                    </button>
-                  );
-                })}
-              </div>
-            ) : null}
-          </div>
-            ) : null}
-          </div>
-        </div>
-      </section>
-
       <section id="display-mcp-result" className="scroll-mt-8">
         <SectionHeading title={t.mcpResultTitle} />
         <div className="stage" style={{ alignItems: 'stretch' }}>
@@ -372,23 +302,6 @@ const Display: React.FC<DisplayProps> = ({ language }) => {
         </div>
       </section>
 
-      <section id="display-plugin-banner" className="scroll-mt-8">
-        <SectionHeading title={t.pluginBannerTitle} />
-        <div className="stage">
-          <div className="plugin-banner">
-            <a className="plugin-banner-link" href="#display-plugin-banner">
-              <span className="plugin-banner-icons" aria-hidden="true">
-                <span className="plugin-banner-icon">AI</span>
-                <span className="plugin-banner-icon">C</span>
-                <span className="plugin-banner-icon is-mark">T</span>
-              </span>
-              <span className="plugin-banner-text">{t.pluginBannerOffer}</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
-            </a>
-            <button type="button" className="plugin-banner-dismiss" aria-label={t.pluginBannerDismiss}>×</button>
-          </div>
-        </div>
-      </section>
 
     </div>
   );

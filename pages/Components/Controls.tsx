@@ -179,6 +179,45 @@ const BoardSwitch: React.FC<{
 
 const OPTIONS = ['selectOptionA', 'selectOptionB', 'selectOptionC'] as const;
 
+const CheckedSelect: React.FC<{
+  labels: Record<(typeof OPTIONS)[number] | 'selectLabel', string>;
+}> = ({ labels }) => {
+  const [open, setOpen] = useState(true);
+  const [value, setValue] = useState<(typeof OPTIONS)[number]>('selectOptionA');
+  return (
+    <div>
+      <div className="select-label">{labels.selectLabel}</div>
+      <button
+        type="button"
+        className="select-trigger"
+        data-state={open ? 'open' : 'closed'}
+        onClick={() => setOpen((next) => !next)}
+      >
+        <span>{labels[value]}</span>
+        <ChevronDown />
+      </button>
+      {open && (
+        <div className="select-menu" style={{ marginTop: 8 }}>
+          <span className="select-menu-edge" aria-hidden />
+          <div className="select-menu-body">
+            {OPTIONS.map((option) => (
+              <button
+                key={option}
+                type="button"
+                className={`select-item select-item-check${option === value ? ' is-active' : ''}`}
+                onClick={() => setValue(option)}
+              >
+                <span>{labels[option]}</span>
+                {option === value ? <CheckIcon /> : null}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
 const DefaultSelect: React.FC<{
   labels: Record<(typeof OPTIONS)[number] | 'selectLabel', string>;
 }> = ({ labels }) => {
@@ -526,6 +565,17 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
                 }}
               />
             </div>
+            <div>
+              <div className="state-label">{t.selectCheckVariant}</div>
+              <CheckedSelect
+                labels={{
+                  selectLabel: t.selectLabel,
+                  selectOptionA: t.selectOptionA,
+                  selectOptionB: t.selectOptionB,
+                  selectOptionC: t.selectOptionC,
+                }}
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -625,38 +675,6 @@ const Controls: React.FC<ControlsProps> = ({ language }) => {
             <BoardSlider value={sliderMd} onChange={setSliderMd} />
             <BoardSlider value={sliderTicks} onChange={setSliderTicks} showTicks />
             <BoardSlider value={sliderSm} onChange={setSliderSm} size="sm" />
-          </div>
-        </div>
-      </section>
-
-      <section id="controls-audio" className="scroll-mt-8">
-        <SectionHeading title={t.audioTitle} />
-        <div className="stage" style={{ alignItems: 'stretch' }}>
-          <div className="audio-row">
-            <div className="audio-preview">
-              <button type="button" className="audio-preview-btn" aria-label={t.audioPlay}>
-                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
-              </button>
-            </div>
-            <div className="audio-wave" aria-hidden="true">
-              <svg viewBox="0 0 960 160" preserveAspectRatio="none">
-                {Array.from({ length: 80 }, (_, index) => {
-                  const peak = 0.2 + ((index * 37) % 50) / 70;
-                  const h = Math.max(2, peak * 152);
-                  return (
-                    <rect
-                      key={index}
-                      x={index * 12}
-                      y={80 - h / 2}
-                      width={3}
-                      height={h}
-                      rx={1}
-                      fill={index < 28 ? 'rgba(148,82,255,0.85)' : 'currentColor'}
-                    />
-                  );
-                })}
-              </svg>
-            </div>
           </div>
         </div>
       </section>

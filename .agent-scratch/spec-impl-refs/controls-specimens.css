@@ -1,0 +1,1093 @@
+/* Unlocked current-product ToolPanel / Board control specimens.
+   Tokens re-verified from aigc-web-turbo origin/develop.
+   Scoped under .controlsSpecimens. Demo stages use the site ground #101010. */
+
+.controlsSpecimens .spec {
+  font-size: 12px;
+  line-height: 16px;
+  color: #ffffffa8;
+  margin: 0 0 14px;
+  max-width: 52rem;
+  font-weight: 400;
+}
+
+.controlsSpecimens .stage + .spec {
+  margin-top: 14px;
+}
+
+.controlsSpecimens .badge {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-left: var(--spacing-03);
+  vertical-align: middle;
+  background: #ffffff12;
+  color: #ffffffb0;
+  border: 1px solid #ffffff22;
+}
+
+.controlsSpecimens .state-label {
+  font-size: 12px;
+  line-height: 16px;
+  color: #ffffff80;
+  margin: 0 0 var(--spacing-03);
+}
+
+.controlsSpecimens figure {
+  margin: 0;
+}
+
+.controlsSpecimens .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.controlsSpecimens .stage {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius-05);
+  padding: 64px 48px;
+  overflow: hidden;
+  background: var(--background);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.controlsSpecimens .stage.stage-open {
+  overflow: visible;
+}
+
+/* --- Input: PANEL_INPUT_SURFACE + MID_BOTTOM_GLOW + TextareaParameter inner.
+   Both the shell and the scroller are rounded-[16px] in panelOverlay.ts. --- */
+.controlsSpecimens .prompt-surface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Default ToolPanel column MIN_TOOL_PANEL_WIDTH / --board-tool-width fallback
+     448px, minus form-body p-4 (16px) on each side. Surface itself is w-full
+     of that padded column; it has no width token of its own. */
+  width: 416px;
+  max-width: 100%;
+  border-radius: var(--radius-05);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.controlsSpecimens .prompt-surface::before {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: calc(-20% + 4px);
+  bottom: -10%;
+  z-index: 1;
+  height: 85%;
+  background: radial-gradient(
+    ellipse 85% 90% at 50% 100%,
+    rgba(255, 255, 255, 0.22),
+    transparent 72%
+  );
+  filter: blur(32px);
+  content: '';
+}
+
+.controlsSpecimens .prompt-surface textarea {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  min-height: 240px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-05);
+  padding: var(--spacing-03) var(--spacing-04);
+  resize: none;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: #fff;
+  caret-color: #9452FF;
+}
+
+.controlsSpecimens .prompt-surface textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.controlsSpecimens .prompt-surface textarea::selection {
+  background: var(--topview-purple);
+  color: #fff;
+}
+
+.controlsSpecimens .search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-03);
+  width: min(320px, 100%);
+  height: 40px;
+  margin: 0;
+  padding: 0 var(--spacing-03) 0 var(--spacing-04);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.08);
+  transition: background-color 150ms ease-out;
+}
+
+.controlsSpecimens .search-field:hover,
+.controlsSpecimens .search-field:focus-within,
+.controlsSpecimens .search-field.show-focus {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.controlsSpecimens .search-field.is-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.controlsSpecimens .search-field .icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.controlsSpecimens .search-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: #fff;
+  caret-color: #9452FF;
+}
+
+.controlsSpecimens .search-field input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.controlsSpecimens .search-field input::selection {
+  background: var(--topview-purple);
+  color: #fff;
+}
+
+.controlsSpecimens .search-field input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.controlsSpecimens .search-field kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  height: 22px;
+  margin: 0;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 5px;
+  background: #1a1a1a;
+  color: #c8c8c8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 12px;
+  letter-spacing: 0;
+  user-select: none;
+  box-shadow: 0 2px 1px rgba(52, 52, 52, 0.7);
+}
+
+.controlsSpecimens .search-field kbd span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  font-size: 12px;
+  line-height: 14px;
+}
+
+.controlsSpecimens .search-field kbd span.is-symbol {
+  font-size: 15px;
+}
+
+@media (max-height: 900px) {
+  .controlsSpecimens .prompt-surface textarea {
+    min-height: 192px;
+  }
+}
+
+/* --- Switch: BoardSwitch --- */
+.controlsSpecimens .board-switch {
+  --board-switch-travel: 12px;
+  --board-switch-ov: 1px;
+  --board-switch-dur: 350ms;
+  --board-switch-ease: cubic-bezier(0.34, 1.35, 0.64, 1);
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  height: 20px;
+  width: 32px;
+  padding: var(--spacing-01);
+  border: 0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  background: #6e6e6e;
+  transition: background-color 200ms ease-in-out;
+}
+
+.controlsSpecimens .board-switch[data-size='sm'] {
+  --board-switch-travel: 8px;
+  height: 16px;
+  width: 24px;
+}
+
+.controlsSpecimens .board-switch[data-state='checked'] {
+  background: #9452ff;
+}
+
+.controlsSpecimens .board-switch:focus-visible,
+.controlsSpecimens .board-switch.show-focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #111111, 0 0 0 4px rgba(148, 82, 255, 0.5);
+}
+
+.controlsSpecimens .board-switch:disabled,
+.controlsSpecimens .board-switch.is-disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.controlsSpecimens .board-switch-thumb {
+  pointer-events: none;
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  translate: 0 0;
+}
+
+.controlsSpecimens .board-switch[data-size='sm'] .board-switch-thumb {
+  width: 12px;
+  height: 12px;
+}
+
+.controlsSpecimens .board-switch[data-state='checked'] .board-switch-thumb {
+  translate: var(--board-switch-travel) 0;
+}
+
+/* --- Checkbox: ui/checkbox.tsx. Label row from BackupCodesPanel (gap-2.5, 13px white/70). --- */
+.controlsSpecimens .choice-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-07);
+}
+
+.controlsSpecimens .choice-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-03);
+  margin: 0;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.controlsSpecimens .choice-row.is-disabled {
+  cursor: not-allowed;
+}
+
+.controlsSpecimens .form-checkbox {
+  display: grid;
+  place-content: center;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  padding: var(--spacing-01);
+  flex-shrink: 0;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: transparent;
+  color: hsl(210, 40%, 98%);
+  cursor: pointer;
+}
+
+.controlsSpecimens .form-checkbox.is-checked {
+  border-color: transparent;
+  background: var(--topview-purple);
+}
+
+.controlsSpecimens .form-checkbox:focus-visible,
+.controlsSpecimens .form-checkbox.show-focus {
+  outline: none;
+  box-shadow: 0 0 0 2px hsl(222.2, 84%, 4.9%), 0 0 0 4px hsl(212.7, 26.8%, 83.9%);
+}
+
+.controlsSpecimens .form-checkbox:disabled,
+.controlsSpecimens .form-checkbox.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.controlsSpecimens .form-checkbox .check {
+  width: 16px;
+  height: 16px;
+}
+
+/* --- Radio: VideoResolutionSelector.tsx + RadioChecked. Unchecked is lucide Circle. --- */
+.controlsSpecimens .radio-field {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-05);
+}
+
+.controlsSpecimens .radio-field-label {
+  min-width: 80px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.controlsSpecimens .radio-group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-05);
+  flex-wrap: wrap;
+}
+
+.controlsSpecimens .radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-03);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.controlsSpecimens .radio-option.is-selected {
+  color: #fff;
+}
+
+.controlsSpecimens .radio-mark {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.controlsSpecimens .radio-option:hover .radio-mark,
+.controlsSpecimens .radio-option.show-hover .radio-mark {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* --- Select trigger and glass menu --- */
+.controlsSpecimens .select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-03);
+  width: 12rem;
+  padding: 6px var(--spacing-04);
+  border-radius: var(--radius-04);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 150ms, border-color 150ms, transform 150ms;
+}
+
+.controlsSpecimens .select-trigger:hover,
+.controlsSpecimens .select-trigger.show-hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.controlsSpecimens .select-trigger[data-state='open'],
+.controlsSpecimens .select-trigger.show-open {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.controlsSpecimens .select-trigger:active {
+  transform: scale(0.96);
+}
+
+.controlsSpecimens .select-trigger .chevron {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.4);
+  transition: transform 150ms;
+}
+
+.controlsSpecimens .select-trigger[data-state='open'] .chevron,
+.controlsSpecimens .select-trigger.show-open .chevron {
+  transform: rotate(180deg);
+}
+
+.controlsSpecimens .select-label {
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: var(--spacing-03);
+}
+
+.controlsSpecimens .select-menu {
+  position: relative;
+  overflow: hidden;
+  width: 12rem;
+  border: 0;
+  border-radius: var(--radius-05);
+  padding: 0;
+  color: #fff;
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    var(--background) 0%,
+    var(--background) 65%,
+    color-mix(in srgb, var(--background) 68%, transparent) 100%
+  );
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+  box-shadow:
+    inset 0px -1px 0px 0px rgba(255, 255, 255, 0.16),
+    0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.controlsSpecimens .select-menu::before {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: -80%;
+  bottom: -30%;
+  z-index: 1;
+  height: 90%;
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 100%,
+    rgba(255, 255, 255, 0.45),
+    transparent 70%
+  );
+  filter: blur(48px);
+  content: '';
+}
+
+.controlsSpecimens .select-menu-edge {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000, #000) content-box,
+    linear-gradient(#000, #000) border-box;
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000, #000) content-box,
+    linear-gradient(#000, #000) border-box;
+  mask-composite: exclude;
+  mask-clip: content-box, border-box;
+}
+
+.controlsSpecimens .select-menu-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: var(--spacing-03);
+}
+
+.controlsSpecimens .select-item {
+  border: 0;
+  border-radius: var(--radius-02);
+  padding: var(--spacing-03);
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.controlsSpecimens .select-item:hover,
+.controlsSpecimens .select-item:focus,
+.controlsSpecimens .select-item.is-active,
+.controlsSpecimens .select-item.show-hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  outline: none;
+}
+
+/* MentionReferenceMenu search row: 16px icon, 14px field, #8A8A8A placeholder, menu width 286. */
+.controlsSpecimens .select-menu.is-search {
+  width: 286px;
+}
+
+.controlsSpecimens .select-search {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-03);
+  margin: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: var(--spacing-03) var(--spacing-04);
+  color: #8a8a8a;
+}
+
+.controlsSpecimens .select-search .icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.controlsSpecimens .select-search input {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  outline: none;
+  caret-color: #9452FF;
+}
+
+.controlsSpecimens .select-search input::placeholder {
+  color: #8a8a8a;
+}
+
+.controlsSpecimens .select-search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+/* Same inset on every side. 12px read as too much air; 8px is the inline step. */
+.controlsSpecimens .select-menu.is-search .select-menu-body {
+  padding: var(--spacing-03);
+}
+
+.controlsSpecimens .select-empty {
+  padding: var(--spacing-03) var(--spacing-04);
+  font-size: 12px;
+  line-height: 16px;
+  color: #8a8a8a;
+}
+
+/* BoardSegmentedTabs: 32px pills, gap 8, sliding pill, chip edge. */
+.controlsSpecimens .seg-list {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-03);
+  width: max-content;
+}
+
+.controlsSpecimens .seg-pill {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  height: 32px;
+  transform-origin: left center;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  transition: transform var(--dur-slow) var(--ease-enter);
+}
+
+.controlsSpecimens .seg-tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  margin: 0;
+  padding: 1px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.controlsSpecimens .seg-face {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  padding: 0 var(--spacing-04);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.controlsSpecimens .seg-tab.is-active .seg-face {
+  color: #fff;
+  background: transparent;
+}
+
+.controlsSpecimens .seg-edge {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  padding: 1px;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.04) 40%,
+    rgba(255, 255, 255, 0.04) 60%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000, #000) content-box exclude, linear-gradient(#000, #000);
+}
+
+.controlsSpecimens .seg-tab.is-active .seg-edge {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .controlsSpecimens .seg-tab:not(.is-active):hover .seg-face {
+    background: #3a3a3a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controlsSpecimens .seg-pill {
+    transition: none;
+  }
+}
+
+/* --- Slider: BoardSlider md in board-ui-scope --- */
+.controlsSpecimens .board-slider {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+}
+
+.controlsSpecimens .board-slider-root {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 16px;
+  align-items: center;
+  touch-action: none;
+  user-select: none;
+}
+
+.controlsSpecimens .board-slider.is-sm .board-slider-root {
+  height: 12px;
+}
+
+.controlsSpecimens .board-slider-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  flex-grow: 1;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.controlsSpecimens .board-slider.is-sm .board-slider-track {
+  height: 2px;
+}
+
+.controlsSpecimens .board-slider-range {
+  position: absolute;
+  height: 100%;
+  left: 0;
+  top: 0;
+  background: #9452ff;
+}
+
+.controlsSpecimens .board-slider-thumb {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: none;
+  outline: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.controlsSpecimens .board-slider.is-sm .board-slider-thumb {
+  width: 12px;
+  height: 12px;
+}
+
+.controlsSpecimens .board-slider.is-disabled .board-slider-thumb {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.controlsSpecimens .board-slider-ticks {
+  position: relative;
+  width: 100%;
+  height: 16px;
+  margin-top: var(--spacing-02);
+  pointer-events: none;
+}
+
+.controlsSpecimens .board-slider-tick {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 11px;
+  line-height: 16px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.controlsSpecimens .board-slider-tick.is-current {
+  font-weight: 500;
+  color: #fff;
+}
+
+
+
+.controlsSpecimens .caption {
+  margin-top: var(--spacing-05);
+  max-width: 40rem;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.45);
+  text-align: left;
+  align-self: stretch;
+}
+
+.controlsSpecimens .pending {
+  display: inline;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* --- Board MainToolbar right group (MainToolbar/index.tsx + components, origin/develop b0c5a29) --- */
+.controlsSpecimens .board-toolbar-right {
+  display: flex;
+  height: 32px;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ToolbarIconButton: frame 32px, hover surface 28px #3a3a3a r8, diffuse scale 0.9 -> 1 */
+.controlsSpecimens .toolbar-icon-btn {
+  appearance: none;
+  position: relative;
+  display: flex;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8a8a8a;
+  cursor: pointer;
+}
+
+.controlsSpecimens .toolbar-icon-btn:hover,
+.controlsSpecimens .toolbar-icon-btn.is-active {
+  color: #fff;
+}
+
+.controlsSpecimens .toolbar-icon-btn svg {
+  position: relative;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+}
+
+.controlsSpecimens .toolbar-icon-hover {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-02);
+  background: #3a3a3a;
+  pointer-events: none;
+  transform-origin: center;
+  transform: translate(-50%, -50%) scale(0.9);
+  opacity: 0;
+  transition: transform var(--dur-fast) var(--ease-fast);
+}
+
+.controlsSpecimens .toolbar-icon-btn:hover .toolbar-icon-hover,
+.controlsSpecimens .toolbar-icon-btn.is-active .toolbar-icon-hover {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.controlsSpecimens .toolbar-icon-btn:focus {
+  outline: none;
+}
+
+/* Ohm field, input, textarea, native select. Dark values from design.ohmmmm.com/forms. */
+.controlsSpecimens .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-04);
+  width: min(334px, 100%);
+  text-align: left;
+}
+
+.controlsSpecimens .form-field-label {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #ededed;
+}
+
+.controlsSpecimens .form-field-helper {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: #a1a1a1;
+}
+
+.controlsSpecimens .form-field-control {
+  margin: 0;
+}
+
+.controlsSpecimens .text-input,
+.controlsSpecimens .note-area {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #262626;
+  background: rgba(38, 38, 38, 0.3);
+  color: #ededed;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  caret-color: #9452FF;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.controlsSpecimens .text-input {
+  height: 36px;
+  padding: var(--spacing-02) var(--spacing-04);
+  border-radius: var(--radius-pill);
+}
+
+.controlsSpecimens .note-area {
+  min-height: 64px;
+  padding: var(--spacing-04);
+  border-radius: var(--radius-05);
+  resize: none;
+}
+
+.controlsSpecimens .text-input::placeholder,
+.controlsSpecimens .note-area::placeholder {
+  color: #a1a1a1;
+}
+
+.controlsSpecimens .text-input::selection,
+.controlsSpecimens .note-area::selection {
+  background: var(--topview-purple);
+  color: #fff;
+}
+
+.controlsSpecimens .text-input:focus,
+.controlsSpecimens .note-area:focus {
+  border-color: #ededed;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(237, 237, 237, 0.5);
+}
+
+/* Login field structure, site tokens.
+   Fill #242424. Inset bottom 1px #202020. Radius --radius-02 8px. Padding 12px.
+   Text 14px #fff. Placeholder white 40%.
+   Caret is Purple 400 #9452FF. Focus outline uses --topview-purple (Purple 500 #731DFB).
+   Focus outline 2px, offset 2px. */
+.controlsSpecimens .field-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-05);
+  width: min(334px, 100%);
+}
+
+.controlsSpecimens .login-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-03);
+  width: 100%;
+  max-width: 100%;
+}
+
+.controlsSpecimens .field-stack .form-field {
+  width: 100%;
+}
+
+.controlsSpecimens .login-input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-02);
+  padding: var(--spacing-04);
+  background: #242424;
+  color: #fff;
+  box-shadow: inset 0 -1px 0 #202020;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  outline: none;
+  caret-color: #9452FF;
+  transition: outline 150ms ease-out;
+}
+
+.controlsSpecimens .login-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.controlsSpecimens .login-input:focus,
+.controlsSpecimens .login-input.show-focus {
+  outline: 2px solid var(--topview-purple);
+  outline-offset: 2px;
+}
+
+.controlsSpecimens .login-password {
+  position: relative;
+  width: 100%;
+}
+
+.controlsSpecimens .login-password .login-input {
+  padding-right: var(--spacing-08);
+}
+
+.controlsSpecimens .login-password-toggle {
+  position: absolute;
+  top: 0;
+  right: var(--spacing-02);
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: var(--spacing-07);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-02);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.controlsSpecimens .login-password-toggle:active {
+  transform: scale(0.96);
+}
+
+.controlsSpecimens .login-password-toggle:focus {
+  outline: none;
+}
+
+.controlsSpecimens .login-password-toggle:focus-visible {
+  outline: 2px solid var(--topview-purple);
+  outline-offset: 2px;
+}
+
+.controlsSpecimens .password-eye {
+  width: var(--spacing-05);
+  height: var(--spacing-05);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.7;
+  transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.controlsSpecimens .login-password-toggle:hover .password-eye {
+  opacity: 1;
+}
+
+.controlsSpecimens .password-eye-lid {
+  d: path("M2 12C4 15.2 7.5 17 12 17C16.5 17 20 15.2 22 12C20 15.2 16.5 17 12 17C7.5 17 4 15.2 2 12Z");
+  transition: d 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.controlsSpecimens .login-password-toggle.is-open .password-eye-lid {
+  d: path("M2 12C4 7.84 7.5 5.5 12 5.5C16.5 5.5 20 7.84 22 12C20 16.16 16.5 18.5 12 18.5C7.5 18.5 4 16.16 2 12Z");
+}
+
+.controlsSpecimens .password-eye-lash {
+  opacity: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition:
+    opacity var(--dur-fast) var(--ease-fast),
+    stroke-dashoffset 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.controlsSpecimens .login-password-toggle.is-open .password-eye-lash {
+  opacity: 0;
+  stroke-dashoffset: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controlsSpecimens .password-eye,
+  .controlsSpecimens .password-eye-lid,
+  .controlsSpecimens .password-eye-lash {
+    transition: none;
+  }
+}
+

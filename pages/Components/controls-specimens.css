@@ -207,7 +207,7 @@
   line-height: 12px;
   letter-spacing: 0;
   user-select: none;
-  box-shadow: 0 2px 1px rgba(52, 52, 52, 0.7);
+  box-shadow: 0 1px 0 rgba(52, 52, 52, 0.28);
 }
 
 .controlsSpecimens .search-field kbd span {
@@ -1083,3 +1083,16 @@
   }
 }
 
+
+.controlsSpecimens .select-item-check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-03);
+  width: 100%;
+}
+.controlsSpecimens .select-item-check .check {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}

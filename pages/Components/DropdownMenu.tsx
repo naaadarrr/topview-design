@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Language, translations } from '../../translations';
 import './overlays-specimens.css';
 import './menu-specimens.css';
+import './product-specimens.css';
 
 interface DropdownMenuProps {
   language: Language;
@@ -133,6 +134,107 @@ const BoardSelect: React.FC<{ labels: SelectLabels; triggerLabel: string }> = ({
   );
 };
 
+
+const CheckMark = () => (
+  <svg className="submenu-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M20 6 9 17l-5-5" />
+  </svg>
+);
+
+const PanelEdge = () => <span className="submenu-edge" aria-hidden="true" />;
+
+const SubmenuSpecimen: React.FC<{ language: Language }> = ({ language }) => {
+  const t = translations[language].menu;
+  const [level2Open, setLevel2Open] = useState(true);
+  const [level3Open, setLevel3Open] = useState(true);
+  const [choice, setChoice] = useState('choiceB');
+
+  return (
+    <div className="submenu-specimen">
+      <div className="submenu-panel submenu-level-1" role="menu" aria-label={t.submenuLevel1}>
+        <PanelEdge />
+        <div className="submenu-panel-body">
+          <button type="button" className="submenu-row" role="menuitem">
+            <span>{t.submenuItem}</span>
+          </button>
+          <button
+            type="button"
+            className="submenu-row has-submenu"
+            role="menuitem"
+            aria-haspopup="menu"
+            aria-expanded={level2Open}
+            onClick={() => {
+              setLevel2Open((open) => {
+                if (open) setLevel3Open(false);
+                return !open;
+              });
+            }}
+          >
+            <span>{t.submenuLevel2}</span>
+            <span className="submenu-chevron" aria-hidden="true">›</span>
+          </button>
+          <button type="button" className="submenu-row" role="menuitem">
+            <span>{t.submenuItemAlt}</span>
+          </button>
+        </div>
+      </div>
+
+      {level2Open ? (
+        <div className="submenu-panel submenu-level-2" role="menu" aria-label={t.submenuLevel2}>
+          <PanelEdge />
+          <div className="submenu-panel-body">
+            <button type="button" className="submenu-row" role="menuitem">
+              <span>{t.submenuOption}</span>
+            </button>
+            <button
+              type="button"
+              className="submenu-row has-submenu"
+              role="menuitem"
+              aria-haspopup="menu"
+              aria-expanded={level3Open}
+              onClick={() => setLevel3Open((open) => !open)}
+            >
+              <span>{t.submenuLevel3}</span>
+              <span className="submenu-chevron" aria-hidden="true">›</span>
+            </button>
+            <button type="button" className="submenu-row" role="menuitem">
+              <span>{t.submenuOptionAlt}</span>
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {level2Open && level3Open ? (
+        <div className="submenu-panel submenu-level-3" role="menu" aria-label={t.submenuLevel3}>
+          <PanelEdge />
+          <div className="submenu-panel-body">
+            {[
+              ['choiceA', t.submenuChoiceA],
+              ['choiceB', t.submenuChoiceB],
+              ['choiceC', t.submenuChoiceC],
+            ].map(([value, label]) => {
+              const selected = choice === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  className="submenu-row submenu-choice"
+                  role="menuitemradio"
+                  aria-checked={selected}
+                  onClick={() => setChoice(value)}
+                >
+                  <span>{label}</span>
+                  {selected ? <CheckMark /> : null}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+};
+
 const DropdownMenu: React.FC<DropdownMenuProps> = ({ language }) => {
   const t = translations[language].menu;
   const c = translations[language].controls;
@@ -149,6 +251,12 @@ const DropdownMenu: React.FC<DropdownMenuProps> = ({ language }) => {
       <div className="stage is-popover">
         <BoardSelect labels={selectLabels} triggerLabel={t.trigger} />
       </div>
+      <section id="overlays-submenu" className="scroll-mt-8 submenu-section">
+        <h3 className="site-h3 mb-6">{t.submenuTitle}</h3>
+        <div className="stage is-popover submenu-stage">
+          <SubmenuSpecimen language={language} />
+        </div>
+      </section>
     </div>
   );
 };

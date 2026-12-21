@@ -550,3 +550,25 @@ html.light .site-header-status {
   background: rgba(17, 17, 17, 0.07);
   color: rgba(17, 17, 17, 0.70);
 }
+
+.product-cta.cta-white.logo-download-all {
+  height: 40px;
+  padding: 0 var(--spacing-05);
+  border-radius: var(--radius-pill);
+}
+.logo-download-all:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.product-cta.cta-white.logo-hover-download {
+  height: auto;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  transition:
+    transform 300ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}

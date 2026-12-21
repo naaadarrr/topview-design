@@ -1,0 +1,148 @@
+
+      <section id="controls-composer" className="scroll-mt-8">
+        <SectionHeading title={t.composerTitle} />
+        <div className="stage" style={{ alignItems: 'stretch' }}>
+          <form className="composer" onSubmit={(event) => event.preventDefault()}>
+            <div className="composer-attachments" id="attachments-demo">
+              <div className="file-chip">
+                <span className="file-chip-thumb" aria-hidden="true" />
+                <span>{t.composerFileName}</span>
+                <button type="button" aria-label={t.composerRemoveFile}>×</button>
+              </div>
+            </div>
+            <textarea
+              readOnly
+              placeholder={t.composerPlaceholder}
+              defaultValue=""
+              aria-label={t.composerPlaceholder}
+            />
+            <div className="composer-bottom">
+              <div className="composer-tools">
+                <button type="button">{t.composerAddFiles}</button>
+                <button type="button">{t.composerScene}</button>
+              </div>
+              <button type="button" className="composer-send" aria-label={t.composerSend}>
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="controls-motion" className="scroll-mt-8">
+        <SectionHeading title={t.motionTitle} />
+        <div className="stage" style={{ alignItems: 'stretch' }}>
+          <div className="motion-block">
+            <div className="motion-template-grid">
+              {[t.motionTemplateA, t.motionTemplateB, t.motionTemplateC].map((label, index) => (
+                <button
+                  key={label}
+                  type="button"
+                  className="motion-card"
+                  aria-pressed={index === 0}
+                  onClick={() => setMotionTemplate(index)}
+                >
+                  <div className="motion-card-face" />
+                  <p className="motion-card-title">{label}</p>
+                </button>
+              ))}
+            </div>
+            <div className="motion-agents" role="group" aria-label={t.motionAgentsAria}>
+              <button type="button" aria-pressed={motionAgent === 'codex'} onClick={() => setMotionAgent('codex')}>
+                {t.motionAgentCodex}
+              </button>
+              <button type="button" aria-pressed={motionAgent === 'other'} onClick={() => setMotionAgent('other')}>
+                {t.motionAgentOther}
+              </button>
+            </div>
+            <div className="motion-dock">
+              <div className="motion-reference">{t.motionPickStyle}</div>
+              <div className="motion-fields">
+                <textarea readOnly placeholder={t.motionPromptPlaceholder} defaultValue="" />
+                <div className="motion-toolbar">
+                  <button type="button" className="motion-add" aria-label={t.motionAdd}>+</button>
+                  <div className="motion-ratio-wrap">
+                    <button
+                      type="button"
+                      className="motion-setting"
+                      aria-expanded={ratioOpen}
+                      onClick={() => setRatioOpen((open) => !open)}
+                    >
+                      {motionRatio}
+                      <span aria-hidden="true">▾</span>
+                    </button>
+                    {ratioOpen ? (
+                      <div className="motion-ratio-menu" role="listbox" aria-label={t.motionRatioAria}>
+                        {['16:9', '9:16', '1:1'].map((ratio) => (
+                          <button
+                            key={ratio}
+                            type="button"
+                            role="option"
+                            aria-checked={motionRatio === ratio}
+                            onClick={() => {
+                              setMotionRatio(ratio);
+                              setRatioOpen(false);
+                            }}
+                          >
+                            {ratio}
+                          </button>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                  <label className="motion-setting motion-duration">
+                    <span aria-hidden="true">⏱</span>
+                    <input
+                      type="range"
+                      min={5}
+                      max={30}
+                      value={motionDuration}
+                      onChange={(event) => setMotionDuration(Number(event.target.value))}
+                      style={{ ['--fill' as string]: `${((motionDuration - 5) / 25) * 100}%` }}
+                      aria-label={t.motionDurationAria}
+                    />
+                    <output>{motionDuration}s</output>
+                  </label>
+                </div>
+              </div>
+              <button type="button" className="motion-submit" disabled>
+                {t.motionSubmit}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="controls-audio" className="scroll-mt-8">
+        <SectionHeading title={t.audioTitle} />
+        <div className="stage" style={{ alignItems: 'stretch' }}>
+          <div className="audio-row">
+            <div className="audio-preview">
+              <button type="button" className="audio-preview-btn" aria-label={t.audioPlay}>
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+              </button>
+            </div>
+            <div className="audio-wave" aria-hidden="true">
+              <svg viewBox="0 0 960 160" preserveAspectRatio="none">
+                {Array.from({ length: 80 }, (_, index) => {
+                  const peak = 0.2 + ((index * 37) % 50) / 70;
+                  const h = Math.max(2, peak * 152);
+                  return (
+                    <rect
+                      key={index}
+                      x={index * 12}
+                      y={80 - h / 2}
+                      width={3}
+                      height={h}
+                      rx={1}
+                      fill={index < 28 ? 'rgba(148,82,255,0.85)' : 'currentColor'}
+                    />
+                  );
+                })}
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>

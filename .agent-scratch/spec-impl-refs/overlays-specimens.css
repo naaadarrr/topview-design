@@ -1,0 +1,849 @@
+/* Overlays specimens — mem608 stage shell, product values only. */
+.overlaySpecimens {
+  font-family: Inter, "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.overlaySpecimens .stage {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius-05);
+  padding: 64px 48px;
+  min-height: 320px;
+  overflow: hidden;
+  background: var(--background);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlaySpecimens .stage.is-popover,
+.overlaySpecimens .stage.is-tooltip {
+  overflow: visible;
+}
+.overlaySpecimens .stage.is-popover {
+  justify-content: center;
+  min-height: 420px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  background: #101010;
+}
+
+html.dark .site-docs .overlaySpecimens .stage.is-popover,
+html.light .site-docs .overlaySpecimens .stage.is-popover {
+  background-color: #101010;
+}
+
+.overlaySpecimens .badge {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-left: var(--spacing-03);
+  vertical-align: middle;
+  background: #ffffff12;
+  color: #ffffffb0;
+  border: 1px solid #ffffff22;
+}
+
+.overlaySpecimens .caption {
+  margin-top: var(--spacing-05);
+  font-family: Inter, "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.45);
+  max-width: 42rem;
+}
+
+.overlaySpecimens .overlay-trigger {
+  position: relative;
+  isolation: isolate;
+  --rim-top: 0.32;
+  --rim-bot: 0.22;
+  appearance: none;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-02);
+  padding: var(--spacing-03) var(--spacing-05);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.overlaySpecimens .overlay-trigger::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, var(--rim-top)), rgba(255, 255, 255, var(--rim-bot)) 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.overlaySpecimens .overlay-trigger:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.overlaySpecimens .overlay-trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #8a8a8a;
+}
+
+/* Board glass popover: BoardPopoverContent (ToolPanel/components/primitives/BoardPopover/index.tsx)
+   with PANEL_OVERLAY_SURFACE_CLASS + PANEL_OVERLAY_EDGE_CLASS + PANEL_OVERLAY_MOTION_CLASS
+   (ToolPanel/constants/panelOverlay.ts), origin/develop b0c5a29.
+   Shell: !overflow-hidden !border-0 rounded-panel (16px) !p-0 text-white; sideOffset 8.
+   Width w-72 and side bottom / align end from MainToolbar/components/FilterMenu/index.tsx. */
+.overlaySpecimens .popover-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.overlaySpecimens .share-panel {
+  position: absolute;
+  top: calc(100% + var(--spacing-03));
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-05);
+  width: 288px;
+  margin-left: -144px;
+  padding: var(--spacing-05);
+  border: 0;
+  border-radius: var(--radius-05);
+  background: var(--background);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.68),
+    0 10px 24px rgba(0, 0, 0, 0.22);
+  animation: boardPopoverIn var(--dur-slow) var(--ease-enter);
+}
+
+.overlaySpecimens .share-panel::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(217, 237, 254, 0.12),
+    inset 0 1px 0 rgba(217, 237, 254, 0.14);
+}
+
+.overlaySpecimens .share-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-02);
+}
+
+.overlaySpecimens .share-title {
+  margin: 0;
+  font-family: Outfit, "Instrument Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #fff;
+}
+
+.overlaySpecimens .share-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(237, 237, 237, 0.55);
+}
+
+.overlaySpecimens .share-link {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  min-width: 0;
+  border: 0;
+  border-radius: var(--radius-02);
+  background: #242424;
+  box-shadow: inset 0 -1px 0 #343434;
+  padding-left: var(--spacing-04);
+}
+
+.overlaySpecimens .share-link input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #ededed;
+  font: inherit;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  outline: none;
+}
+
+.overlaySpecimens .share-copy {
+  flex-shrink: 0;
+  height: 28px;
+  margin-right: var(--spacing-02);
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(237, 237, 237, 0.72);
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.overlaySpecimens .share-copy:hover {
+  color: #ededed;
+  background: rgba(255, 255, 255, 0.06);
+}
+@media (max-width: 720px) {
+  .overlaySpecimens .popover-wrap {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  .overlaySpecimens .popover-panel,
+  .overlaySpecimens .share-panel {
+    left: 50%;
+    right: auto;
+    width: min(18rem, 100%);
+    margin-left: calc(min(18rem, 100%) / -2);
+  }
+}
+
+.overlaySpecimens .popover-panel {
+  position: absolute;
+  top: calc(100% + var(--spacing-03));
+  right: 0;
+  z-index: 50;
+  width: 18rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-05);
+  padding: 0;
+  color: #fff;
+  outline: none;
+  background-color: transparent;
+  background-image: linear-gradient(to bottom, var(--background) 0%, var(--background) 65%, color-mix(in srgb, var(--background) 68%, transparent) 100%);
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+  box-shadow:
+    inset 0px -1px 0px 0px rgba(255, 255, 255, 0.16),
+    0 16px 40px rgba(0, 0, 0, 0.55);
+  transform-origin: top right;
+  /* popover.tsx animate-in fade-in-0 zoom-in-95 slide-in-from-top-2; 250ms cubic-bezier(0.22,1,0.36,1) */
+  animation: boardPopoverIn var(--dur-slow) var(--ease-enter);
+}
+
+@keyframes boardPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlaySpecimens .popover-panel,
+  .overlaySpecimens .share-panel {
+    animation: none;
+  }
+}
+
+/* PANEL_OVERLAY_SURFACE_CLASS before: bottom glow */
+.overlaySpecimens .popover-panel::before {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: -80%;
+  bottom: -30%;
+  z-index: 1;
+  height: 90%;
+  background: radial-gradient(ellipse 70% 55% at 50% 100%, rgba(255, 255, 255, 0.45), transparent 70%);
+  filter: blur(48px);
+  content: '';
+}
+
+/* PANEL_OVERLAY_EDGE_CLASS: 1px masked edge, white 6% / 4% / 20% top to bottom */
+.overlaySpecimens .popover-edge {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.2) 100%);
+  -webkit-mask:
+    linear-gradient(#000, #000) content-box,
+    linear-gradient(#000, #000) border-box;
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000, #000) content-box,
+    linear-gradient(#000, #000) border-box;
+  mask-composite: exclude;
+  mask-clip: content-box, border-box;
+}
+
+/* OVERLAY_SCROLL_CLASS: relative z-[2] max-h-[min(480px,...)] p-2. Text size not set by source (待定). */
+.overlaySpecimens .popover-body {
+  position: relative;
+  z-index: 2;
+  max-height: 480px;
+  overflow-y: auto;
+  padding: var(--spacing-03);
+}
+
+.overlaySpecimens .popover-source {
+  margin-top: var(--spacing-02);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  word-break: break-all;
+}
+
+/* Shared Assets rename: SharedAssetRenameDialog.tsx on BoardDialogContent.
+   Primitive defaults (p-6, gap-4, w-full, shadow-lg) plus this caller's overrides. */
+.overlaySpecimens .dialog-dim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.6);
+  z-index: 1;
+}
+
+.overlaySpecimens .dialog-panel {
+  position: relative;
+  isolation: isolate;
+  z-index: 2;
+  display: grid;
+  width: 100%;
+  max-width: 28rem;
+  gap: var(--spacing-05);
+  margin: 0;
+  border: 0;
+  --rim-top: 0.10;
+  --rim-bot: 0.04;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 50%), rgba(23, 23, 23, 0.92);
+  color: #ffffff;
+  padding: var(--spacing-06);
+  border-radius: var(--radius-05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(3px) saturate(1.1);
+  -webkit-backdrop-filter: blur(3px) saturate(1.1);
+}
+
+.overlaySpecimens .dialog-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, var(--rim-top)), rgba(255, 255, 255, var(--rim-bot)) 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.overlaySpecimens .dialog-title {
+  margin: 0;
+  font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.overlaySpecimens .dialog-field {
+  display: grid;
+  gap: var(--spacing-03);
+  font-size: 14px;
+  line-height: 20px;
+  color: #8A8A8A;
+}
+
+.overlaySpecimens .dialog-input {
+  box-sizing: border-box;
+  height: 40px;
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--spacing-04);
+  border: 0;
+  border-radius: var(--radius-02);
+  background: #242424;
+  color: #ffffff;
+  box-shadow: inset 0 -1px 0 #202020;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  caret-color: #9452FF;
+  outline: none;
+}
+
+.overlaySpecimens .dialog-input:focus {
+  outline: 2px solid #9452ff;
+  outline-offset: 2px;
+}
+
+.overlaySpecimens .dialog-footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  gap: var(--spacing-03);
+  margin-top: var(--spacing-06);
+}
+
+.overlaySpecimens .dialog-cancel {
+  appearance: none;
+  padding: var(--spacing-03) var(--spacing-05);
+  border: 0;
+  border-radius: var(--radius-02);
+  background: #242424;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 0 #454547,
+    inset 0 -1px 0 0 #202020;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.overlaySpecimens .dialog-cancel:hover {
+  background: var(--fill);
+}
+
+.overlaySpecimens .dialog-save {
+  appearance: none;
+  padding: var(--spacing-03) var(--spacing-05);
+  border: 0;
+  border-radius: var(--radius-02);
+  background-color: rgba(255, 255, 255, 0.86);
+  background-image: none;
+  color: #181818;
+  box-shadow:
+    inset 0 1px 0 0 #fff,
+    inset 0 -1px 0 0 #c4c4c4;
+  font-family: Inter, -apple-system, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.overlaySpecimens .dialog-save:hover {
+  background-color: #fff;
+}
+
+.overlaySpecimens .dialog-save:disabled,
+.overlaySpecimens .dialog-save:disabled:hover {
+  background-color: rgba(255, 255, 255, 0.86);
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlaySpecimens .dialog-cancel,
+  .overlaySpecimens .dialog-save {
+    transition: none;
+  }
+}
+
+.overlaySpecimens .dialog-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 48px;
+  pointer-events: none;
+}
+
+.overlaySpecimens .dialog-layer .dialog-panel {
+  pointer-events: auto;
+}
+
+/* FilterMenu sections from Board toolbar, b0c5a29: Rating, Date, Source, Creator.
+   Chip colors are that file's Tailwind defaults: sky, amber-400, indigo, emerald. */
+.overlaySpecimens .date-filter-rule {
+  height: 1px;
+  margin: var(--spacing-03) 0;
+  background: rgba(255, 255, 255, 0.05);
+}
+.overlaySpecimens .date-filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-03);
+}
+.overlaySpecimens .date-filter-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-03);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.6);
+}
+.overlaySpecimens .date-filter-label svg { color: #38bdf8; }
+.overlaySpecimens .date-filter-label.is-rating svg { color: #fbbf24; }
+.overlaySpecimens .date-filter-label.is-source svg { color: #818cf8; }
+.overlaySpecimens .date-filter-label.is-creator svg { color: #34d399; }
+.overlaySpecimens .date-filter-rating {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-04);
+}
+.overlaySpecimens .date-filter-op { position: relative; }
+.overlaySpecimens .date-filter-op-trigger,
+.overlaySpecimens .date-filter-custom,
+.overlaySpecimens .date-filter-creator {
+  appearance: none;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+.overlaySpecimens .date-filter-op-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  padding: var(--spacing-01) var(--spacing-03);
+  border-radius: var(--radius-01);
+  background: rgb(255 255 255 / 0.05);
+  color: rgb(255 255 255 / 0.5);
+  font-size: 11px;
+  font-weight: 500;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.overlaySpecimens .date-filter-op-trigger:hover,
+.overlaySpecimens .date-filter-op-trigger.is-on {
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+.overlaySpecimens .date-filter-op-trigger svg { opacity: 0.6; }
+.overlaySpecimens .date-filter-op-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 2;
+  min-width: 176px;
+  padding: var(--spacing-02);
+  border-radius: var(--radius-04);
+  background: #1e1e1e;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.overlaySpecimens .date-filter-op-menu button {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-03);
+  width: 100%;
+  margin: 0;
+  padding: 6px var(--spacing-03);
+  border: 0;
+  border-radius: var(--radius-02);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.overlaySpecimens .date-filter-op-menu button span:first-child {
+  width: 12px;
+  color: rgb(255 255 255 / 0.5);
+  text-align: center;
+}
+.overlaySpecimens .date-filter-op-menu button span:nth-child(2) { flex: 1; }
+.overlaySpecimens .date-filter-op-menu button:hover { background: rgb(255 255 255 / 0.06); }
+.overlaySpecimens .date-filter-stars { display: flex; align-items: center; }
+.overlaySpecimens .date-filter-star {
+  margin: 0;
+  padding: var(--spacing-01);
+  border: 0;
+  background: transparent;
+  color: rgb(255 255 255 / 0.2);
+  cursor: pointer;
+}
+.overlaySpecimens .date-filter-star:hover { color: rgb(255 255 255 / 0.4); }
+.overlaySpecimens .date-filter-star:disabled { opacity: 0.3; cursor: not-allowed; }
+.overlaySpecimens .date-filter-star.is-threshold { transform: scale(1.1); }
+.overlaySpecimens .date-filter-star svg.is-lit { color: #fbbf24; fill: #fbbf24; }
+.overlaySpecimens .date-filter-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  padding: 0;
+  background: transparent;
+  color: rgb(255 255 255 / 0.4);
+  font-size: 11px;
+}
+.overlaySpecimens .date-filter-custom:hover { color: rgb(255 255 255 / 0.6); }
+.overlaySpecimens .date-filter-preset.is-source {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+}
+.overlaySpecimens .date-filter-preset.is-source[aria-pressed="true"],
+.overlaySpecimens .date-filter-preset.is-source[aria-pressed="true"]:hover {
+  background: rgb(99 102 241 / 0.2);
+  color: #a5b4fc;
+}
+.overlaySpecimens .date-filter-count { font-size: 10px; color: rgb(255 255 255 / 0.4); }
+.overlaySpecimens .date-filter-preset.is-source[aria-pressed="true"] .date-filter-count { color: #818cf8; }
+.overlaySpecimens .date-filter-creator {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-03);
+  width: 100%;
+  padding: 6px var(--spacing-03);
+  border-radius: var(--radius-01);
+  background: rgb(255 255 255 / 0.05);
+  color: rgb(255 255 255 / 0.6);
+  font-size: 11px;
+  text-align: left;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.overlaySpecimens .date-filter-creator:hover {
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+.overlaySpecimens .date-filter-creator[aria-pressed="true"],
+.overlaySpecimens .date-filter-creator[aria-pressed="true"]:hover {
+  background: rgb(16 185 129 / 0.2);
+  color: #6ee7b7;
+}
+.overlaySpecimens .date-filter-creator[aria-pressed="true"] .date-filter-count,
+.overlaySpecimens .date-filter-creator[aria-pressed="true"] svg { color: #34d399; }
+.overlaySpecimens .date-filter-avatar {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #10b981;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.overlaySpecimens .date-filter-creator-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.overlaySpecimens .date-filter-clear,
+.overlaySpecimens .date-filter-preset {
+  appearance: none;
+  border: 0;
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.overlaySpecimens .date-filter-clear {
+  padding: 0;
+  background: transparent;
+  font-size: 10px;
+  color: rgb(255 255 255 / 0.4);
+}
+.overlaySpecimens .date-filter-clear:hover { color: rgb(255 255 255 / 0.6); }
+.overlaySpecimens .date-filter-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--spacing-03);
+}
+.overlaySpecimens .date-filter-preset {
+  padding: var(--spacing-02) var(--spacing-03);
+  border-radius: var(--radius-01);
+  background: rgb(255 255 255 / 0.05);
+  color: rgb(255 255 255 / 0.6);
+  font-size: 11px;
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.overlaySpecimens .date-filter-preset:hover {
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+.overlaySpecimens .date-filter-preset[aria-pressed="true"],
+.overlaySpecimens .date-filter-preset[aria-pressed="true"]:hover {
+  background: rgb(14 165 233 / 0.2);
+  color: #7dd3fc;
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlaySpecimens .date-filter-preset,
+  .overlaySpecimens .date-filter-op-trigger,
+  .overlaySpecimens .date-filter-creator { transition: none; }
+}
+
+/* Bot memory tour. Values from aigc-web-turbo GuideBubble/index.module.css.
+   The box and arrow are one outline. An overlay, not a glass material. Not locked. */
+.overlaySpecimens .stage.is-tour {
+  min-height: 0;
+}
+.overlaySpecimens .tour-specimen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-04);
+  width: 100%;
+}
+.overlaySpecimens .guide-bubble {
+  --guide-bubble-bg: rgb(18 18 20 / 0.92);
+  --guide-bubble-bg-solid: rgb(20 20 24 / 0.92);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-04);
+  width: max-content;
+  min-width: 240px;
+  max-width: min(320px, 100%);
+  padding: var(--spacing-05);
+  border-radius: 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #b3b3b3;
+}
+.overlaySpecimens .guide-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-03);
+}
+.overlaySpecimens .guide-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-04);
+}
+.overlaySpecimens .guide-title {
+  flex: 1;
+  margin: 0;
+  color: #cba6ff;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.overlaySpecimens .guide-body {
+  margin: 0;
+  color: #b3b3b3;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+.overlaySpecimens .guide-highlight {
+  color: #fff;
+  font-weight: 500;
+}
+.overlaySpecimens .guide-close {
+  margin: calc(var(--spacing-01) * -1) calc(var(--spacing-01) * -1) 0 0;
+  padding: var(--spacing-01);
+  border: 0;
+  border-radius: var(--radius-02);
+  background: transparent;
+  color: rgb(255 255 255 / 0.6);
+  cursor: pointer;
+}
+.overlaySpecimens .guide-close:hover {
+  color: rgb(255 255 255 / 0.9);
+  background: rgb(255 255 255 / 0.1);
+}
+.overlaySpecimens .guide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-03);
+}
+.overlaySpecimens .guide-step {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding-right: var(--spacing-03);
+  color: rgb(255 255 255 / 0.35);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 500;
+}
+.overlaySpecimens .guide-action {
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid rgb(255 255 255 / 0.03);
+  border-radius: var(--radius-02);
+  background: #3a3a3a;
+  color: #fff;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.overlaySpecimens .guide-action:hover {
+  opacity: 0.9;
+}
+.overlaySpecimens .guide-surface {
+  position: absolute;
+  z-index: -1;
+  left: -80px;
+  top: -80px;
+  pointer-events: none;
+  isolation: isolate;
+  background: var(--guide-bubble-bg);
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
+  backdrop-filter: blur(30px) saturate(140%);
+}
+.overlaySpecimens .guide-stroke-layer {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.overlaySpecimens .tour-replay {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.overlaySpecimens .tour-note {
+  margin: var(--spacing-05) 0 0;
+  min-height: 18px;
+  font-size: 13px;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.62);
+  text-align: center;
+  width: 100%;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .overlaySpecimens .guide-surface {
+    background: var(--guide-bubble-bg-solid);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .overlaySpecimens .guide-surface {
+    background: var(--guide-bubble-bg-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

@@ -83,7 +83,7 @@
 .menuSpecimens .menu-separator {
   height: 1px;
   margin: var(--spacing-02) calc(var(--spacing-02) * -1);
-  background: hsl(217.2, 32.6%, 17.5%);
+  background: var(--border-subtle);
 }
 
 /* New: keep the existing 12rem menu width independently of the centered demo trigger. */
@@ -232,4 +232,130 @@
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-03);
+}
+
+/* Submenu: generic menu, second level, and third level. Later panels open to the right. */
+.menuSpecimens .submenu-section {
+  margin-top: 64px;
+}
+.menuSpecimens .submenu-stage {
+  overflow: visible;
+  min-height: 360px;
+}
+.menuSpecimens .submenu-specimen {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  width: 192px;
+}
+.menuSpecimens .submenu-panel {
+  position: relative;
+  overflow: hidden;
+  width: 192px;
+  border: 0;
+  border-radius: var(--radius-05);
+  padding: 0;
+  color: #fff;
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    var(--background) 0%,
+    var(--background) 65%,
+    color-mix(in srgb, var(--background) 68%, transparent) 100%
+  );
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+  box-shadow:
+    inset 0px -1px 0px 0px rgba(255, 255, 255, 0.16),
+    0 16px 40px rgba(0, 0, 0, 0.55);
+}
+.menuSpecimens .submenu-panel::before {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: -80%;
+  bottom: -30%;
+  z-index: 1;
+  height: 90%;
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 100%,
+    rgba(255, 255, 255, 0.45),
+    transparent 70%
+  );
+  filter: blur(48px);
+  content: "";
+}
+.menuSpecimens .submenu-edge {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000, #000) content-box,
+    linear-gradient(#000, #000) border-box;
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000, #000) content-box,
+    linear-gradient(#000, #000) border-box;
+  mask-composite: exclude;
+  mask-clip: content-box, border-box;
+}
+.menuSpecimens .submenu-panel-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: var(--spacing-03);
+}
+.menuSpecimens .submenu-level-2,
+.menuSpecimens .submenu-level-3 {
+  position: absolute;
+  top: 0;
+}
+.menuSpecimens .submenu-level-2 {
+  left: calc(100% + 8px);
+}
+.menuSpecimens .submenu-level-3 {
+  left: calc(200% + 16px);
+}
+.menuSpecimens .submenu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-03);
+  width: 100%;
+  padding: var(--spacing-03);
+  border: 0;
+  border-radius: var(--radius-02);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+.menuSpecimens .submenu-row:hover,
+.menuSpecimens .submenu-row[aria-expanded="true"],
+.menuSpecimens .submenu-row[aria-checked="true"] {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.menuSpecimens .submenu-chevron {
+  color: #8a8a8a;
+  font-size: 16px;
+  line-height: 20px;
+}
+.menuSpecimens .submenu-check {
+  width: 16px;
+  height: 16px;
+  flex: none;
 }
