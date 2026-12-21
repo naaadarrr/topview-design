@@ -640,7 +640,8 @@ html.light [data-light-ready] .hover-seedance::after {
 }
 
 /* 2. .hover-poster: framed poster. Dark = --tv-shadow-poster (top specular rim, hairline, short drop).
-   Light = #FFFFFF surface with --tv-shadow-poster (whisper drop plus a 0.5px hairline). */
+   Light = #FFFFFF surface with --tv-shadow-poster (whisper drop plus a 0.5px hairline).
+   Hover shifts the fill to --surface-raised #FAFAFA, lifts a short two-step shadow, and darkens the rim. */
 html.light [data-light-ready] .hover-poster {
   background: #FFFFFF;
   box-shadow: var(--tv-shadow-poster);
@@ -656,9 +657,7 @@ html.light [data-light-ready] .hover-poster .edge {
 /* 3. .hover-quickstart: calm flat base, no resting bevel. Dark = #090A0A (deepest of the four);
    hover draws a thin rim, a soft glow rises from the bottom center and a 1px highlight line runs along the bottom.
    Light = calm flat --fill #F5F5F5, with a fine --border-subtle 1px rim at rest and box-shadow none.
-   --fill stays apart from --surface #FFFFFF so the hover bottom glow can read as pure white.
-   Hover keeps the same three cues: the rim deepens to --border-strong, a pure white glow rises
-   from the bottom center, and a white bottom line runs along the floor. Fill stays --fill. */
+   Hover hides the glow and floor, lifts a short shadow, and darkens the rim to --border-strong. Fill stays --fill. */
 html.light [data-light-ready] .hover-quickstart,
 html.light [data-light-ready] .hover-quickstart .media,
 html.light [data-light-ready] .hover-quickstart:hover,
@@ -667,17 +666,16 @@ html.light [data-light-ready] .hover-quickstart:hover .media {
 }
 html.light [data-light-ready] .hover-quickstart {
   box-shadow: none;
+  transition: box-shadow var(--dur-base) ease;
 }
 html.light [data-light-ready] .hover-quickstart .edge {
   box-shadow: inset 0 0 0 1px var(--border-subtle);
 }
-html.light [data-light-ready] .hover-quickstart .glow {
-  background:
-    radial-gradient(ellipse 90% 80% at 50% 100%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0) 62%),
-    radial-gradient(120% 18% at 50% 100%, #FFFFFF 0%, rgba(255, 255, 255, 0.55) 40%, rgba(255, 255, 255, 0) 100%);
-}
-html.light [data-light-ready] .hover-quickstart .floor {
-  background: linear-gradient(to right, rgba(255, 255, 255, 0), #FFFFFF, rgba(255, 255, 255, 0));
+html.light [data-light-ready] .hover-quickstart .glow,
+html.light [data-light-ready] .hover-quickstart .floor,
+html.light [data-light-ready] .hover-quickstart:hover .glow,
+html.light [data-light-ready] .hover-quickstart:hover .floor {
+  opacity: 0;
 }
 
 /* 4. .hf-tile. Dark glass, kept as the model:
@@ -722,19 +720,25 @@ html.light [data-light-ready] .hf-tile {
   }
 
   html.light [data-light-ready] .hover-poster:hover {
+    background: var(--surface-raised);
     box-shadow:
-      0 1px 2px 0 rgba(0, 0, 0, 0.06),
-      inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+      0 4px 12px rgba(0, 0, 0, 0.07),
+      0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+  html.light [data-light-ready] .hover-poster:hover .art {
+    background: var(--surface-raised);
   }
   html.light [data-light-ready] .hover-poster:hover .edge {
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
   }
 
-  html.light [data-light-ready] .hover-quickstart:hover .edge {
+  html.light [data-light-ready] .hover-quickstart:hover {
     box-shadow:
-      inset 0 0 0 1px var(--border-strong),
-      inset 0 1px 0 #FFFFFF,
-      inset 0 -1px 0 #FFFFFF;
+      0 2px 6px rgba(0, 0, 0, 0.08),
+      0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  html.light [data-light-ready] .hover-quickstart:hover .edge {
+    box-shadow: inset 0 0 0 1px var(--border-strong);
   }
 
   html.light [data-light-ready] .hf-tile:hover {
