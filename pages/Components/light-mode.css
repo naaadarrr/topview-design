@@ -117,23 +117,31 @@ html.light [data-light-ready] .search-field kbd {
   color: var(--text-muted);
   box-shadow: inset 0 0 0 1px var(--border-subtle);
 }
-/* Light segment track: stronger recessed inset shadow. Selected pill stays the white rounded block.
-   The track stroke is drawn by its own edge, darker at the top and lighter along the bottom. */
+/* Light segment track: soft fill with a light top recess and no hard outer rim.
+   Selected pill is a white block lifted by a short shadow, with a transparent
+   border so the size stays stable. The dark gradient edge stays off. */
 html.light [data-light-ready] .home-mode-tabs {
   background: var(--fill);
   box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.12),
-    inset 0 3px 6px rgba(0, 0, 0, 0.08);
+    inset 0 1px 2.5px rgba(0, 0, 0, 0.06),
+    inset 0 0 1px rgba(0, 0, 0, 0.04);
 }
 html.light [data-light-ready] .home-mode-indicator {
-  background: var(--surface);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), inset 0 0 0 1px var(--border-subtle);
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border: 1px solid transparent;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.04),
+    0 1px 3px rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.05);
 }
-html.light [data-light-ready] .home-mode-edge {
-  background: none;
-}
+html.light [data-light-ready] .home-mode-edge,
 html.light [data-light-ready] .home-mode-tabs > .home-mode-edge.is-soft {
-  background: linear-gradient(180deg, var(--border-subtle) 0%, var(--border-subtle) 45%, #F0F0F0 100%);
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+  padding: 0;
+  opacity: 0;
 }
 html.light [data-light-ready] .home-mode-tab {
   color: var(--text-muted);
