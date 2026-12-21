@@ -6,6 +6,9 @@ interface TypographyProps {
   language: Language;
 }
 
+const VIDEO_SPECIMEN_FONTS_HREF =
+  'https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Google+Sans+Flex:opsz,wght@6..144,400&family=League+Gothic&family=Lexend+Deca:wght@400;700&family=Montserrat:wght@500&family=Saira+Extra+Condensed:wght@700&display=swap';
+
 const Typography: React.FC<TypographyProps> = ({ language }) => {
   const t = translations[language].typography;
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -35,6 +38,16 @@ const Typography: React.FC<TypographyProps> = ({ language }) => {
         window.removeEventListener('resize', checkScroll);
       };
     }
+  }, []);
+
+  useEffect(() => {
+    const id = 'video-specimen-fonts';
+    if (document.getElementById(id)) return;
+    const link = document.createElement('link');
+    link.id = id;
+    link.rel = 'stylesheet';
+    link.href = VIDEO_SPECIMEN_FONTS_HREF;
+    document.head.appendChild(link);
   }, []);
 
   const exhibitionItems = [

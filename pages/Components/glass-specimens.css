@@ -656,7 +656,7 @@
 }
 
 .glassSpecimens .stage:has(.material-field) {
-  background: #566887 url('/glass-backdrop.webp') center / cover no-repeat;
+  background: #566887 url('/assets/materials-frost-backdrop.webp') center / cover no-repeat;
   border: 0;
 }
 
