@@ -66,7 +66,7 @@ The Icons page does not set `[data-light-ready]`, so the Gray role variables on 
 
 `html.light .site-docs .text-white` sets the page text to `#111111`. Glyphs that use `currentColor` follow that. Size captions stay `#8a8a8a`.
 
-Under `html.light` and a `[data-light-ready]` ancestor elsewhere, `index.css` sets `--background`, `--surface`, `--surface-raised`, `--fill`, `--text`, `--text-secondary`, `--text-muted`, `--border-subtle`, `--border-strong`, and `--overlay` to the light hexes in the Color role table. The `--tv-color-*` names in that table are not written into `index.css`. This chapter does not rename either set. An icon color of its own for that ancestor is pending.
+Under `html.light` and a `[data-light-ready]` ancestor elsewhere, `tokens/generated/tokens.css` (imported by `index.css`) switches the `--tv-color-*` variables (and their legacy short-name aliases) to the light hexes in the Color role table. An icon color of its own for that ancestor is pending.
 
 ## Example
 

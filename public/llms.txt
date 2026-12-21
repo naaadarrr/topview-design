@@ -8,6 +8,7 @@ Read in this order.
 
 1. https://topview-design.vercel.app/design.md
 2. https://topview-design.vercel.app/tokens/neutral.json
+3. https://topview-design.vercel.app/tokens/tokens.json
 
 ## Foundations
 
@@ -38,6 +39,13 @@ Read in this order.
 ## Rules
 
 - [Rules](https://topview-design.vercel.app/md/rules.md): Rules copies whenToUse, never, and notFor from the contract. The Rules page stays hidden. This file does not change the contract.
+
+## Tokens
+
+- [Foundation tokens](https://topview-design.vercel.app/tokens/tokens.json): every Foundation token with its --tv-* name, older name, dark and light values, whenToUse, notFor, and status.
+- [Token CSS](https://topview-design.vercel.app/tokens/tokens.css): the --tv-* variables. Dark is :root. Light overrides are under html.light.
+- [Tailwind theme](https://topview-design.vercel.app/tokens/tailwind-theme.css): Tailwind v4 @theme mapping to the --tv-* variables.
+- [Neutral roles](https://topview-design.vercel.app/tokens/neutral.json): the Gray role table.
 
 ## Aliases
 

@@ -1,0 +1,53 @@
+/* Code area: one command in a rounded box, copy action inside on the right. */
+
+.code-area {
+  position: relative;
+  width: 100%;
+}
+
+.code-area-box {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--spacing-05) 6.5rem var(--spacing-05) var(--spacing-06);
+  border: 1px solid transparent;
+  border-radius: var(--radius-04);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  line-height: 22px;
+  white-space: pre;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.code-area-box code {
+  font: inherit;
+  color: inherit;
+}
+
+.code-area-copy {
+  position: absolute;
+  top: 50%;
+  right: var(--spacing-03);
+  transform: translateY(-50%);
+}
+
+.code-area-copy-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+/* Light mode: the docs panel is #F5F5F5, so the box is white with a visible hairline. */
+html.light .site-docs .code-area-box {
+  border-color: rgba(0, 0, 0, 0.1);
+  background: #ffffff;
+  color: #181818;
+}
+
+@media (max-width: 767px) {
+  .code-area-box {
+    padding: var(--spacing-04) 6rem var(--spacing-04) var(--spacing-05);
+  }
+}

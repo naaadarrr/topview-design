@@ -378,7 +378,6 @@ const App: React.FC = () => {
                   </>
                 )}
               </div>
-              <span className="site-header-status">Under construction</span>
               </div>
               <div className="justify-self-end flex items-center gap-3 min-w-0">
                 <SiteSearch language={language} onNavigate={handleNavigate} />
@@ -406,7 +405,7 @@ const App: React.FC = () => {
                 ref={mainRef}
                 className="site-frame site-docs min-w-0 min-h-0 h-full overflow-y-auto overflow-x-hidden overscroll-contain"
               >
-                <div className="px-12 py-6 md:py-8 h-full min-w-0">
+                <div className="site-docs-inner py-6 md:py-8 h-full min-w-0">
                   <div className="w-full min-w-0 max-w-full">
                     {renderContent()}
                   </div>

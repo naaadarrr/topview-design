@@ -1,4 +1,5 @@
 import catalog from './catalog.json' with { type: 'json' };
+import tokensCatalog from './tokens-catalog.json' with { type: 'json' };
 import { MCP_URL, ORIGIN, pageUrl, sectionByIdOrTitle, type AgentSectionId } from './sections.js';
 
 export const PROTOCOL_VERSION = '2025-03-26';
@@ -57,7 +58,7 @@ const TOOLS = [
   },
   {
     name: 'search_docs',
-    description: 'Case-insensitive search across chapter markdown. Returns matching paragraphs and addresses.',
+    description: 'Case-insensitive search across chapter markdown and the Foundation token catalog (/tokens/tokens.json). Returns matching paragraphs and addresses. Token hits use id "tokens".',
     inputSchema: {
       type: 'object',
       properties: {
@@ -115,7 +116,51 @@ function searchDocs(query: string) {
       snippets,
     });
   }
+  hits.push(...searchTokens(needle));
   return hits;
+}
+
+type TokenEntry = {
+  name: string;
+  group: string;
+  legacy?: string;
+  dark: unknown;
+  light?: unknown;
+  whenToUse?: string;
+  notFor?: string;
+  status?: string;
+};
+
+const TOKEN_ENTRIES = (tokensCatalog as { tokens: TokenEntry[] }).tokens;
+const TOKENS_URL = ORIGIN + '/tokens/tokens.json';
+
+function tokenLine(token: TokenEntry): string {
+  const parts = [token.name];
+  if (token.legacy) parts.push('(legacy ' + token.legacy + ')');
+  parts.push(typeof token.dark === 'string' ? token.dark : JSON.stringify(token.dark));
+  if (token.light != null && token.light !== token.dark) parts.push('light ' + String(token.light));
+  if (token.status) parts.push('status ' + token.status);
+  if (token.whenToUse) parts.push('whenToUse: ' + token.whenToUse);
+  if (token.notFor) parts.push('notFor: ' + token.notFor);
+  return parts.join(' | ');
+}
+
+/** Foundation tokens from tokens/foundation.tokens.json, generated into agent/tokens-catalog.json. */
+function searchTokens(needle: string) {
+  if (needle === 'tokens' || needle === 'token' || needle === 'foundation tokens') {
+    return [
+      {
+        id: 'tokens',
+        title: 'Foundation tokens',
+        page: TOKENS_URL,
+        markdown: TOKENS_URL,
+        snippets: [TOKEN_ENTRIES.length + ' Foundation tokens. Catalog: ' + TOKENS_URL + '. CSS: ' + ORIGIN + '/tokens/tokens.css.'],
+      },
+    ];
+  }
+  const snippets = TOKEN_ENTRIES.map(tokenLine).filter((line) => line.toLowerCase().includes(needle));
+  if (snippets.length === 0) return [];
+  return [{ id: 'tokens', title: 'Foundation tokens', page: TOKENS_URL, markdown: TOKENS_URL, snippets: snippets.slice(0, 40) }];
 }
 
 function asRecord(value: unknown): Record<string, unknown> {

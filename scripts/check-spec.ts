@@ -38,8 +38,15 @@ const indexCss = read('index.css');
 if (!inventory.includes('height: 39px') || !buttonCss.includes('height: 39px')) {
   throw new Error('primary specimen is no longer 39px; do not keep the docs claim');
 }
-if (!indexCss.includes('--radius-01: 6px;')) {
-  throw new Error('--radius-01 is no longer 6px');
+const generatedTokensCss = read('tokens/generated/tokens.css');
+if (!/@import ['"](?:\.\/|\/)?tokens\/generated\/tokens\.css['"];/.test(indexCss)) {
+  throw new Error('index.css no longer imports tokens/generated/tokens.css');
+}
+if (!generatedTokensCss.includes('--tv-radius-01: 6px;')) {
+  throw new Error('--tv-radius-01 is no longer 6px');
+}
+if (!generatedTokensCss.includes('--radius-01: var(--tv-radius-01);')) {
+  throw new Error('--radius-01 is no longer an alias of --tv-radius-01');
 }
 if (!inventory.includes('border-radius: var(--radius-01)') || !buttonCss.includes('border-radius: var(--radius-01)')) {
   throw new Error('link specimen no longer uses --radius-01');
