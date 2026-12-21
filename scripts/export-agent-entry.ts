@@ -161,7 +161,7 @@ The tooltip specimen is \`--radius-02\` (8px). Menu item is \`--radius-02\` (8px
 ### Shadow
 
 [Shadow](${chapter('shadow')}) sets \`--tv-shadow-sm\` and \`--tv-shadow-poster\`.
-Poster reads \`--tv-shadow-poster\`. Light Poster fill is \`#FFFFFF\`.
+Poster reads \`--tv-shadow-poster\`. Light Poster rest fill is \`#FFFFFF\` with a wash to \`#F2F2F2\`. Light Poster hover fill is \`#FFFFFF\`.
 Do not invent a heavier drop.
 
 ### Typography

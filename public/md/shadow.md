@@ -17,6 +17,7 @@ The Poster hover card (`.hover-poster`) reads `--tv-shadow-poster`.
 
 - Light fill is `#FFFFFF`.
 - Light shadow is the light value of `--tv-shadow-poster`.
+- Light hover fill is `#FFFFFF`. Light hover shadow is `0 4px 12px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05)`.
 - Dark shadow is the dark value of `--tv-shadow-poster`.
 - Frost, Flat, and Glass keep their own edges.
 
