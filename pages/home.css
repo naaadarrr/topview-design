@@ -32,7 +32,7 @@ html.dark .home-page {
   justify-content: flex-start;
   width: 100%;
   height: 100%;
-  padding: 140px 24px 48px;
+  padding: 210px 24px 48px;
   box-sizing: border-box;
 }
 
@@ -170,56 +170,6 @@ html.dark .home-cta-secondary:hover {
 
 html.dark .home-cta:focus-visible {
   outline-color: rgba(255, 255, 255, 0.86);
-}
-
-.home-compat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.home-compat-caption {
-  margin: 0;
-  font-family: var(--tv-font-sans);
-  font-size: 13px;
-  line-height: 20px;
-  letter-spacing: normal;
-  font-weight: 400;
-  text-align: center;
-  color: rgba(0, 0, 0, 0.55);
-}
-
-html.dark .home-compat-caption {
-  color: var(--tv-color-text-secondary);
-}
-
-.home-compat-icons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-}
-
-.home-compat-icon {
-  display: inline-flex;
-  width: 20px;
-  height: 20px;
-}
-
-.home-compat-icon svg {
-  display: block;
-  width: 20px;
-  height: 20px;
-}
-
-.home-compat-icon-mono {
-  color: rgba(0, 0, 0, 0.95);
-}
-
-html.dark .home-compat-icon-mono {
-  color: #ffffff;
 }
 
 @media (max-width: 480px) {

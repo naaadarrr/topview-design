@@ -3,7 +3,6 @@ import { Language } from '../translations';
 import SiteBrandLockup from '../components/SiteBrandLockup';
 import SiteThemeToggle from '../components/SiteThemeToggle';
 import { prefetchComponentsPage, prefetchWorkingWithAi } from '../lib/prefetchPages';
-import { ClaudeIcon, CursorIcon, McpIcon, OpenAiIcon } from './HomeToolIcons';
 import './home.css';
 
 type HomeProps = {
@@ -48,24 +47,6 @@ const Home: React.FC<HomeProps> = ({ language, onHome }) => (
           >
             Browse components
           </a>
-        </div>
-
-        <div className="home-compat">
-          <p className="home-compat-caption">Works with Claude, Codex, Cursor, and MCP</p>
-          <div className="home-compat-icons" aria-hidden="true">
-            <span className="home-compat-icon">
-              <ClaudeIcon />
-            </span>
-            <span className="home-compat-icon home-compat-icon-mono">
-              <OpenAiIcon />
-            </span>
-            <span className="home-compat-icon home-compat-icon-mono">
-              <CursorIcon />
-            </span>
-            <span className="home-compat-icon home-compat-icon-mono">
-              <McpIcon />
-            </span>
-          </div>
         </div>
       </div>
     </div>
