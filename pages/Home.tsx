@@ -23,10 +23,10 @@ const Home: React.FC<HomeProps> = ({ language, onHome }) => (
         <h1 className="home-title font-sans">
           The design system
           <br />
-          behind Topview.
+          behind Topview
         </h1>
         <p className="home-subtitle">
-          Live specs, tokens, and components for designers, engineers, and coding agents.
+          Live specs, tokens, and components for designers, engineers, and coding agents
         </p>
       </div>
 
@@ -51,7 +51,7 @@ const Home: React.FC<HomeProps> = ({ language, onHome }) => (
         </div>
 
         <div className="home-compat">
-          <p className="home-compat-caption">Works with Claude, Codex, Cursor, and MCP.</p>
+          <p className="home-compat-caption">Works with Claude, Codex, Cursor, and MCP</p>
           <div className="home-compat-icons" aria-hidden="true">
             <span className="home-compat-icon">
               <ClaudeIcon />
