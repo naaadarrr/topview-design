@@ -20,6 +20,19 @@ html.dark .home-page {
   z-index: 2;
 }
 
+/* Welcome header stays frameless. Keep the inner-page 1px border box so logo, search, and theme do not shift. */
+.home-page .home-topbar .site-header,
+html.dark .home-page .home-topbar .site-header,
+html.light .home-page .home-topbar .site-header {
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent !important;
+  background-color: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
 .home-hero {
   display: flex;
   flex-direction: column;
