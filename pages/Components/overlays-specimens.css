@@ -1,6 +1,6 @@
 /* Overlays specimens — mem608 stage shell, product values only. */
 .overlaySpecimens {
-  font-family: Inter, "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--tv-font-sans, "Instrument Sans", ui-sans-serif, system-ui, sans-serif);
 }
 
 .overlaySpecimens .stage {
@@ -50,7 +50,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
 
 .overlaySpecimens .caption {
   margin-top: var(--spacing-05);
-  font-family: Inter, "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--tv-font-sans, "Instrument Sans", ui-sans-serif, system-ui, sans-serif);
   font-size: 12px;
   line-height: 18px;
   color: rgba(255, 255, 255, 0.45);
@@ -460,7 +460,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   max-width: min(320px, 100%);
   padding: var(--spacing-05);
   border-radius: var(--radius-05);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--tv-font-sans, "Instrument Sans", ui-sans-serif, system-ui, sans-serif);
   color: #b3b3b3;
 }
 .overlaySpecimens .guide-text {
@@ -549,6 +549,7 @@ html.light .site-docs .overlaySpecimens .stage.is-popover {
   border: 0;
   background: transparent;
   color: rgb(255 255 255 / 0.55);
+  font-family: var(--tv-font-sans, "Instrument Sans", ui-sans-serif, system-ui, sans-serif);
   font-size: 12px;
   line-height: 16px;
   font-weight: 500;

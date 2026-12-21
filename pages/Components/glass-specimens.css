@@ -7,7 +7,7 @@
 .glassSpecimens {
   --accent: var(--topview-purple);
   --accent-press: #6418E0;
-  font-family: Inter, "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--tv-font-sans, "Instrument Sans", ui-sans-serif, system-ui, sans-serif);
   font-size: 13px;
   line-height: 18px;
   font-weight: 500;

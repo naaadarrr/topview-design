@@ -89,7 +89,7 @@ The menu specimens are https://topview-design.vercel.app/#components-overlays/ov
 3. **Dots menu.** An icon button with three horizontal dots (32px frame, aria-label "More actions") opens quick actions for a card or a project row: Rename, Duplicate, Copy link, a separator, and Delete in the danger tone. The menu is right-aligned to the button.
 4. **Labeled menu.** A text trigger opens a menu with section titles (.tv-menu-heading) above groups of actions. The specimen uses Recent and Organize as titles, then a danger Delete after a separator. Titles are not action rows: 12px / 16px, weight 500, --text-muted, with 4px 8px padding (8px top on the first title). Add them with type: "label" on a registry menu item.
 
-Every panel uses the Board glass panel from the registry (registry/dropdown-menu): 192px wide, radius 16px, 8px body padding, 8px item radius, 16px icons, and Esc or an outside click closes it.
+Every panel uses the Board glass panel from the registry (registry/dropdown-menu): 192px wide, radius 16px, 8px body padding, 8px item radius, 16px icons, and Esc or an outside click closes it. Menu items use Instrument Sans. The face is `--tv-font-sans`, with fallbacks `"Instrument Sans", ui-sans-serif, system-ui, sans-serif`.
 
 ### Do not
 
