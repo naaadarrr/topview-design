@@ -191,10 +191,12 @@ Under `html.light` and a `[data-light-ready]` ancestor, `tokens/generated/tokens
 Copied from `pages/Components/light-mode.css`:
 
 - Tag border is `--border-strong`. Tag text is `--text-secondary`.
-- Avatar size caption is `#737373`. Dock name is `--text`.
-- Card title is `--text`. Card meta is `#737373`. The stronger meta is `--text-secondary`.
-- The active voice tab fill is `--text` and its text is `#FFFFFF`. An inactive voice tab is `--text-muted`.
-- The active home tab face is `--fill`. Its label is `--text`. An inactive home tab label is `--text-muted`.
-- The display card shell keeps the frost fill (white 76% from `.material-frost`). Its light shadow is `inset 0 0 0 1px var(--border-subtle), 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.06)`. Hover uses `--border-strong`.
+- Avatar size caption is `#737373`. Dock name is `--text`. Avatar group overflow chip fill is `--fill` and text is `--text-secondary`.
+- Card title is `--text`. Card meta is `#737373`. The stronger meta is `--text-secondary`. Empty cover is `--fill`. Mosaic cells are `--border-subtle`.
+- The active voice tab fill is `--text` and its text is `#FFFFFF`. An inactive voice tab is `--text-muted`. Voice tab focus is `0 0 0 2px var(--surface), 0 0 0 4px rgba(115, 29, 251, 0.5)`.
+- Sub-tool hover text is `--text`. The active sub-tool fill is `--fill`, text is `--text`, and the inset rim is `var(--border-subtle)`. The dark `::before` is hidden. The underline is `linear-gradient(to right, transparent, rgba(10, 10, 10, 0.45), transparent)`.
+- Home tab chip padding is 0. The face fill is transparent. The active chip shadow is `0 4px 12px -3px rgba(0, 0, 0, 0.14)`. The active face, and the hover fill, are `rgba(207, 207, 207, 0.62)` with `linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 50%)` and `inset 0 1px 0 #FFFFFF, inset 0 0 0 1px rgba(168, 168, 168, 0.75)`. The chip edge background is none. An inactive label is `--tv-color-text-muted`. An active label, and an inactive hover label, are `--tv-color-text`. Inactive hover also takes the same `0 4px 12px -3px rgba(0, 0, 0, 0.14)` shadow.
+- The display card shell keeps the frost fill (white 76% from `.material-frost`). Its light shadow is `inset 0 0 0 1px var(--border-subtle), 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.06)`. Hover uses `--border-strong` and `0 2px 4px rgba(0, 0, 0, 0.05), 0 12px 26px rgba(0, 0, 0, 0.08)`. The dark `::after` shadow is none.
+- Status badge ink on a light page is `color-mix(in srgb, var(--badge-ink) 52%, #000)`.
 
-A light value for the HOT and NEW badge fills is pending. Those fills are not given a separate light rule in that file.
+A separate light fill for the HOT and NEW badge faces is pending. Those fills are not given a separate light rule in that file.

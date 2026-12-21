@@ -78,7 +78,7 @@ pending.
 
 ### Allowed
 
-Skeleton is drawn from the content's own layout: a bar for each line of text and a block for each image or control. The fill is white 4.5% (`rgb(255 255 255 / 0.045)`) and the highlight is white 9%. A slow shimmer crosses the bars and holds still under reduced motion. There is no border. Radius is --radius-03. On a light stage (`html.light`) the fill is black 6% (`rgb(0 0 0 / 0.06)`) and the highlight is black 11% (`rgb(0 0 0 / 0.11)`), on a `#FAFAFA` card with a `#E5E5E5` edge.
+Skeleton is drawn from the content's own layout: a bar for each line of text and a block for each image or control. The fill is white 4.5% (`rgb(255 255 255 / 0.045)`) and the highlight is white 9%. A slow shimmer crosses the bars and holds still under reduced motion. There is no border. Radius is --radius-03. On a light stage (`html.light`) the fill is `--border-subtle` (`#E5E5E5`) and the highlight is `#D6D6D6`, on a `#FFFFFF` card with a `#E5E5E5` edge. `registry/skeleton.css` copies those light values.
 
 ### Example
 
@@ -92,4 +92,6 @@ Do not add a border to the skeleton bars.
 
 Under `html.light` and a `[data-light-ready]` ancestor, `tokens/generated/tokens.css` (imported by `index.css`) switches the `--tv-color-*` variables (and their legacy short-name aliases) to the light hexes in the Color role table.
 
-Skeleton light fill and highlight are in the Allowed section above. A white toast is an inverse layer, not the light theme. Toast icon colors in light mode, from `pages/Components/light-mode.css`, are success `#15803D`, warning `#B45309`, error `#DC2626`, and info `#1D4ED8`.
+Skeleton light fill and highlight are in the Allowed section above. `.skel-figure figcaption` is `--text-muted`. `.skel-dock` and `.skel-account` fill is `--surface` with an inset `--border-subtle` rim. `.skel-icon` and `.skel-line` fill is `--border-subtle`.
+
+A white toast is an inverse layer, not the light theme. Light toast fill is `--surface`, text is `--text`, and shadow is `0 0 0 1px var(--border-subtle), 0 1px 2px rgba(0, 0, 0, 0.06), 0 10px 28px -4px rgba(0, 0, 0, 0.10)`. Title is `--text`. Body is `--text-muted`. The dark frost (`::before`) is hidden. Toast trigger light rules match the overlay trigger: `--text`, black rim, hover `rgba(0, 0, 0, 0.04)`, focus `--topview-purple`. Toast icon colors in light mode, from `pages/Components/light-mode.css`, are success `#15803D`, warning `#B45309`, error `#DC2626`, and info `#1D4ED8`.

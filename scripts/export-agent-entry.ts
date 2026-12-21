@@ -190,6 +190,8 @@ A switch takes effect as soon as it is flipped.
 The unsized primary specimen is 39px tall. Sized primary heights are 28, 32, 36, 40, and 48. The 28px size uses padding 0 8px (--spacing-03), type 12px / 16px, and weight 500.
 Radius is 8px (\`--radius-02\`) on those sizes and on white, neutral, outline, ghost, and danger.
 Link uses \`--radius-01\`, which is 6px.
+Primary is the brand fill \`#731DFB\`. White is the high-contrast fill: white in dark mode, \`#0A0A0A\` with \`#FFFFFF\` text in light mode.
+Copy the dark and light rules in the Buttons chapter and in \`registry/button.css\`.
 Do not invent a new variant, height, or radius.
 
 ### Overlays
@@ -209,7 +211,7 @@ Do not invent a badge, tag, or card.
 
 [Toast](${chapter('toast')}) places feedback at the top of the page.
 Tones are Success, Error, Warning, and Info.
-Skeleton is drawn from the content's own layout: a bar for each line of text, a block for each image or control. Fill white 4.5%, highlight white 9%, slow shimmer that holds still under reduced motion. No border. Radius is --radius-03. On a light stage the fill is black 6% and the highlight black 11%.
+Skeleton is drawn from the content's own layout: a bar for each line of text, a block for each image or control. Fill white 4.5%, highlight white 9%, slow shimmer that holds still under reduced motion. No border. Radius is --radius-03. On a light stage the fill is \`--border-subtle\` (\`#E5E5E5\`) and the highlight is \`#D6D6D6\`.
 Do not copy the toast dock as glass.
 [Empty](${chapter('empty')}) is a separate chapter.
 

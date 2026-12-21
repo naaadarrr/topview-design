@@ -275,3 +275,45 @@
     transition: none;
   }
 }
+
+/* Light mode. Copied from pages/Components/menu-specimens.css and
+   pages/Components/light-mode.css. */
+html.light .tv-menu-panel {
+  color: var(--text, #0A0A0A);
+  background-image: none;
+  background-color: var(--surface, #FFFFFF);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 12px 32px -4px rgba(0, 0, 0, 0.10);
+}
+html.light .tv-menu-panel::before {
+  display: none;
+}
+html.light .tv-menu-edge {
+  background: var(--border-subtle, #E5E5E5);
+}
+html.light .tv-menu-item {
+  color: var(--text, #0A0A0A);
+}
+html.light .tv-menu-item:hover,
+html.light .tv-menu-item:focus-visible,
+html.light .tv-menu-popup .tv-menu-item:focus,
+html.light .tv-menu-item.is-selected,
+html.light .tv-menu-item[aria-expanded="true"],
+html.light .tv-menu-item[aria-checked="true"] {
+  background: var(--fill, #F5F5F5);
+  color: var(--text, #0A0A0A);
+}
+html.light .tv-menu-item.is-danger {
+  color: var(--tv-danger-ink, #DC2626);
+}
+html.light .tv-menu-item.is-danger:hover,
+html.light .tv-menu-item.is-danger:focus-visible,
+html.light .tv-menu-popup .tv-menu-item.is-danger:focus,
+html.light .tv-menu-item.is-danger.is-selected {
+  background: rgba(220, 38, 38, 0.08);
+  color: var(--tv-danger-ink, #DC2626);
+}
+html.light .tv-menu-heading {
+  color: var(--text-muted, #737373);
+}
