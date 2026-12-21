@@ -4,8 +4,6 @@ import SiteBrandLockup from '../components/SiteBrandLockup';
 import SiteThemeToggle from '../components/SiteThemeToggle';
 import { prefetchComponentsPage, prefetchWorkingWithAi } from '../lib/prefetchPages';
 import { ClaudeIcon, CursorIcon, McpIcon, OpenAiIcon } from './HomeToolIcons';
-import '../registry/button.css';
-import './Components/light-mode.css';
 import './home.css';
 
 type HomeProps = {
@@ -14,7 +12,7 @@ type HomeProps = {
 };
 
 const Home: React.FC<HomeProps> = ({ language, onHome }) => (
-  <div className="home-page" data-light-ready="">
+  <div className="home-page">
     <header className="home-topbar">
       <SiteBrandLockup brandLine="topview" onClick={onHome} />
       <SiteThemeToggle language={language} />
@@ -35,7 +33,7 @@ const Home: React.FC<HomeProps> = ({ language, onHome }) => (
       <div className="home-actions">
         <div className="home-ctas">
           <a
-            className="product-cta cta-white"
+            className="home-cta home-cta-primary"
             href="#working-with-ai"
             onMouseEnter={prefetchWorkingWithAi}
             onFocus={prefetchWorkingWithAi}
@@ -43,7 +41,7 @@ const Home: React.FC<HomeProps> = ({ language, onHome }) => (
             Get started
           </a>
           <a
-            className="product-button board-type neutral-board"
+            className="home-cta home-cta-secondary"
             href="#components-controls"
             onMouseEnter={prefetchComponentsPage}
             onFocus={prefetchComponentsPage}
