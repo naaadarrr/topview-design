@@ -23,7 +23,7 @@ Radius sets `--radius-00` through `--radius-pill` for corners in the product.
 |---|---|---|
 | Icon tile | `--radius-00` · 4px | The spacing page diagram `.space-nest-icon`, 16×16. |
 | Tooltip | `--radius-02` · 8px | The tooltip specimen `.tt`. |
-| Tab | pill / 8px / 20px | `.voice-tab` is `--radius-pill`. `.subtool-btn` is `--radius-02` (8px). `.home-tab-chip` is 20px. |
+| Tab | pill / 8px / 20px | `.voice-tab` is `--radius-pill`. `.subtool-btn` is `--radius-02` (8px). `.home-tab-chip` is `--radius-pill`. |
 | Button | `--radius-02` · 8px | The button specimen, except link, which uses `--radius-01` (6px). |
 | Icon | `--radius-02` · 8px | The hover icon specimen `.module-icon`, 32×32. |
 | Menu item | `--radius-02` · 8px | The dropdown specimen `.tv-menu-item`. |

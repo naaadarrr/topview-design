@@ -223,13 +223,18 @@
   align-items: center;
   padding: 1px;
   border: 0;
-  border-radius: 20px;
+  border-radius: var(--radius-pill);
   background: none;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--tv-text-body-size, 14px);
+  line-height: var(--tv-text-body-line-height, 20px);
   font-weight: 500;
   cursor: pointer;
-  outline: none;
+}
+
+.displaySpecimens .home-tab-chip:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 2px;
 }
 
 .displaySpecimens .home-tab-chip-face {
@@ -239,8 +244,8 @@
   height: 100%;
   align-items: center;
   overflow: hidden;
-  border-radius: 19px;
-  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  padding: 0 var(--tv-space-05);
   color: rgba(255, 255, 255, 0.72);
   background: rgba(255, 255, 255, 0.03);
 }
@@ -252,7 +257,7 @@
 .displaySpecimens .home-tab-chip-hover-fill {
   position: absolute;
   inset: 0;
-  border-radius: 19px;
+  border-radius: var(--radius-pill);
   pointer-events: none;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.08) 100%);
   opacity: 0;
@@ -267,7 +272,7 @@
 .displaySpecimens .home-tab-chip-edge {
   position: absolute;
   inset: 0;
-  border-radius: 20px;
+  border-radius: var(--radius-pill);
   padding: 1px;
   pointer-events: none;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.04) 60%, rgba(255, 255, 255, 0.4) 100%);
