@@ -568,13 +568,15 @@ html.dark .site-docs .product-toast-stage {
   font-weight: 400;
 }
 
-/* Sidebar directory + page titles: Instrument Serif. Body stays Instrument Sans. */
+/* Sidebar directory: Instrument Sans. Page titles: Darker Grotesque. */
 .site-sidebar .nav-page,
 .site-sidebar .nav-group-label,
-.site-sidebar .nav-category-label,
+.site-sidebar .nav-category-label {
+  font-family: var(--tv-font-sans, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif) !important;
+}
 h1.site-h1,
 h1.overview-title {
-  font-family: 'Instrument Serif', ui-serif, serif !important;
+  font-family: var(--tv-font-display, 'Darker Grotesque', sans-serif) !important;
 }
 
 .site-header-product {

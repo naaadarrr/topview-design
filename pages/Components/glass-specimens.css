@@ -134,7 +134,7 @@
     inset 0 3px 0 -1.5px rgba(255, 255, 255, 0.4),
     inset 0 -2.5px 0 -1.5px rgba(255, 255, 255, 0.4),
     inset 0 -1px 4px 0 rgba(0, 0, 0, 0.24),
-    0 4px 12px -3px rgba(0, 0, 0, 0.5);
+    var(--tv-shadow-sm);
   transition: transform var(--dur-fast) var(--ease-fast), box-shadow var(--dur-fast) var(--ease-fast);
 }
 .glassSpecimens .arrow-final::before {
@@ -169,7 +169,7 @@
     inset 0 3px 0 -1.5px rgba(255, 255, 255, 0.5),
     inset 0 -2.5px 0 -1.5px rgba(255, 255, 255, 0.5),
     inset 0 -1px 4px 0 rgba(0, 0, 0, 0.2),
-    0 4px 16px -3px rgba(0, 0, 0, 0.45),
+    var(--tv-shadow-sm),
     0 0 18px rgba(255, 255, 255, 0.14);
 }
 .glassSpecimens .arrow-final:hover::before,
@@ -185,7 +185,7 @@
     inset 0 3px 0 -1.5px rgba(255, 255, 255, 0.55),
     inset 0 -2.5px 0 -1.5px rgba(255, 255, 255, 0.55),
     inset 0 -1px 4px 0 rgba(0, 0, 0, 0.22),
-    0 2px 8px -3px rgba(0, 0, 0, 0.5),
+    var(--tv-shadow-sm),
     0 0 14px rgba(255, 255, 255, 0.16);
 }
 
@@ -767,7 +767,7 @@
     inset 0 3px 0 -1.5px rgba(255, 255, 255, 0.4),
     inset 0 -2.5px 0 -1.5px rgba(255, 255, 255, 0.4),
     inset 0 -1px 4px 0 rgba(0, 0, 0, 0.24),
-    0 4px 12px -3px rgba(0, 0, 0, 0.5);
+    var(--tv-shadow-sm);
   transition:
     opacity var(--dur-fast) var(--ease-fast),
     transform var(--dur-fast) var(--ease-fast),
@@ -821,7 +821,7 @@
     inset 0 3px 0 -1.5px rgba(255, 255, 255, 0.5),
     inset 0 -2.5px 0 -1.5px rgba(255, 255, 255, 0.5),
     inset 0 -1px 4px 0 rgba(0, 0, 0, 0.2),
-    0 4px 16px -3px rgba(0, 0, 0, 0.45),
+    var(--tv-shadow-sm),
     0 0 18px rgba(255, 255, 255, 0.14);
 }
 .glassSpecimens .module-icon:hover::before,
@@ -837,7 +837,7 @@
     inset 0 3px 0 -1.5px rgba(255, 255, 255, 0.55),
     inset 0 -2.5px 0 -1.5px rgba(255, 255, 255, 0.55),
     inset 0 -1px 4px 0 rgba(0, 0, 0, 0.22),
-    0 2px 8px -3px rgba(0, 0, 0, 0.5),
+    var(--tv-shadow-sm),
     0 0 14px rgba(255, 255, 255, 0.16);
 }
 @media (prefers-reduced-motion: reduce) {

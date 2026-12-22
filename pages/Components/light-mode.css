@@ -11,6 +11,35 @@ html.light [data-light-ready] {
   --guide-bubble-bg-solid: rgb(255 255 255 / 0.96);
 }
 
+/* Light glass base (Shawn 2026-12-22): the approved light Banner arrow recipe, as one set of
+   custom properties. Scoped to html.light [data-light-ready] so var(--tv-shadow-sm) resolves to
+   the light shadow token (defined on html.light [data-light-ready] in tokens/generated/tokens.css)
+   instead of the dark :root shadow. */
+html.light [data-light-ready] {
+  --tv-glass-light-bg: var(--tv-material-frost-thin-bg, rgb(255 255 255 / 0.56));
+  --tv-glass-light-sheen: radial-gradient(85% 45% at 45% 0%, rgba(255, 255, 255, 0.85), transparent 100%),
+    radial-gradient(80% 40% at 55% 100%, rgba(255, 255, 255, 0.75), transparent 100%);
+  --tv-glass-light-filter: var(--tv-material-frost-thin-filter, blur(12px) saturate(1.3));
+  --tv-glass-light-rim: conic-gradient(
+    rgba(0, 0, 0, 0.07) 0deg,
+    rgba(0, 0, 0, 0.05) 45deg,
+    rgba(0, 0, 0, 0.24) 90deg,
+    rgba(0, 0, 0, 0.11) 120deg,
+    rgba(0, 0, 0, 0.12) 135deg,
+    rgba(0, 0, 0, 0.09) 180deg,
+    rgba(0, 0, 0, 0.05) 225deg,
+    rgba(0, 0, 0, 0.24) 270deg,
+    rgba(0, 0, 0, 0.10) 300deg,
+    rgba(0, 0, 0, 0.10) 315deg,
+    rgba(0, 0, 0, 0.07) 360deg
+  );
+  --tv-glass-light-shadow: inset 0 2px 0 -1px #FFFFFF, inset 0 -1.5px 0 -1px rgba(0, 0, 0, 0.04), var(--tv-shadow-sm);
+  --tv-glass-light-shadow-hover: inset 0 2px 0 -1px #FFFFFF, inset 0 -1.5px 0 -1px rgba(0, 0, 0, 0.06), var(--tv-shadow-sm);
+  --tv-glass-light-shadow-press: inset 0 2px 0 -1px #FFFFFF, inset 0 -1.5px 0 -1px rgba(0, 0, 0, 0.07), var(--tv-shadow-sm);
+  --tv-glass-light-hover-sheen: radial-gradient(ellipse 90% 80% at 50% 100%, rgba(0, 0, 0, 0.035), transparent 62%),
+    radial-gradient(120% 18% at 50% 100%, rgba(0, 0, 0, 0.025) 0%, rgba(0, 0, 0, 0.01) 40%, transparent 100%);
+}
+
 /* Shared glass rim buttons (Open / Rename / toast triggers / tooltip icon): dark ink, black rim. */
 html.light [data-light-ready] .overlay-trigger,
 html.light [data-light-ready] .toast-trigger {
@@ -58,34 +87,29 @@ html.light [data-light-ready] .product-cta.cta-white:hover {
 }
 
 /* ---------- Controls ---------- */
-/* Search: light frosted glass. Translucent white fill with a thin frost blur, white radial highlights
-   and inset highlights on ::before, and a directional 1px conic rim on ::after. Hover and focus keep
-   the resting fill and shadow. */
+/* Light search field: the shared light glass base (--tv-glass-light-*, defined at the top of
+   light-mode.css from the Banner arrow recipe). Fill, radial sheen, blur, and inner lips plus lift
+   sit on the field itself; ::before is cleared; ::after is the 1px directional rim. Hover and focus
+   keep the resting fill and shadow. */
 html.light [data-light-ready] .search-field {
-  border-color: transparent;
-  background-color: rgba(255, 255, 255, 0.4);
-  background-image: none;
-  -webkit-backdrop-filter: var(--tv-material-frost-thin-filter);
-  backdrop-filter: var(--tv-material-frost-thin-filter);
-  box-shadow: 0 2px 6px -5px rgba(0, 0, 0, 0.1);
+  border: 0;
+  background-color: var(--tv-glass-light-bg, rgb(255 255 255 / 0.56));
+  background-image: var(--tv-glass-light-sheen, radial-gradient(85% 45% at 45% 0%, rgba(255, 255, 255, 0.85), transparent 100%),
+    radial-gradient(80% 40% at 55% 100%, rgba(255, 255, 255, 0.75), transparent 100%));
+  -webkit-backdrop-filter: var(--tv-glass-light-filter, blur(12px) saturate(1.3));
+  backdrop-filter: var(--tv-glass-light-filter, blur(12px) saturate(1.3));
+  box-shadow: var(--tv-glass-light-shadow, inset 0 2px 0 -1px #FFFFFF, inset 0 -1.5px 0 -1px rgba(0, 0, 0, 0.04), var(--tv-shadow-sm));
 }
-/* Inner light: white radial highlights along the top and bottom edges, a faint shade
-   toward the sides, and white inset highlights on the top and bottom inner edges. */
 html.light [data-light-ready] .search-field::before {
-  inset: 1px;
-  background:
-    radial-gradient(85% 45% at 42% 0, rgba(255, 255, 255, 0.85), transparent 100%),
-    radial-gradient(82% 42% at 55% 100%, rgba(255, 255, 255, 0.85), transparent 100%),
-    radial-gradient(closest-side, transparent 25%, rgba(0, 0, 0, 0.03) 70%, transparent 100%);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.9),
-    inset 0 -1px 2px rgba(255, 255, 255, 0.7);
+  background: none;
+  box-shadow: none;
 }
 /* Directional 1px rim: darkest on the left and right caps (black 24%), lightest at the
    top center (black 7%) and bottom center (black 9%). */
 html.light [data-light-ready] .search-field::after {
+  inset: 0;
   padding: 1px;
-  background: conic-gradient(
+  background: var(--tv-glass-light-rim, conic-gradient(
     rgba(0, 0, 0, 0.07) 0deg,
     rgba(0, 0, 0, 0.05) 45deg,
     rgba(0, 0, 0, 0.24) 90deg,
@@ -97,7 +121,7 @@ html.light [data-light-ready] .search-field::after {
     rgba(0, 0, 0, 0.10) 300deg,
     rgba(0, 0, 0, 0.10) 315deg,
     rgba(0, 0, 0, 0.07) 360deg
-  );
+  ));
   box-shadow: none;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -117,9 +141,11 @@ html.light [data-light-ready] .prompt-surface::before {
 html.light [data-light-ready] .search-field:hover,
 html.light [data-light-ready] .search-field:focus-within,
 html.light [data-light-ready] .search-field.show-focus {
-  background-color: rgba(255, 255, 255, 0.4);
+  background-color: var(--tv-glass-light-bg, rgb(255 255 255 / 0.56));
+  background-image: var(--tv-glass-light-sheen, radial-gradient(85% 45% at 45% 0%, rgba(255, 255, 255, 0.85), transparent 100%),
+    radial-gradient(80% 40% at 55% 100%, rgba(255, 255, 255, 0.75), transparent 100%));
   border-color: transparent;
-  box-shadow: 0 2px 6px -5px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--tv-glass-light-shadow, inset 0 2px 0 -1px #FFFFFF, inset 0 -1.5px 0 -1px rgba(0, 0, 0, 0.04), var(--tv-shadow-sm));
 }
 html.light [data-light-ready] .prompt-surface:focus-within {
   background: var(--fill);
@@ -149,6 +175,7 @@ html.light [data-light-ready] .search-field kbd {
   html.light [data-light-ready] .search-field:focus-within,
   html.light [data-light-ready] .search-field.show-focus {
     background-color: #FFFFFF;
+    background-image: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -162,14 +189,37 @@ html.light [data-light-ready] .home-mode-tabs {
     inset 0 1px 2.5px rgba(0, 0, 0, 0.06),
     inset 0 0 1px rgba(0, 0, 0, 0.04);
 }
+/* Selected pill: the shared light glass base. The pill is a sliding span that holds only its
+   (hidden) edge span, so ::after is free for the 1px masked rim. Labels sit above it (z-index 1). */
 html.light [data-light-ready] .home-mode-indicator {
   box-sizing: border-box;
-  background: #FFFFFF;
-  border: 1px solid transparent;
-  box-shadow:
-    0 0 0 0.5px rgba(0, 0, 0, 0.04),
-    0 1px 3px rgba(0, 0, 0, 0.08),
-    0 1px 2px rgba(0, 0, 0, 0.05);
+  background-color: var(--tv-glass-light-bg);
+  background-image: var(--tv-glass-light-sheen);
+  -webkit-backdrop-filter: var(--tv-glass-light-filter);
+  backdrop-filter: var(--tv-glass-light-filter);
+  border: 0;
+  box-shadow: var(--tv-glass-light-shadow);
+}
+html.light [data-light-ready] .home-mode-indicator::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: var(--tv-glass-light-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+@media (prefers-reduced-transparency: reduce) {
+  html.light [data-light-ready] .home-mode-indicator {
+    background-color: #FFFFFF;
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 html.light [data-light-ready] .home-mode-edge,
 html.light [data-light-ready] .home-mode-tabs > .home-mode-edge.is-soft {
@@ -344,20 +394,17 @@ html.light [data-light-ready] .home-tab-chip-face {
   background: transparent;
   box-shadow: none;
 }
+/* Selected chip: shared light glass base. The face clips overflow, so the glass shadow
+   (inner lips + lift) stays on the chip, as the old drop shadow did. */
 html.light [data-light-ready] .home-tab-chip.is-active {
-  box-shadow: 0 2px 6px -5px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--tv-glass-light-shadow);
 }
 html.light [data-light-ready] .home-tab-chip.is-active .home-tab-chip-face {
-  background-color: rgba(255, 255, 255, 0.4);
-  background-image:
-    radial-gradient(85% 45% at 42% 0, rgba(255, 255, 255, 0.85), transparent 100%),
-    radial-gradient(82% 42% at 55% 100%, rgba(255, 255, 255, 0.85), transparent 100%),
-    radial-gradient(closest-side, transparent 25%, rgba(0, 0, 0, 0.03) 70%, transparent 100%);
-  -webkit-backdrop-filter: var(--tv-material-frost-thin-filter);
-  backdrop-filter: var(--tv-material-frost-thin-filter);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.9),
-    inset 0 -1px 2px rgba(255, 255, 255, 0.7);
+  background-color: var(--tv-glass-light-bg);
+  background-image: var(--tv-glass-light-sheen);
+  -webkit-backdrop-filter: var(--tv-glass-light-filter);
+  backdrop-filter: var(--tv-glass-light-filter);
+  box-shadow: none;
 }
 html.light [data-light-ready] .home-tab-chip-hover-fill {
   /* Stage is --surface-raised, so the hover pill uses a faint ink tint instead. */
@@ -382,7 +429,8 @@ html.light [data-light-ready] .home-tab-chip-edge {
   );
 }
 html.light [data-light-ready] .home-tab-chip.is-active .home-tab-chip-edge {
-  opacity: 0.5;
+  background: var(--tv-glass-light-rim);
+  opacity: 1;
 }
 html.light [data-light-ready] .home-tab-chip-label,
 html.light [data-light-ready] .home-tab-chip.is-active .home-tab-chip-label {
@@ -398,11 +446,12 @@ html.light [data-light-ready] .home-tab-chip.is-active .home-tab-chip-label {
   html.light [data-light-ready] .home-tab-chip:not(.is-active):hover .home-tab-chip-label {
     color: var(--text);
   }
+  /* Selected hover keeps the resting glass (no gray shift). */
   html.light [data-light-ready] .home-tab-chip.is-active:hover {
-    box-shadow: 0 3px 8px -5px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--tv-glass-light-shadow);
   }
   html.light [data-light-ready] .home-tab-chip.is-active:hover .home-tab-chip-face {
-    background-color: rgba(239, 239, 239, 0.72);
+    background-color: var(--tv-glass-light-bg);
   }
 }
 
@@ -922,11 +971,37 @@ html.light [data-light-ready] .module-icon.show-press {
     0 1px 3px rgba(0, 0, 0, 0.08),
     0 0 14px rgba(115, 115, 115, 0.18);
 }
+/* Banner arrow and Module hover icon: the shared light glass base (--tv-glass-light-*).
+   Radial sheen, light inner lips, and the smaller shadow token on rest, hover, and press. */
+html.light [data-light-ready] .arrow-final,
+html.light [data-light-ready] .module-icon {
+  background-color: var(--tv-glass-light-bg);
+  background-image: var(--tv-glass-light-sheen);
+  -webkit-backdrop-filter: var(--tv-glass-light-filter);
+  backdrop-filter: var(--tv-glass-light-filter);
+  box-shadow: var(--tv-glass-light-shadow);
+}
+html.light [data-light-ready] .arrow-final:hover,
+html.light [data-light-ready] .arrow-final.show-hover,
+html.light [data-light-ready] .module-icon:hover,
+html.light [data-light-ready] .module-card.is-forced .module-icon.show-hover {
+  box-shadow: var(--tv-glass-light-shadow-hover);
+}
+html.light [data-light-ready] .arrow-final:active,
+html.light [data-light-ready] .arrow-final.show-press,
+html.light [data-light-ready] .module-icon:active,
+html.light [data-light-ready] .module-icon.show-press {
+  box-shadow: var(--tv-glass-light-shadow-press);
+}
 html.light [data-light-ready] .arrow-final::before,
 html.light [data-light-ready] .module-icon::before {
   background:
     radial-gradient(ellipse 90% 80% at 50% 100%, rgba(115, 115, 115, 0.16), transparent 62%),
     radial-gradient(120% 18% at 50% 100%, rgba(115, 115, 115, 0.12) 0%, rgba(115, 115, 115, 0.04) 40%, transparent 100%);
+}
+html.light [data-light-ready] .arrow-final::before,
+html.light [data-light-ready] .module-icon::before {
+  background: var(--tv-glass-light-hover-sheen);
 }
 /* The Glass page puts data-light-ready on .glassSpecimens itself. The descendant form never reached these cards, so they kept the dark shadow. */
 html.light .glassSpecimens[data-light-ready] .card-micro[class*="material-frost"],
@@ -955,4 +1030,9 @@ html.light [data-light-ready] .module-icon.material-frost-thin::after {
     #E5E5E5 270deg,
     #D1D5DC 315deg,
     #C4C9D1 360deg);
+}
+/* Light glass base rim: same directional 1px rim on Banner arrow and Module hover icon. */
+html.light [data-light-ready] .arrow-final.material-frost-thin::after,
+html.light [data-light-ready] .module-icon.material-frost-thin::after {
+  background: var(--tv-glass-light-rim);
 }
