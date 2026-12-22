@@ -8,6 +8,7 @@ import ButtonInventory from './ButtonInventory';
 import Display from './Display';
 import Feedback from './Feedback';
 import LockRulePage from './LockRulePage';
+import ComponentInstall from './ComponentInstall';
 import lockedSystem from '../../contracts/locked-system.json';
 import { COMPONENT_SIDEBAR_ENTRIES, isHiddenSection } from '../../constants';
 // Light mode for every component page; loads after the specimen CSS it overrides.
@@ -161,6 +162,7 @@ const ComponentsPage: React.FC<ComponentsPageProps> = ({ language, page, activeS
             </div>
           ) : null}
         </div>
+        {page === 'components-button' ? <ComponentInstall language={language} item="button" /> : null}
       </div>
       <div className={onlyId ? "fade-in component-solo" : "fade-in"} data-only={onlyId ?? undefined} data-light-ready="">{current.body}</div>
     </div>
