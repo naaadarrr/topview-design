@@ -1,4 +1,4 @@
-/* Install block on a component page: label, install command, usage, token note.
+/* Install block on a component page: the install command.
    Command line follows the code box on the With AI page, with an icon-only copy action. */
 
 .component-install {
@@ -8,14 +8,6 @@
   gap: var(--spacing-03);
   width: 100%;
   max-width: 600px;
-}
-
-.component-install-label {
-  margin: 0;
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.72);
 }
 
 .component-install-command {
@@ -70,45 +62,6 @@
   outline-offset: 2px;
 }
 
-.component-install-usage {
-  box-sizing: border-box;
-  width: 100%;
-  margin: var(--spacing-02) 0 0;
-  padding: 0;
-  color: rgba(255, 255, 255, 0.72);
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 13px;
-  line-height: 22px;
-  white-space: pre;
-  overflow-x: auto;
-}
-
-.component-install-usage code {
-  font: inherit;
-  color: inherit;
-}
-
-.component-install-note {
-  margin: var(--spacing-02) 0 0;
-  max-width: 36rem;
-  font-size: 13px;
-  line-height: 20px;
-  color: rgba(255, 255, 255, 0.64);
-  white-space: nowrap;
-}
-
-.component-install-note a {
-  color: rgba(255, 255, 255, 0.8);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px;
-}
-
-.component-install-note a:hover {
-  color: #ffffff;
-}
-
 .component-install .sr-only {
   position: absolute;
   width: 1px;
@@ -125,18 +78,6 @@ html.light .site-docs .component-install-command code {
   color: #181818;
 }
 
-html.light .site-docs .component-install-label {
-  color: rgba(17, 17, 17, 0.72);
-}
-
-html.light .site-docs .component-install-note {
-  color: rgba(17, 17, 17, 0.66);
-}
-
-html.light .site-docs .component-install-usage {
-  color: rgba(17, 17, 17, 0.78);
-}
-
 html.light .site-docs .component-install-copy {
   color: rgba(17, 17, 17, 0.55);
 }
@@ -146,19 +87,8 @@ html.light .site-docs .component-install-copy:hover {
   background: rgba(0, 0, 0, 0.05);
 }
 
-html.light .site-docs .component-install-note a {
-  color: rgba(17, 17, 17, 0.8);
-}
-
-html.light .site-docs .component-install-note a:hover {
-  color: #111111;
-}
-
 @media (max-width: 640px) {
   .component-install-command code {
     font-size: 12px;
-  }
-  .component-install-note {
-    white-space: normal;
   }
 }
