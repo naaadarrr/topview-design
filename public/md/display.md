@@ -174,7 +174,7 @@ The Tabs page renders `.voice-tabs` and `.voice-tab`. The row gap is `--spacing-
 
 The same section renders `.subtool-btn`: height 32px, radius `--radius-02` (8px), padding 0 `--spacing-04` (12px), 14px, weight 500, text `--text-muted`. Hover text is `#fff`. The active fill is `#3d3d3d` with `#fff` text.
 
-It also renders `.home-tab-chip`: height 36px, radius 20px, 13px, weight 500. The face is radius 19px, padding 0 14px, text white 72%, fill white 3%. The active face is `linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.08) 100%)`.
+It also renders `.home-tab-chip`: height 36px, radius `--radius-pill`, `--tv-text-body-size` (14px) / `--tv-text-body-line-height` (20px), weight 500. The face is radius `--radius-pill`, padding 0 `--tv-space-05` (16px), text white 72%, fill white 3%. The active face is `linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.08) 100%)`. Keyboard focus (`:focus-visible`) draws a 2px outline at white 40%, offset 2px.
 
 ### Example
 
@@ -194,7 +194,7 @@ Copied from `pages/Components/light-mode.css`:
 - Avatar size caption is `#737373`. Dock name is `--text`.
 - Card title is `--text`. Card meta is `#737373`. The stronger meta is `--text-secondary`.
 - The active voice tab fill is `--text` and its text is `#FFFFFF`. An inactive voice tab is `--text-muted`.
-- The active home tab face is `--fill`. Its label is `--text`. An inactive home tab label is `--text-muted`.
+- Home tab chip padding is 0. The inactive face is transparent with no shadow. The selected chip is a near-white glass capsule: the face is `rgba(255, 255, 255, 0.4)` over `--tv-material-frost-thin-filter` (`blur(12px) saturate(1.3)`), with soft white glows at the top (`radial-gradient(85% 45% at 42% 0, rgba(255, 255, 255, 0.85), transparent 100%)`) and bottom (`radial-gradient(82% 42% at 55% 100%, rgba(255, 255, 255, 0.85), transparent 100%)`), a faint edge shade (`radial-gradient(closest-side, transparent 25%, rgba(0, 0, 0, 0.03) 70%, transparent 100%)`), and inset highlights `inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 2px rgba(255, 255, 255, 0.7)`. The selected chip shadow is `0 2px 6px -5px rgba(0, 0, 0, 0.1)`. The chip edge is a 1px conic-gradient hairline rim, shown at opacity 0.5 on the selected chip and hidden on inactive hover. Selected and inactive labels are both `--text`. Inactive hover is a flat `rgba(0, 0, 0, 0.04)` pill with no rim and no shadow. Selected hover uses `rgba(239, 239, 239, 0.72)` and `0 3px 8px -5px rgba(0, 0, 0, 0.12)`. Keyboard focus (`:focus-visible`) draws a 2px `--topview-purple` outline, offset 2px. With `prefers-reduced-transparency: reduce`, the selected face becomes solid `--surface` with no blur.
 - The display card shell keeps the frost fill (white 76% from `.material-frost`). Its light shadow is `inset 0 0 0 1px var(--border-subtle), 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.06)`. Hover uses `--border-strong`.
 
 A light value for the HOT and NEW badge fills is pending. Those fills are not given a separate light rule in that file.

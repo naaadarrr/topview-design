@@ -288,40 +288,93 @@ html.light [data-light-ready] .subtool-underline {
     transparent
   );
 }
-/* Home tab chip: lean light-mode glass (gray fill, top white sheen, 1px rim + top highlight, soft drop). */
+/* Home tab chip, light: selected pill is a near-white glass capsule.
+   Translucent white fill with soft white glows at top and bottom, a faint inner shade toward the edge,
+   white inset highlights, a 1px conic hairline rim at 50% opacity, and a very soft drop.
+   Inactive labels use the same dark ink as the selected one; inactive hover is a flat light-gray pill. */
 html.light [data-light-ready] .home-tab-chip {
   padding: 0;
   transition: box-shadow var(--dur-fast) var(--ease-fast);
 }
 html.light [data-light-ready] .home-tab-chip-face {
   background: transparent;
+  box-shadow: none;
 }
 html.light [data-light-ready] .home-tab-chip.is-active {
-  box-shadow: 0 4px 12px -3px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 2px 6px -5px rgba(0, 0, 0, 0.1);
 }
-html.light [data-light-ready] .home-tab-chip.is-active .home-tab-chip-face,
-html.light [data-light-ready] .home-tab-chip-hover-fill {
-  background-color: rgba(207, 207, 207, 0.62);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 50%);
+html.light [data-light-ready] .home-tab-chip.is-active .home-tab-chip-face {
+  background-color: rgba(255, 255, 255, 0.4);
+  background-image:
+    radial-gradient(85% 45% at 42% 0, rgba(255, 255, 255, 0.85), transparent 100%),
+    radial-gradient(82% 42% at 55% 100%, rgba(255, 255, 255, 0.85), transparent 100%),
+    radial-gradient(closest-side, transparent 25%, rgba(0, 0, 0, 0.03) 70%, transparent 100%);
+  -webkit-backdrop-filter: var(--tv-material-frost-thin-filter);
+  backdrop-filter: var(--tv-material-frost-thin-filter);
   box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    inset 0 0 0 1px rgba(168, 168, 168, 0.75);
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.7);
+}
+html.light [data-light-ready] .home-tab-chip-hover-fill {
+  /* Stage is --surface-raised, so the hover pill uses a faint ink tint instead. */
+  background-color: rgba(0, 0, 0, 0.04);
+  background-image: none;
+  box-shadow: none;
 }
 html.light [data-light-ready] .home-tab-chip-edge {
-  background: none;
+  /* Above the face (z-index 1), otherwise the face fill hides the rim. */
+  z-index: 2;
+  background: conic-gradient(
+    rgba(0, 0, 0, 0.07) 0deg,
+    rgba(0, 0, 0, 0.05) 45deg,
+    rgba(0, 0, 0, 0.24) 90deg,
+    rgba(0, 0, 0, 0.11) 120deg,
+    rgba(0, 0, 0, 0.12) 135deg,
+    rgba(0, 0, 0, 0.09) 180deg,
+    rgba(0, 0, 0, 0.05) 225deg,
+    rgba(0, 0, 0, 0.24) 270deg,
+    rgba(0, 0, 0, 0.1) 300deg 315deg,
+    rgba(0, 0, 0, 0.07) 330deg 360deg
+  );
 }
-html.light [data-light-ready] .home-tab-chip-label {
-  color: var(--tv-color-text-muted);
+html.light [data-light-ready] .home-tab-chip.is-active .home-tab-chip-edge {
+  opacity: 0.5;
 }
+html.light [data-light-ready] .home-tab-chip-label,
 html.light [data-light-ready] .home-tab-chip.is-active .home-tab-chip-label {
-  color: var(--tv-color-text);
+  color: var(--text);
 }
 @media (hover: hover) and (pointer: fine) {
   html.light [data-light-ready] .home-tab-chip:not(.is-active):hover {
-    box-shadow: 0 4px 12px -3px rgba(0, 0, 0, 0.14);
+    box-shadow: none;
+  }
+  html.light [data-light-ready] .home-tab-chip:not(.is-active):hover .home-tab-chip-edge {
+    opacity: 0;
   }
   html.light [data-light-ready] .home-tab-chip:not(.is-active):hover .home-tab-chip-label {
-    color: var(--tv-color-text);
+    color: var(--text);
+  }
+  html.light [data-light-ready] .home-tab-chip.is-active:hover {
+    box-shadow: 0 3px 8px -5px rgba(0, 0, 0, 0.12);
+  }
+  html.light [data-light-ready] .home-tab-chip.is-active:hover .home-tab-chip-face {
+    background-color: rgba(239, 239, 239, 0.72);
+  }
+}
+
+/* Keyboard focus: brand ring outside the pill, same offset as the dark rule. */
+html.light [data-light-ready] .home-tab-chip:focus-visible {
+  outline: 2px solid var(--topview-purple);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html.light [data-light-ready] .home-tab-chip.is-active .home-tab-chip-face,
+  html.light [data-light-ready] .home-tab-chip.is-active:hover .home-tab-chip-face {
+    background-color: var(--surface);
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
