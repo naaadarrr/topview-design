@@ -138,7 +138,7 @@ const ComponentsPage: React.FC<ComponentsPageProps> = ({ language, page, activeS
     <div className={showPromptStack ? 'docs-prompt-page max-w-full text-white pb-40' : 'max-w-full text-white space-y-16 pb-40'}>
       <div className={showPromptStack ? 'button-page-intro' : undefined}>
         <div className="docs-page-toolbar">
-          <PageHeader title={pageTitle} line={pageLine} />
+          <PageHeader title={pageTitle} line={page === 'components-button' ? undefined : pageLine} />
           {showArrows ? (
             <div className="component-siblings">
               <button
