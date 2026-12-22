@@ -3,6 +3,7 @@ import { Check, Copy } from 'lucide-react';
 import { Language, translations } from '../../translations';
 import './controls-specimens.css';
 import './button-inventory.css';
+import ComponentInstall from './ComponentInstall';
 
 export const BUTTON_PROMPT = `Add a Topview button to this project. Read https://topview-design.vercel.app/md/buttons.md and copy https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/button.tsx and https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/button.css. Variants are primary, white, neutral, outline, ghost, danger, and link. All variants use Instrument Sans. An unsized primary is 39px tall. Sized primary heights are 28, 32, 36, 40, and 48. The 28px size uses padding 0 8px (--spacing-03), type 12px / 16px, and weight 500. The other sizes use padding 0 16px and type 16px / 600. Radius is 8px (--radius-02) except link, which uses --radius-01 (6px). Everyday primary actions use the white button: rgba(255, 255, 255, 0.86) with backdrop-filter: blur(12px) in dark mode, and #0A0A0A with #FFFFFF text in light mode. The brand purple fill #731DFB is only for a truly important, core conversion, or highest-priority action. Copy the html.light rules in registry/button.css. Do not invent a new variant, height, or radius.`;
 
@@ -62,6 +63,7 @@ const ButtonInventory: React.FC<ButtonInventoryProps> = ({ language }) => {
   return (
     <div className="buttonInventory" data-light-ready="">
       <p className="note mb-6 max-w-2xl">{t.usageNote}</p>
+      <ComponentInstall language={language} item="button" />
       <div className="stage">
         <div className="controlsSpecimens inv-row">
           {VARIANTS.map((variant) => (

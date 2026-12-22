@@ -1,0 +1,96 @@
+/* Install block on a component page: the install command.
+   Command line follows the code box on the With AI page, with an icon-only copy action. */
+
+.component-install {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-03);
+  width: 100%;
+  max-width: 600px;
+  /* Space before the first specimen below; the paragraph above already has 24px below it. */
+  margin-bottom: var(--spacing-06);
+}
+
+.component-install-command {
+  position: relative;
+  width: 100%;
+}
+
+.component-install-command code {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 10px var(--spacing-05);
+  padding-right: 44px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-04);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  line-height: 22px;
+  white-space: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.component-install-copy {
+  position: absolute;
+  top: 50%;
+  right: var(--spacing-02);
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-02);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+}
+
+.component-install-copy:hover {
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.component-install-copy:focus-visible {
+  outline: 2px solid #9452ff;
+  outline-offset: 2px;
+}
+
+.component-install .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Light mode: white command box with a visible hairline on the #F5F5F5 docs panel. */
+html.light .site-docs .component-install-command code {
+  border-color: rgba(0, 0, 0, 0.1);
+  background: #ffffff;
+  color: #181818;
+}
+
+html.light .site-docs .component-install-copy {
+  color: rgba(17, 17, 17, 0.55);
+}
+
+html.light .site-docs .component-install-copy:hover {
+  color: #111111;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 640px) {
+  .component-install-command code {
+    font-size: 12px;
+  }
+}
