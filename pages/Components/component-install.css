@@ -8,6 +8,8 @@
   gap: var(--spacing-03);
   width: 100%;
   max-width: 600px;
+  /* Space before the first specimen below; the paragraph above already has 24px below it. */
+  margin-bottom: var(--spacing-06);
 }
 
 .component-install-command {
