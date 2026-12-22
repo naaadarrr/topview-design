@@ -25,7 +25,7 @@ const Start: React.FC<{ language: Language }> = ({ language }) => {
             <p>{t.foundationsBody}</p>
           </div>
         </a>
-        <a className="overview-card" href="#components-controls">
+        <a className="overview-card" href="#components-button">
           <div className="overview-card-copy">
             <h2 className="site-h3">{t.components}</h2>
             <p>{t.componentsBody}</p>

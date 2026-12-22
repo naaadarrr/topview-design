@@ -4,7 +4,7 @@
   "$extensions": {
     "topview": {
       "statusValues": ["locked", "chosen", "draft"],
-      "tiers": "Only color has two tiers: primitive palette, then semantic roles. Spacing, radius, motion, and icon sizes are single-tier scales.",
+      "tiers": "Only color has two tiers: primitive palette, then semantic roles. Spacing, radius, shadow, motion, and icon sizes are single-tier scales.",
       "theme": "Dark is the default in :root. Light values of the gray roles apply under html.light [data-light-ready] on the spec site. Frost light values apply under html.light.",
       "legacy": "The spec site still reads the older unprefixed names (--background, --spacing-01, --radius-00, --dur-fast, --material-frost-bg). tokens/generated/tokens.css keeps them as aliases of the --tv-* names."
     }
@@ -115,7 +115,7 @@
     "brand": {
       "$type": "color",
       "$value": "{primitive.color.purple.500}",
-      "$extensions": { "topview": { "css": "--tv-color-brand", "legacy": "--topview-purple", "light": "{primitive.color.purple.500}", "lightScope": "same", "whenToUse": "Brand primary. Brand purple is only for the primary action.", "notFor": "It is not a layer. Official Generate #4E40F3 and the Board switch / slider #9452FF stay separate.", "status": "locked" } }
+      "$extensions": { "topview": { "css": "--tv-color-brand", "legacy": "--topview-purple", "light": "{primitive.color.purple.500}", "lightScope": "same", "whenToUse": "Brand primary. Everyday primary actions default to the high-contrast neutral button cta-white. Brand purple is reserved for a core high-priority action or a key conversion entry.", "notFor": "It is not a layer. Official Generate #4E40F3 and the Board switch / slider #9452FF stay separate.", "status": "locked" } }
     },
     "brand-hover": {
       "$type": "color",
@@ -220,6 +220,11 @@
       "text": { "$type": "color", "$value": "#FFFFFF", "$extensions": { "topview": { "css": "--tv-material-frost-text", "legacy": "--material-frost-text", "light": "#0A0A0A", "lightScope": "html.light", "whenToUse": "Text on frost. The same as text.", "notFor": "Not a fourth text tier.", "status": "locked" } } },
       "solid": { "$type": "color", "$value": "#131313", "$extensions": { "topview": { "css": "--tv-material-frost-solid", "legacy": "--material-frost-solid", "light": "#FFFFFF", "lightScope": "html.light", "whenToUse": "Solid fill for the fallback when the user asks for less transparency or the browser has no backdrop-filter.", "notFor": "Not the normal frost fill.", "status": "locked" } } }
     }
+  },
+  "shadow": {
+    "sm": { "$type": "shadow", "$value": "inset 0 1px 0 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 8px 0 rgba(0, 0, 0, 0.36)", "$extensions": { "topview": { "css": "--tv-shadow-sm", "legacy": "--shadow-sm", "light": "0 1px 2px 0 rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(0, 0, 0, 0.08)", "lightScope": "light-ready", "whenToUse": "Restrained elevation: a hairline rim plus a short drop. Dark keeps a top specular rim.", "notFor": "Not a glass bevel, and not a 24px blur.", "status": "chosen" } } },
+    "md": { "$type": "shadow", "$value": "inset 0 1px 0 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 2px 8px 0 rgba(0, 0, 0, 0.42)", "$extensions": { "topview": { "css": "--tv-shadow-md", "legacy": "--shadow-md", "light": "0 4px 12px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05)", "lightScope": "light-ready", "whenToUse": "Card hover lift. Poster hover reads --tv-shadow-md.", "notFor": "Not the resting card elevation. Rest uses --tv-shadow-sm or --tv-shadow-poster.", "status": "chosen" } } },
+    "poster": { "$type": "shadow", "$value": "{shadow.sm}", "$extensions": { "topview": { "css": "--tv-shadow-poster", "legacy": "--shadow-poster", "light": "0 1px 2px 0 rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(0, 0, 0, 0.08)", "lightScope": "light-ready", "whenToUse": "Poster material card. Same restrained stack as --tv-shadow-sm.", "notFor": "Not Frost, Flat, or Glass.", "status": "chosen" } } }
   },
   "font": {
     "display": { "$type": "fontFamily", "$value": ["Darker Grotesque", "sans-serif"], "$extensions": { "topview": { "css": "--tv-font-display", "whenToUse": "Titles.", "notFor": "Not body text.", "status": "chosen" } } },

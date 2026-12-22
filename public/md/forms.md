@@ -238,7 +238,7 @@ pending.
 
 ### Allowed
 
-The Segment page renders `.home-mode-tabs`, `.home-mode-indicator`, `.home-mode-edge`, and `.home-mode-tab`. The track is 40px tall, radius `--radius-pill`, padding 2px. The track fill is `linear-gradient(180deg, #26262a 0%, #1e1e21 50%, #232326 100%)`. Each option is 36px tall, at least 128px wide, padding 0 20px, 13px / 16px, weight 500. Inactive text is white 60%. Selected text is `#fff`. The selected pill fill is `linear-gradient(180deg, #3a3a3f 0%, #2c2c30 50%, #333337 100%)`, with shadow `0 6px 18px rgba(0, 0, 0, 0.25)`. It slides on `left` and `width` in 420ms on `--ease-fast`.
+The Segment page renders `.home-mode-tabs`, `.home-mode-indicator`, `.home-mode-edge`, and `.home-mode-tab`. The track is 40px tall, radius `--radius-pill`, padding 2px. The track fill is `linear-gradient(180deg, #26262a 0%, #1e1e21 50%, #232326 100%)`. Each option is 36px tall, follows the label width, padding 0 20px, 13px / 16px, weight 500. Inactive text is white 60%. Selected text is `#fff`. The selected pill fill is `linear-gradient(180deg, #3a3a3f 0%, #2c2c30 50%, #333337 100%)`, with shadow `0 6px 18px rgba(0, 0, 0, 0.25)`. It slides on `left` and `width` in 420ms on `--ease-fast`.
 
 ### Example
 
@@ -292,4 +292,8 @@ Search select `.select-search` uses a `--border-subtle` bottom border. Its icon 
 
 The title field specimen is the labeled field on the Field page: `.form-field-label` above `.login-input`. There is no separate title-field class. Its light values are the `.login-input` and `.form-field-label` values above.
 
-The Segment specimen renders `.home-mode-tabs`, `.home-mode-indicator`, `.home-mode-edge`, and `.home-mode-tab`. In light mode `.home-mode-tabs` uses background `--fill` and an inset shadow `inset 0 1px 2px rgba(0, 0, 0, 0.12), inset 0 3px 6px rgba(0, 0, 0, 0.08)`. The track stroke is its direct child `.home-mode-edge.is-soft`, `linear-gradient(180deg, var(--border-subtle) 0%, var(--border-subtle) 45%, #F0F0F0 100%)`, so the bottom stroke is lighter than `--border-subtle`. `.home-mode-indicator` uses background `--surface` and shadow `0 1px 3px rgba(0, 0, 0, 0.1), inset 0 0 0 1px var(--border-subtle)`. The selected pill `.home-mode-edge` uses background none. `.home-mode-tab` color is `--text-muted`. `.home-mode-tab.is-active` and `.home-mode-tab:not(.is-active):hover` use color `--text`. `.home-mode-tab:focus-visible` uses `outline: none` and `box-shadow: inset 0 0 0 2px var(--topview-purple)`.
+The Segment specimen renders `.home-mode-tabs`, `.home-mode-indicator`, `.home-mode-edge`, and `.home-mode-tab`. In light mode `.home-mode-tabs` uses background `--fill` and `box-shadow: inset 0 1px 2.5px rgba(0, 0, 0, 0.06), inset 0 0 1px rgba(0, 0, 0, 0.04)`. The track keeps a light top recess and has no hard outer rim. The track stroke `.home-mode-edge.is-soft` is off (`background: none`, `opacity: 0`, no mask). `.home-mode-indicator` uses background `#FFFFFF`, `border: 1px solid transparent`, and shadow `0 0 0 0.5px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05)`. The selected pill `.home-mode-edge` is off the same way, so no gradient rim sits on the white block. `.home-mode-tab` color is `--text-muted`. `.home-mode-tab.is-active` and `.home-mode-tab:not(.is-active):hover` use color `--text`. `.home-mode-tab:focus-visible` uses `outline: none` and `box-shadow: inset 0 0 0 2px var(--topview-purple)`.
+
+`.home-entry-tab` is `--text-muted`. Inactive hover is `--text-secondary`. Active, and active hover, are `--text`.
+
+`.choice-row` is `--text-secondary`. `.radio-field-label` is `--text-muted`. Switch thumb shadow is `0 1px 3px rgba(0, 0, 0, 0.2)`.

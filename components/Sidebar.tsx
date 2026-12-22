@@ -65,6 +65,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       case 'colors': return t.colors;
       case 'spacing': return t.spacing;
       case 'radius': return t.radius;
+      case 'shadow': return t.shadow;
       case 'typography': return t.typography;
       case 'motion': return t.motion;
       case 'icons': return t.icons;
@@ -83,7 +84,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <nav ref={navRef} className="site-side-nav w-full h-full px-3 pt-[35px] pb-6 overflow-y-auto overflow-x-hidden overscroll-contain" aria-label="Pages">
+    <nav ref={navRef} data-lenis-prevent className="site-side-nav w-full h-full px-3 pb-6 overflow-y-auto overflow-x-hidden overscroll-contain" aria-label="Pages">
       <div className="nav-rail flex flex-col gap-0.5">
         {navItems.map((item) => {
           if (item.group) {

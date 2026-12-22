@@ -44,6 +44,8 @@ Four cards, named by type: Frost (`.hover-seedance`), Poster (`.hover-poster`), 
 
 Frost takes its fill and blur from `.material-frost` (copy registry/material.css too). Glass, Poster, and Flat do not use the material.
 
+Poster resting elevation is `--tv-shadow-poster`. Dark is `inset 0 1px 0 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 8px 0 rgba(0, 0, 0, 0.36)`. Light is `0 1px 2px 0 rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(0, 0, 0, 0.08)`. Light fill is `#FFFFFF`. Poster hover elevation is `--tv-shadow-md`. Dark hover is `inset 0 1px 0 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 2px 8px 0 rgba(0, 0, 0, 0.42)`. Light hover is `0 4px 12px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05)`.
+
 The hover page is https://topview-design.vercel.app/#components-overlays/overlays-hover-card.
 
 The source is https://raw.githubusercontent.com/naaadarrr/topview-design/main/registry/hover.css.
@@ -87,7 +89,7 @@ The menu specimens are https://topview-design.vercel.app/#components-overlays/ov
 3. **Dots menu.** An icon button with three horizontal dots (32px frame, aria-label "More actions") opens quick actions for a card or a project row: Rename, Duplicate, Copy link, a separator, and Delete in the danger tone. The menu is right-aligned to the button.
 4. **Labeled menu.** A text trigger opens a menu with section titles (.tv-menu-heading) above groups of actions. The specimen uses Recent and Organize as titles, then a danger Delete after a separator. Titles are not action rows: 12px / 16px, weight 500, --text-muted, with 4px 8px padding (8px top on the first title). Add them with type: "label" on a registry menu item.
 
-Every panel uses the Board glass panel from the registry (registry/dropdown-menu): 192px wide, radius 16px, 8px body padding, 8px item radius, 16px icons, and Esc or an outside click closes it.
+Every panel uses the Board glass panel from the registry (registry/dropdown-menu): 192px wide, radius 16px, 8px body padding, 8px item radius, 16px icons, and Esc or an outside click closes it. Menu items use Instrument Sans. The face is `--tv-font-sans`, with fallbacks `"Instrument Sans", ui-sans-serif, system-ui, sans-serif`.
 
 ### Do not
 
@@ -241,14 +243,15 @@ Under `html.light` and a `[data-light-ready]` ancestor, `tokens/generated/tokens
 
 Copied from `pages/Components/light-mode.css`. Class names below are style hooks. The visible type names stay Frost, Poster, Flat, and Glass.
 
-- Frost (`.hover-seedance`) resting fill is `rgba(238, 238, 238, 0.76)`.
-- Poster (`.hover-poster`) resting fill is `--surface`. The art gradient runs `--surface` to `--surface-raised`.
-- Flat (`.hover-quickstart`) resting fill is `--fill`.
-- Glass (`.hf-tile`) resting fill is `rgba(207, 207, 207, 0.62)`, with `blur(6px) saturate(1.2)`.
-- Popover and modal panels use `--surface`. The popover stage uses `--surface-raised`.
-- Dialog panel fill is `rgba(255, 255, 255, 0.94)`. Description text is `#737373`.
-- Menu panel fill is `--surface`.
-- Tooltip `.tt` is `--text` fill, `#FFFFFF` text, and shadow `0 4px 12px rgba(0, 0, 0, 0.14)`. The longer note keeps that inverted bubble.
-- Tour `.guide-bubble` uses `drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06))` and `drop-shadow(0 10px 24px rgba(0, 0, 0, 0.10))`. `.guide-surface` shadow is none. The stroke stops are `#D1D5DC`, and the first and last stops are `rgba(0, 0, 0, 0.14)`. Title is `#6819E3`. Body, step, and close are `--text-muted`. Highlight is `--text`. Close hover is `rgba(0, 0, 0, 0.06)` with text `--text`, on the 28×28 target. Next, Got it, Continue, and Done use `.tour-ink` on the Button: fill `--text`, text `#FFFFFF`, and an inset top of `rgba(255, 255, 255, 0.32)`. Next and Got it stay 28px. Continue and Done stay 36px. `.cover-tour` fill is `--surface`, border `--border-subtle`.
+These values are also copied into `registry/hover.css`, `registry/popover.css`, `registry/dropdown-menu.css`, `registry/dialog.css`, `registry/modal.css`, and `registry/button.css`.
 
-Hover shadow stacks for the four cards, and the rest of the cover-tour light rules, stay in that CSS file.
+- Frost (`.hover-seedance`) resting fill is `rgba(238, 238, 238, 0.76)`. Resting shadow is `inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(0, 0, 0, 0.10), 0 1px 0 rgba(0, 0, 0, 0.04)`. Hover filter is none. Hover shadow is `inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(0, 0, 0, 0.16), 0 1px 0 rgba(0, 0, 0, 0.06)`.
+- Poster (`.hover-poster`) resting fill is `#FFFFFF`. The art is `#FFFFFF` with a gradient overlay from `#FFFFFF` at the top to `#F2F2F2` at the bottom. Resting elevation is `--tv-shadow-poster`: `0 1px 2px 0 rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(0, 0, 0, 0.08)`. The edge is `inset 0 0 0 1px rgba(0, 0, 0, 0.08)`. Hover keeps fill `#FFFFFF` and fades the gradient overlay to opacity 0. Hover shadow is `--tv-shadow-md`: `0 4px 12px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05)`. Hover edge is `inset 0 0 0 1px rgba(0, 0, 0, 0.14)`.
+- Flat (`.hover-quickstart`) resting fill is `--fill` (`#F5F5F5`). Resting shadow is none. The edge is `inset 0 0 0 1px var(--border-subtle)`. Hover keeps the `--fill` fill, hides the glow and floor, lifts `0 2px 6px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04)`, and darkens the rim to `--border-strong`.
+- Glass (`.hf-tile`) resting fill is `rgba(207, 207, 207, 0.62)`, with `blur(6px) saturate(1.2)`. The sheen dies at 50%. Specular edges are white. Hover filter is `brightness(1.08)`.
+- Overlay and toast triggers use `--text`. Their rim is black 20% / 14%. Hover fill is `rgba(0, 0, 0, 0.04)`. Focus ring is `--topview-purple`.
+- Popover and modal panels use `--surface`. The popover stage uses `--surface-raised`. Popover shadow is `0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px -4px rgba(0, 0, 0, 0.10)`. The dark bottom glow is hidden. The 1px edge is `--border-subtle`. Share title is `--text`. Share description is `#737373`. Share link fill is `--fill` with an inset `--border-subtle` rim. Share copy is `--text-muted`, and hover is `--text` on `rgba(0, 0, 0, 0.06)`.
+- Dialog panel fill is `rgba(255, 255, 255, 0.94)`. Description text is `#737373`. The dark rim (`::before`) is hidden. Shadow is `0 0 0 1px var(--border-subtle), 0 1px 2px rgba(0, 0, 0, 0.06), 0 20px 48px -8px rgba(0, 0, 0, 0.16)`.
+- Menu panel fill is `--surface`. The dark glow is hidden. Shadow is `0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px -4px rgba(0, 0, 0, 0.10)`. The edge is `--border-subtle`. Item text is `--text`. Hover, focus, selected, expanded, and checked fill is `--fill`. Danger item text is `--tv-danger-ink` (`#DC2626`). Danger hover fill is `rgba(220, 38, 38, 0.08)`. Heading text is `--text-muted`.
+- Tooltip `.tt` is `--text` fill, `#FFFFFF` text, and shadow `0 4px 12px rgba(0, 0, 0, 0.14)`. Backdrop filter is none. The longer note keeps that inverted bubble.
+- Tour `.guide-bubble` uses `drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06))` and `drop-shadow(0 10px 24px rgba(0, 0, 0, 0.10))`. `--guide-bubble-bg` is `rgb(255 255 255 / 0.94)` and `--guide-bubble-bg-solid` is `rgb(255 255 255 / 0.96)`. `.guide-surface` shadow is none. The stroke stops are `#D1D5DC`, and the first and last stops are `rgba(0, 0, 0, 0.14)`. `.guide-stroke-layer` color and stroke are `--border-strong`. Title is `#6819E3`. Body, step, close, and back are `--text-muted`. Highlight is `--text`. Close hover is `rgba(0, 0, 0, 0.06)` with text `--text`, on the 28×28 target. Back hover is `--text`. Close and tour-ink focus outlines are `--topview-purple`. Next, Got it, Continue, and Done use `.tour-ink` on the Button: fill `--text`, text `#FFFFFF`, and an inset top of `rgba(255, 255, 255, 0.32)`. Next and Got it stay 28px. Continue and Done stay 36px. `.cover-tour` fill is `--surface`, border `--border-subtle`, shadow `0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px -4px rgba(0, 0, 0, 0.10)`. Cover fill is `--surface-raised`. Title is `--text`. Body is `--text-muted`. Dots are `--border-strong`, hover `--text-muted`, active `--text`. Dot focus outline is `--topview-purple`. Cover-tour close matches the modal close light colors.

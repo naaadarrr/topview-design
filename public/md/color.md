@@ -20,7 +20,7 @@ Primary brand scale. Purple 500 is `#731DFB`, token `--topview-purple`. Purple 4
 | Purple 900 | `#300C69` | Text overlays |
 | Purple 950 | `#1A0638` | Grounding |
 
-Brand purple is only for the primary action. It is not a layer. Official Generate `#4E40F3` and the Board switch / slider `#9452FF` stay separate.
+Brand purple is only for the highest-priority action. Everyday primary buttons use the high-contrast white fill. It is not a layer. Official Generate `#4E40F3` and the Board switch / slider `#9452FF` stay separate.
 
 ## Supporting colors
 
