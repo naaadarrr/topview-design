@@ -50,12 +50,12 @@ Under `html.light` and a `[data-light-ready]` ancestor, `tokens/generated/tokens
 
 From `pages/Components/light-mode.css` and `pages/Components/search-field.css`:
 
-- Border is transparent. Fill is `--surface`. Background image is none. Backdrop filter is none.
-- Resting shadow is `inset 0 1px 0 #FFFFFF, inset 0 -1px 0 var(--border-subtle), 0 1px 2px rgba(0, 0, 0, 0.05), 0 10px 24px rgba(0, 0, 0, 0.07)`.
-- Hover and focus keep `--surface` and a transparent border.
-- `::before` is `linear-gradient(180deg, var(--surface) 0%, var(--surface) 55%, var(--surface-raised) 100%)`.
-- `::after` background is none. Its shadow is `inset 0 0 0 1px var(--border-subtle), inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(209, 213, 220, 0.6)`.
-- Text is `--text`. Placeholder, icon, and shortcut text are `--text-muted`.
+- Border is transparent. Fill is translucent white `rgba(255, 255, 255, 0.4)`. Background image is none. Backdrop filter is `--tv-material-frost-thin-filter` (`blur(12px) saturate(1.3)`). With `prefers-reduced-transparency: reduce`, the fill is solid `#FFFFFF` and the blur is off.
+- Resting shadow is `0 2px 6px -5px rgba(0, 0, 0, 0.1)`.
+- Hover and focus keep the resting fill `rgba(255, 255, 255, 0.4)`, a transparent border, and the resting shadow.
+- `::before` sits `1px` inside the edge. It draws white radial highlights along the top and bottom edges, a faint shade toward the sides, and white inset highlights: `radial-gradient(85% 45% at 42% 0, rgba(255, 255, 255, 0.85), transparent 100%)`, `radial-gradient(82% 42% at 55% 100%, rgba(255, 255, 255, 0.85), transparent 100%)`, `radial-gradient(closest-side, transparent 25%, rgba(0, 0, 0, 0.03) 70%, transparent 100%)`, with `inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 2px rgba(255, 255, 255, 0.7)`.
+- `::after` is a directional 1px rim cut with a mask (`padding: 1px`): `conic-gradient(rgba(0, 0, 0, 0.07) 0deg, rgba(0, 0, 0, 0.05) 45deg, rgba(0, 0, 0, 0.24) 90deg, rgba(0, 0, 0, 0.11) 120deg, rgba(0, 0, 0, 0.12) 135deg, rgba(0, 0, 0, 0.09) 180deg, rgba(0, 0, 0, 0.05) 225deg, rgba(0, 0, 0, 0.24) 270deg, rgba(0, 0, 0, 0.10) 300deg, rgba(0, 0, 0, 0.10) 315deg, rgba(0, 0, 0, 0.07) 360deg)`. It is darkest on the left and right caps and lightest at the top and bottom centers. Its shadow is none.
+- Text is `--text`. Placeholder, icon, and shortcut text are `--text-muted`. The search icon keeps its 16px size, and its stroke width is `1.5` in light mode.
 - The shortcut chip fill is `--surface`, with an inset 1px `--border-subtle` shadow.
 
 ## Example

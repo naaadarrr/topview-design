@@ -1203,7 +1203,7 @@ html.light .controlsSpecimens [data-light-ready] .select-label {
 }
 html.light .controlsSpecimens [data-light-ready] .select-trigger {
   border-color: var(--border-subtle);
-  background: var(--surface);
+  background: var(--fill);
   color: var(--text);
 }
 html.light .controlsSpecimens [data-light-ready] .select-trigger:hover,
