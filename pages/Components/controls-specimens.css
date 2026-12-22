@@ -1251,3 +1251,53 @@ html.light .controlsSpecimens [data-light-ready] .select-search input {
   color: var(--text);
 }
 
+
+
+/* Dark segment follows the site's flat track and inner glow (Shawn 2026-12-22).
+   Light mode keeps its own recessed track and glass pill. */
+html.dark .controlsSpecimens .home-mode-tabs,
+html.dark .glassSpecimens .home-mode-tabs {
+  background: #1a1a1a;
+}
+html.dark .controlsSpecimens .home-mode-indicator,
+html.dark .glassSpecimens .home-mode-indicator {
+  background: #303030;
+  box-shadow:
+    inset 0 0 10px rgba(255, 255, 255, 0.05),
+    inset 0 1px 6px rgba(255, 255, 255, 0.04);
+}
+html.dark .controlsSpecimens .home-mode-edge,
+html.dark .glassSpecimens .home-mode-edge {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.03) 40%,
+    rgba(255, 255, 255, 0.03) 60%,
+    rgba(255, 255, 255, 0.08)
+  );
+}
+html.dark .controlsSpecimens .home-mode-edge.is-soft,
+html.dark .glassSpecimens .home-mode-edge.is-soft {
+  opacity: 0.5;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.03) 40%,
+    rgba(255, 255, 255, 0.03) 60%,
+    rgba(255, 255, 255, 0.08)
+  );
+}
+html.dark .controlsSpecimens .home-mode-tab,
+html.dark .glassSpecimens .home-mode-tab {
+  color: #a6a6a6;
+}
+html.dark .controlsSpecimens .home-mode-tab.is-active,
+html.dark .glassSpecimens .home-mode-tab.is-active {
+  color: #ededed;
+}
+@media (hover: hover) and (pointer: fine) {
+  html.dark .controlsSpecimens .home-mode-tab:not(.is-active):hover,
+  html.dark .glassSpecimens .home-mode-tab:not(.is-active):hover {
+    color: #ededed;
+  }
+}

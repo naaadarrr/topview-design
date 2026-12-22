@@ -72,7 +72,7 @@ The sized primary rows on the page are separate from the first row. Their labels
 
 `registry/button.tsx` maps `xs` / `sm` / `md` / `lg` / `xl` to those five classes. `size` is optional. When it is omitted, primary stays 39px.
 
-The white button uses `rgba(255, 255, 255, 0.86)` and `backdrop-filter: blur(4px)` in dark mode.
+The white button uses `rgba(255, 255, 255, 0.86)` and `backdrop-filter: blur(12px)` in dark mode.
 
 ### Primary
 

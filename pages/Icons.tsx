@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Calendar, Check, Copy, Star, User, Wand2, X } from 'lucide-react';
+import React, { useState } from 'react';
+import { Calendar, Star, User, Wand2, X } from 'lucide-react';
 import { Language, translations } from '../translations';
 import './icons.css';
 import { SIDEBAR_ICONS, sidebarGlyph, type SidebarIconId } from './sidebarIcons';
@@ -277,34 +277,6 @@ function glyph(id: IconId, size: number): React.ReactNode {
 
 const ICONS_PROMPT = `Add Topview icons to this project. Read https://topview-design.vercel.app/md/icons.md. The grid is 16px. Sizes are xs 14, sm 16, md 18, lg 20, and xl 24. The No data image is 120px. Do not invent new icons.`;
 
-const IconsPrompt: React.FC<{ language: Language }> = ({ language }) => {
-  const t = translations[language].buttonInventory;
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<number | null>(null);
-
-  useEffect(() => () => {
-    if (timer.current) window.clearTimeout(timer.current);
-  }, []);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(ICONS_PROMPT);
-      setCopied(true);
-      if (timer.current) window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(false), 1500);
-    } catch {
-      setCopied(false);
-    }
-  };
-
-  return (
-    <button type="button" className="prompt-copy" onClick={copy}>
-      {copied ? <Check size={14} strokeWidth={2} /> : <Copy size={14} strokeWidth={2} />}
-      {copied ? t.copiedCommand : t.copyCommand}
-    </button>
-  );
-};
-
 const Icons: React.FC<IconsProps> = ({ language }) => {
   const t = translations[language].icons;
   const item = labels(language);
@@ -326,7 +298,6 @@ const Icons: React.FC<IconsProps> = ({ language }) => {
           <h1 className="site-h1">{t.title}</h1>
           <p className="docs-page-line text-white">{t.pageLine}</p>
         </header>
-        <IconsPrompt language={language} />
       </div>
 
       <ul className="icon-sizes" aria-label={t.sizesLabel}>

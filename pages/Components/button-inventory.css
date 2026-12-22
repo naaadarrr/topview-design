@@ -497,9 +497,11 @@ html.light .buttonInventory .size-table-row code {
 }
 /* White button in the purple primary structure: flat fill, 1px top lighter, 1px bottom darker.
    Bottom #C4C4C4 is the same lightness step as #731DFB to #6317E3. Hover fill is #fff.
-   Blur stays the shared blur(4px) from .product-cta. */
+   White button blur is 12px. */
 .buttonInventory .product-cta.cta-white {
   background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   background-image: none;
   color: #181818;
   box-shadow:

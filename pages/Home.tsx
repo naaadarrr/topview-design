@@ -3,9 +3,16 @@ import { Language } from '../translations';
 import SiteBrandLockup from '../components/SiteBrandLockup';
 import SiteSearch from '../components/SiteSearch';
 import SiteThemeToggle from '../components/SiteThemeToggle';
-import { prefetchComponentsPage, prefetchWorkingWithAi } from '../lib/prefetchPages';
+import CodeArea from '../components/CodeArea';
+import { ORIGIN } from '../agent/sections';
+import { translations } from '../translations';
+import { prefetchComponentsPage } from '../lib/prefetchPages';
 import '../registry/button.css';
+import './Components/button-inventory.css';
+import './working-with-ai.css';
 import './home.css';
+
+const SKILL_COMMAND = 'npx skills add ' + ORIGIN;
 
 type HomeProps = {
   language: Language;
@@ -43,15 +50,13 @@ const Home: React.FC<HomeProps> = ({ language, onHome, onNavigate }) => (
         <div className="home-ctas">
           <a
             className="home-cta product-cta cta-white"
-            href="#working-with-ai"
-            onMouseEnter={prefetchWorkingWithAi}
-            onFocus={prefetchWorkingWithAi}
+            href="#start"
           >
             Get started
           </a>
           <a
             className="home-cta product-button cancel-board"
-            href="#components-controls"
+            href="#components-button"
             onMouseEnter={prefetchComponentsPage}
             onFocus={prefetchComponentsPage}
           >
@@ -60,6 +65,16 @@ const Home: React.FC<HomeProps> = ({ language, onHome, onNavigate }) => (
         </div>
       </div>
     </div>
+
+    <section className="home-skill workingWithAi" aria-label="Skill">
+      <div className="workingWithAi-section workingWithAi-primary">
+        <CodeArea
+          code={SKILL_COMMAND}
+          copyLabel={language === 'zh' ? '复制' : 'Copy'}
+          copiedLabel={translations[language].buttonInventory.copiedCommand}
+        />
+      </div>
+    </section>
   </div>
 );
 

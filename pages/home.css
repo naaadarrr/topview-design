@@ -40,6 +40,7 @@ html.light .home-page .home-topbar .site-header {
   justify-content: flex-start;
   width: 100%;
   height: 100%;
+  min-height: 100%;
   padding: 268px 24px 48px;
   box-sizing: border-box;
 }
@@ -116,4 +117,39 @@ html.dark .home-subtitle {
 
 .site-page-fallback {
   min-height: 40vh;
+}
+
+/* Skill command sits at the bottom of the first screen. The homepage does not scroll. */
+.home-skill {
+  position: absolute;
+  left: 50%;
+  bottom: 120px;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: min(600px, calc(100% - 48px));
+  margin: 0;
+  padding: 0;
+}
+
+html.light .home-page .home-skill .workingWithAi-label,
+html:not(.dark) .home-page .home-skill .workingWithAi-label {
+  color: rgba(17, 17, 17, 0.5);
+}
+
+html.light .home-page .home-skill .workingWithAi-label-primary,
+html:not(.dark) .home-page .home-skill .workingWithAi-label-primary {
+  color: #111111;
+}
+
+html.light .home-page .home-skill .workingWithAi-tag,
+html:not(.dark) .home-page .home-skill .workingWithAi-tag {
+  border-color: rgba(17, 17, 17, 0.32);
+  color: #111111;
+}
+
+html.light .home-page .home-skill .code-area-box,
+html:not(.dark) .home-page .home-skill .code-area-box {
+  border-color: rgba(0, 0, 0, 0.1);
+  background: #ffffff;
+  color: #181818;
 }

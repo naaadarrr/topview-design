@@ -66,6 +66,8 @@
 }
 .product-cta.cta-white {
   background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   background-image: none;
   color: #181818;
   box-shadow:

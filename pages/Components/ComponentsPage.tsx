@@ -4,8 +4,7 @@ import { Language, translations } from '../../translations';
 import Controls from './Controls';
 import Rules from './Rules';
 import Overlays from './Overlays';
-import ButtonInventory, { ButtonInstall } from './ButtonInventory';
-import ComponentPrompt from './ComponentPrompt';
+import ButtonInventory from './ButtonInventory';
 import Display from './Display';
 import Feedback from './Feedback';
 import LockRulePage from './LockRulePage';
@@ -162,10 +161,6 @@ const ComponentsPage: React.FC<ComponentsPageProps> = ({ language, page, activeS
             </div>
           ) : null}
         </div>
-        {showButtonInstall ? <ButtonInstall language={language} /> : null}
-        {!showButtonInstall && stopIndex >= 0 && page !== 'components-rules' ? (
-          <ComponentPrompt language={language} promptKey={stop?.subId ?? page} />
-        ) : null}
       </div>
       <div className={onlyId ? "fade-in component-solo" : "fade-in"} data-only={onlyId ?? undefined} data-light-ready="">{current.body}</div>
     </div>

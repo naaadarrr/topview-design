@@ -535,3 +535,45 @@
   font-weight: 600;
   line-height: 16px;
 }
+
+
+/* Dark BoardCard follows the site project card: flat #161616, inner glow, 1px gradient edge.
+   Light mode keeps the existing light card. */
+html.dark .displaySpecimens .board-card-shell.material-frost {
+  background-color: #161616;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow:
+    inset 0 0 10px rgba(255, 255, 255, 0.05),
+    inset 0 1px 6px rgba(255, 255, 255, 0.04);
+  transition: background-color 0.18s ease;
+}
+html.dark .displaySpecimens .board-card-shell.material-frost::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.03) 40%,
+    rgba(255, 255, 255, 0.03) 60%,
+    rgba(255, 255, 255, 0.08)
+  );
+  box-shadow: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+@media (hover: hover) and (pointer: fine) {
+  html.dark .displaySpecimens .board-card:hover .board-card-shell.material-frost {
+    background-color: #1c1c1c;
+  }
+}

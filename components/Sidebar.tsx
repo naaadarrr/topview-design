@@ -90,7 +90,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           if (item.group) {
             return (
               <div key={item.id} className="nav-group flex flex-col">
-                <p className="nav-group-label font-sans px-3 py-1 text-[16px] leading-[22px]">
+                <p className="nav-group-label font-sans px-3 py-1 text-[14px] leading-[20px]">
                   {getLabel(item.id, item.label)}
                 </p>
                 {(item.children ?? []).map((page) => {
@@ -98,7 +98,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     return (
                       <p
                         key={page.id}
-                        className="nav-category-label font-sans px-3 text-[16px] leading-[22px]"
+                        className="nav-category-label font-sans px-3 text-[14px] leading-[20px]"
                       >
                         {page.label}
                       </p>
@@ -115,7 +115,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                       type="button"
                       onClick={() => onNavigate(section, page.subId)}
                       data-nav-id={page.id}
-                      className={`nav-page font-sans w-full text-left px-3 py-1 text-[24px] leading-[28px] transition-colors ${
+                      className={`nav-page font-sans w-full text-left px-3 py-1 text-[20px] leading-[26px] transition-colors ${
                         isActive ? 'is-active' : ''
                       }`}
                     >
@@ -134,7 +134,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               type="button"
               onClick={() => onNavigate(item.id)}
               data-nav-id={item.id}
-              className={`nav-page font-sans w-full text-left px-3 py-1 text-[24px] leading-[28px] transition-colors ${
+              className={`nav-page font-sans w-full text-left px-3 py-1 text-[20px] leading-[26px] transition-colors ${
                 isActive ? 'is-active' : ''
               }`}
             >
