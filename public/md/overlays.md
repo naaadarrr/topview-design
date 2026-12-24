@@ -157,7 +157,7 @@ The longer note opens on keyboard focus and closes on Escape. Disabled and error
 
 ### Allowed
 
-The Tooltip page renders `.tt`. The short label is one line and 30px tall. Padding is 6px 10px. Radius is `--radius-02` (8px). Type is 12px / 16px, weight 500, at white 92%. Fill is `rgba(31, 31, 38, 0.72)`, with `blur(6px) saturate(1.2)`. It sits 8px from the icon. It can appear above, below, to the left, or to the right.
+The Tooltip page renders `.tt`. The short label is one line and 30px tall. Padding is 6px 10px. Radius is `--radius-02` (8px). Type is 12px / 16px, weight 500, at white 92%. Fill is `rgba(31, 31, 38, 0.72)`, with `blur(16px) saturate(1.2)`. It sits 8px from the icon. It can appear above, below, to the left, or to the right.
 
 The longer note keeps that background, highlight, radius, type, and padding. The bubble grows in height. The text wraps. The maximum width is 256px. It is two paragraphs of plain text, with no title, link, or button.
 
