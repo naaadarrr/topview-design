@@ -297,6 +297,7 @@ const Icons: React.FC<IconsProps> = ({ language }) => {
         <header className="docs-page-head">
           <h1 className="site-h1">{t.title}</h1>
           <p className="docs-page-line text-white">{t.pageLine}</p>
+          <p className="docs-page-line text-white">{t.alphaNote}</p>
         </header>
       </div>
 

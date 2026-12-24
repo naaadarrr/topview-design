@@ -855,6 +855,7 @@ export const translations = {
     icons: {
       title: "Icons",
       pageLine: "Icons copied from the product. The grid is 16px. The row above is five sizes: xs 14, sm 16, md 18, lg 20, xl 24.",
+      alphaNote: "Don't give individual icon paths a semi-transparent stroke or fill. Where paths overlap, the transparency stacks and the joints look lighter or darker. To soften an icon, set the opacity on the whole SVG, or use the solid color it would appear as over its real background.",
       sizesLabel: "Sizes",
       searchPlaceholder: "Search icons",
       noMatches: "No matches",
@@ -1804,6 +1805,7 @@ export const translations = {
     icons: {
       title: "图标",
       pageLine: "从产品抄过来的图标。网格是 16px。上面一行是五档：xs 14、sm 16、md 18、lg 20、xl 24。",
+      alphaNote: "不要给单个图标路径设置半透明的描边或填充。路径重叠时，透明度会叠加，交接处会显得更浅或更深。如果要让图标变淡，把透明度设在整个 SVG 上，或者使用它叠在真实背景上时呈现的实色。",
       sizesLabel: "尺寸",
       searchPlaceholder: "搜索图标",
       noMatches: "无匹配",

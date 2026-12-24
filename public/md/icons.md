@@ -16,6 +16,8 @@ pending. Use an icon that is already in a group below.
 
 Do not invent an icon.
 
+Don't give individual icon paths a semi-transparent stroke or fill. Where paths overlap, the transparency stacks and the joints look lighter or darker. To soften an icon, set the opacity on the whole SVG, or use the solid color it would appear as over its real background.
+
 ## What to use instead
 
 pending.
